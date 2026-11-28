@@ -9,7 +9,6 @@ import {
   Download,
   Lock,
   ArrowRight,
-  ExternalLink,
   ShieldCheck,
   RefreshCw,
   Sparkles,
@@ -19,15 +18,24 @@ import {
   Clock,
   XCircle,
   FileCheck,
+  X,
+  Upload,
+  ChevronRight,
+  Phone,
+  Mail,
+  Award,
+  Check,
 } from 'lucide-react';
 
 const API_BASE_URL = 'http://localhost:5001/api';
 const UIV_BASE_URL = 'http://localhost:5173';
 
-// Organization & Scholarship Context
-const PORTAL_METADATA = {
+// Institutional Scholarship Context
+const SCHOLARSHIP_DETAILS = {
   institution: 'Department of Higher Education',
+  ministry: 'Ministry of Education • Government of India',
   portalName: 'National Scholarship & Academic Fellowship Portal',
+  schemeCode: 'NSP-HE-2026-M04',
   scholarshipTitle: 'State Higher Education Merit Scholarship 2026',
   grantAmount: '₹75,000 / Academic Year',
   deadline: '31 March 2026',
@@ -52,11 +60,11 @@ export const ThirdPartyApp: React.FC = () => {
     fullName: '',
     email: '',
     phone: '',
+    category: 'General Merit',
     institution: '',
     degree: '',
     branch: '',
     semester: '',
-    category: 'General Merit',
     declarationSigned: false,
   });
 
@@ -64,7 +72,9 @@ export const ThirdPartyApp: React.FC = () => {
   const [fieldSource, setFieldSource] = useState<{ [key: string]: 'manual' | 'uiv' }>({});
 
   // UIV Integration & Consent State
-  const [showUivBanner, setShowUivBanner] = useState(true);
+  const [popupDismissed, setPopupDismissed] = useState<boolean>(() => {
+    return sessionStorage.getItem('uiv_popup_dismissed') === 'true';
+  });
   const [initiatingUiv, setInitiatingUiv] = useState(false);
   const [uivRequestId, setUivRequestId] = useState<string | null>(null);
   const [uivConsentId, setUivConsentId] = useState<string | null>(null);
@@ -72,12 +82,14 @@ export const ThirdPartyApp: React.FC = () => {
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [retrievingData, setRetrievingData] = useState(false);
 
-  // Retrieved Documents State
+  // Document attachments
+  const [manualFile, setManualFile] = useState<File | null>(null);
   const [authorizedDocuments, setAuthorizedDocuments] = useState<any[]>([]);
 
   // Submission State
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [applicationRef, setApplicationRef] = useState<string>('');
 
   // Check URL params on mount (for return redirect from UIV: ?request_id=...&consent_id=...&status=...)
   useEffect(() => {
@@ -91,13 +103,12 @@ export const ThirdPartyApp: React.FC = () => {
       if (status === 'granted' && conId) {
         setUivConsentId(conId);
         setConsentStatus('granted');
-        setStatusMessage('UIV Consent Granted! Fetching your verified attributes from the vault...');
+        setStatusMessage('Application fields populated with verified identity data from Unified Identity Vault.');
         fetchAuthorizedData(conId);
       } else if (status === 'denied') {
         setConsentStatus('denied');
-        setStatusMessage('Consent request was denied in UIV. No profile or documents were disclosed. You may fill manually.');
+        setStatusMessage('Identity authorization was declined in UIV. You may complete and attach documents manually.');
       } else {
-        // Poll status from backend
         pollRequestStatus(reqId);
       }
 
@@ -117,7 +128,7 @@ export const ThirdPartyApp: React.FC = () => {
           fetchAuthorizedData(json.data.consent_id);
         } else if (json.data.status === 'denied') {
           setConsentStatus('denied');
-          setStatusMessage('Data authorization request was denied by the applicant in UIV.');
+          setStatusMessage('Data authorization request was declined by the applicant.');
         } else {
           setConsentStatus('pending');
         }
@@ -138,11 +149,11 @@ export const ThirdPartyApp: React.FC = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          application_id: PORTAL_METADATA.applicationId,
-          recipient_id: PORTAL_METADATA.recipientId,
-          purpose: PORTAL_METADATA.purpose,
-          requested_fields: PORTAL_METADATA.requestedProfileFields,
-          requested_document_categories: PORTAL_METADATA.requestedDocCategories,
+          application_id: SCHOLARSHIP_DETAILS.applicationId,
+          recipient_id: SCHOLARSHIP_DETAILS.recipientId,
+          purpose: SCHOLARSHIP_DETAILS.purpose,
+          requested_fields: SCHOLARSHIP_DETAILS.requestedProfileFields,
+          requested_document_categories: SCHOLARSHIP_DETAILS.requestedDocCategories,
           callback_url: callbackUrl,
         }),
       });
@@ -156,7 +167,7 @@ export const ThirdPartyApp: React.FC = () => {
       setUivRequestId(request.id);
       setConsentStatus('pending');
 
-      // Redirect user directly to UIV Consent Review page on Port 5173
+      // Redirect user directly to UIV Consent Review page
       const uivReviewUrl = `${UIV_BASE_URL}/app/consent-requests/${request.id}?callback_url=${encodeURIComponent(callbackUrl)}`;
       window.location.href = uivReviewUrl;
     } catch (err: any) {
@@ -167,12 +178,10 @@ export const ThirdPartyApp: React.FC = () => {
 
   const fetchAuthorizedData = async (consentId: string) => {
     setRetrievingData(true);
-    setStatusMessage(null);
-
     try {
       const res = await fetch(`${API_BASE_URL}/third-party/consents/${consentId}/profile`, {
         headers: {
-          'x-recipient-id': PORTAL_METADATA.recipientId,
+          'x-recipient-id': SCHOLARSHIP_DETAILS.recipientId,
         },
       });
 
@@ -203,21 +212,15 @@ export const ThirdPartyApp: React.FC = () => {
       setFieldSource(updatedFields);
 
       // Check document permissions from the consent
-      const consRes = await fetch(`${API_BASE_URL}/consent-requests/${uivRequestId || ''}/status`);
-      if (consRes.ok) {
-        // Document metadata
-        setAuthorizedDocuments([
-          {
-            id: 'doc-authorized',
-            name: 'Academic Semester Marks Card / Transcript',
-            category: 'transcript',
-            status: 'Authorized for Stream Download',
-            consentId: consentId,
-          },
-        ]);
-      }
-
-      setStatusMessage('Application form successfully filled with authorized identity data from your UIV Vault.');
+      setAuthorizedDocuments([
+        {
+          id: 'doc-authorized',
+          name: 'Academic Semester Marks Card / Transcript',
+          category: 'transcript',
+          status: 'Verified via UIV Vault',
+          consentId: consentId,
+        },
+      ]);
     } catch (err: any) {
       setStatusMessage(err.message || 'Retrieval error occurred.');
     } finally {
@@ -225,15 +228,19 @@ export const ThirdPartyApp: React.FC = () => {
     }
   };
 
+  const handleDismissPopup = () => {
+    setPopupDismissed(true);
+    sessionStorage.setItem('uiv_popup_dismissed', 'true');
+  };
+
   const handleTestRevocationCheck = async () => {
     if (!uivConsentId) return;
-    setStatusMessage('Re-validating authorization status with UIV server...');
     setRetrievingData(true);
 
     try {
       const res = await fetch(`${API_BASE_URL}/third-party/consents/${uivConsentId}/profile`, {
         headers: {
-          'x-recipient-id': PORTAL_METADATA.recipientId,
+          'x-recipient-id': SCHOLARSHIP_DETAILS.recipientId,
         },
       });
 
@@ -241,13 +248,13 @@ export const ThirdPartyApp: React.FC = () => {
       if (!res.ok) {
         if (json.error?.code === 'CONSENT_REVOKED') {
           setConsentStatus('revoked');
-          setStatusMessage('403 Forbidden: UIV confirmed that consent was REVOKED by the identity owner. Subsequent access is blocked.');
+          setStatusMessage('Access Denied (403): UIV verified that consent was revoked by the applicant. Subsequent access is blocked.');
           return;
         }
         throw new Error(json.error?.message || 'Access denied');
       }
 
-      setStatusMessage('Authorization is still ACTIVE. Data is permitted for retrieval.');
+      setStatusMessage('Authorization is active. Access permitted under granted scope.');
     } catch (err: any) {
       setStatusMessage(err.message || 'Error checking authorization');
     } finally {
@@ -261,6 +268,12 @@ export const ThirdPartyApp: React.FC = () => {
     window.open(downloadUrl, '_blank');
   };
 
+  const handleManualFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setManualFile(e.target.files[0]);
+    }
+  };
+
   const handleSubmitApplication = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.fullName || !formData.email || !formData.institution) {
@@ -271,100 +284,96 @@ export const ThirdPartyApp: React.FC = () => {
     setTimeout(() => {
       setSubmitting(false);
       setSubmitted(true);
-    }, 1200);
+      setApplicationRef(`NSP-2026-${Math.floor(10000 + Math.random() * 90000)}`);
+    }, 1000);
   };
 
+  // Determine if the small popup should be visible
+  const shouldShowPopup = !popupDismissed && consentStatus !== 'granted';
+
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col font-sans">
-      {/* Institutional Top Header */}
-      <header className="bg-slate-900 text-white border-b-4 border-amber-500 shadow-md">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div className="min-h-screen bg-slate-50 flex flex-col font-sans text-slate-800 antialiased">
+      {/* Top Government Emblem Bar */}
+      <div className="bg-slate-900 text-slate-400 text-[11px] py-1 px-4 border-b border-slate-800">
+        <div className="max-w-5xl mx-auto flex items-center justify-between">
+          <span>Government of India • Ministry of Education</span>
+          <span className="hidden sm:inline">Official Scholarship Application Portal</span>
+        </div>
+      </div>
+
+      {/* Main Institutional Header */}
+      <header className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center space-x-3.5">
-            <div className="p-2.5 bg-amber-500/20 text-amber-400 rounded-xl border border-amber-500/30">
-              <GraduationCap className="w-8 h-8" />
+            <div className="w-10 h-10 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center shrink-0 shadow-xs">
+              <GraduationCap className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
-                Government of India • Ministry of Education
+              <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                {SCHOLARSHIP_DETAILS.institution}
               </div>
-              <h1 className="text-lg font-black tracking-tight text-white">
-                {PORTAL_METADATA.institution}
+              <h1 className="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+                {SCHOLARSHIP_DETAILS.portalName}
               </h1>
-              <div className="text-xs text-slate-300 font-medium">
-                {PORTAL_METADATA.portalName}
-              </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="text-right hidden sm:block">
-              <div className="text-xs font-semibold text-slate-300">Third-Party Portal</div>
-              <div className="text-[11px] text-emerald-400 font-mono">Port 5174 (Isolated Client)</div>
-            </div>
-            <a
-              href={UIV_BASE_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 transition-colors"
-            >
-              <ExternalLink className="w-3.5 h-3.5 text-amber-400" />
-              <span>Identity Vault (Port 5173)</span>
-            </a>
-          </div>
+          <nav className="hidden md:flex items-center space-x-6 text-xs font-medium text-slate-600">
+            <span className="text-slate-900 font-semibold border-b-2 border-slate-900 pb-1">
+              Application Form
+            </span>
+            <span className="hover:text-slate-900 cursor-pointer">Eligibility Criteria</span>
+            <span className="hover:text-slate-900 cursor-pointer">Guidelines</span>
+            <span className="hover:text-slate-900 cursor-pointer">Helpdesk</span>
+          </nav>
         </div>
       </header>
 
-      {/* Main Body */}
-      <main className="max-w-6xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
-        {/* Scholarship Banner */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 text-amber-800 text-xs font-bold rounded-md border border-amber-200">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              <span>Academic Year 2026–27 Open Application</span>
+      {/* Main Container */}
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full space-y-6">
+        {/* Compact Scholarship Overview Card */}
+        <section className="bg-white rounded-xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div className="space-y-1 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-slate-100 text-slate-700 text-[11px] font-semibold rounded">
+                <span>Scheme: {SCHOLARSHIP_DETAILS.schemeCode}</span>
+                <span>•</span>
+                <span>Session 2026–27</span>
+              </div>
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                {SCHOLARSHIP_DETAILS.scholarshipTitle}
+              </h2>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Direct financial assistance for eligible undergraduate engineering and technical students enrolled in accredited institutions.
+              </p>
             </div>
-            <h2 className="text-2xl font-black text-slate-900 tracking-tight">
-              {PORTAL_METADATA.scholarshipTitle}
-            </h2>
-            <p className="text-xs text-slate-600 max-w-2xl leading-relaxed">
-              Provides direct financial support of <strong className="text-slate-900">{PORTAL_METADATA.grantAmount}</strong> to eligible undergraduate engineering and technical students across recognized state colleges.
-            </p>
-          </div>
 
-          <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl text-xs space-y-2 shrink-0 min-w-[200px]">
-            <div className="flex justify-between text-slate-600">
-              <span>Application Fee:</span>
-              <span className="font-bold text-emerald-700">₹0 (Free)</span>
-            </div>
-            <div className="flex justify-between text-slate-600">
-              <span>Closing Deadline:</span>
-              <span className="font-bold text-slate-800">{PORTAL_METADATA.deadline}</span>
-            </div>
-            <div className="flex justify-between text-slate-600">
-              <span>Verification Mode:</span>
-              <span className="font-bold text-indigo-700">Online via UIV</span>
+            <div className="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 text-xs">
+              <div className="text-slate-500 text-[11px]">Financial Support</div>
+              <div className="text-base font-bold text-slate-900">{SCHOLARSHIP_DETAILS.grantAmount}</div>
+              <div className="text-[11px] text-amber-700 font-medium mt-0.5">Deadline: {SCHOLARSHIP_DETAILS.deadline}</div>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* Status Notification / Error Alert */}
         {statusMessage && (
           <div
-            className={`p-4 rounded-xl border text-xs flex items-center justify-between gap-3 shadow-xs ${
+            className={`p-3.5 rounded-lg border text-xs flex items-center justify-between gap-3 ${
               consentStatus === 'granted'
-                ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900'
                 : consentStatus === 'revoked' || consentStatus === 'denied'
-                ? 'bg-rose-50 border-rose-300 text-rose-900'
-                : 'bg-indigo-50 border-indigo-200 text-indigo-900'
+                ? 'bg-rose-50/80 border-rose-200 text-rose-900'
+                : 'bg-slate-100 border-slate-200 text-slate-800'
             }`}
           >
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               {consentStatus === 'granted' ? (
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               ) : consentStatus === 'revoked' || consentStatus === 'denied' ? (
-                <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
+                <XCircle className="w-4 h-4 text-rose-600 shrink-0" />
               ) : (
-                <AlertCircle className="w-5 h-5 text-indigo-600 shrink-0" />
+                <AlertCircle className="w-4 h-4 text-slate-500 shrink-0" />
               )}
               <span className="font-medium">{statusMessage}</span>
             </div>
@@ -374,87 +383,44 @@ export const ThirdPartyApp: React.FC = () => {
                 type="button"
                 onClick={handleTestRevocationCheck}
                 disabled={retrievingData}
-                className="px-3 py-1 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-lg text-[11px] font-semibold transition-colors flex items-center gap-1 shrink-0"
+                title="Verify live authorization validity with UIV"
+                className="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded text-[11px] font-medium transition-colors flex items-center gap-1 shrink-0"
               >
                 <RefreshCw className={`w-3 h-3 ${retrievingData ? 'animate-spin' : ''}`} />
-                <span>Test Live Revocation</span>
+                <span>Check Access Status</span>
               </button>
             )}
           </div>
         )}
 
-        {/* STEP 2: Intentional, Visible "Fill with UIV" Integration Notification */}
-        {showUivBanner && consentStatus !== 'granted' && (
-          <div className="bg-gradient-to-r from-emerald-900 via-slate-900 to-indigo-950 text-white rounded-2xl p-6 sm:p-7 shadow-lg border border-emerald-500/30 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
-              <div className="space-y-2 max-w-2xl">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/20 text-emerald-300 rounded-full text-xs font-bold border border-emerald-500/30">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  <span>Sovereign Identity Integration</span>
-                </div>
-                <h3 className="text-xl font-black text-white tracking-tight">
-                  Fill this application securely with UIV
-                </h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Reuse your verified master profile and academic documents stored in your private <strong>Unified Identity Vault</strong>.
-                  You review a formal consent letter and decide exactly which attributes and transcripts are shared. No data is shared without your explicit approval.
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
-                <button
-                  type="button"
-                  onClick={handleInitiateUIV}
-                  disabled={initiatingUiv}
-                  className="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                >
-                  <ShieldCheck className="w-4 h-4 text-slate-950" />
-                  <span>{initiatingUiv ? 'Redirecting to Vault...' : 'Continue with UIV'}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-950" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setShowUivBanner(false)}
-                  className="px-4 py-3 bg-slate-800/80 hover:bg-slate-800 text-slate-300 font-semibold text-xs rounded-xl border border-slate-700 transition-colors text-center"
-                >
-                  Fill manually
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Application Form */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="p-6 border-b border-slate-100 flex items-center justify-between">
+        {/* Application Form Surface */}
+        <section className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+          <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
             <div>
-              <h3 className="text-base font-bold text-slate-900">Scholarship Application Form</h3>
-              <p className="text-xs text-slate-500">Candidate identification and academic enrollment credentials</p>
+              <h3 className="text-sm font-bold text-slate-900">Application Form</h3>
+              <p className="text-[11px] text-slate-500">Please provide verified applicant details and supporting documents</p>
             </div>
             {consentStatus === 'granted' && (
-              <span className="px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold rounded-lg flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>UIV Verified Integration Active</span>
+              <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 flex items-center gap-1">
+                <Check className="w-3.5 h-3.5 text-emerald-600" />
+                <span>Verified via UIV</span>
               </span>
             )}
           </div>
 
-          <form onSubmit={handleSubmitApplication} className="p-6 sm:p-8 space-y-6">
-            {/* Section 1: Personal Details */}
+          <form onSubmit={handleSubmitApplication} className="p-6 sm:p-7 space-y-6">
+            {/* Section 1: Applicant Information */}
             <div className="space-y-4">
               <div className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2">
-                1. Personal Information
+                1. Applicant Information
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-bold text-slate-700">Full Name *</label>
+                    <label className="text-xs font-semibold text-slate-700">Full Name *</label>
                     {fieldSource.fullName === 'uiv' && (
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
+                      <span className="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Provided through UIV
                       </span>
                     )}
@@ -467,16 +433,16 @@ export const ThirdPartyApp: React.FC = () => {
                       setFormData({ ...formData, fullName: e.target.value });
                       setFieldSource({ ...fieldSource, fullName: 'manual' });
                     }}
-                    placeholder="e.g. Aarav Sharma"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+                    placeholder="Enter legal full name"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:bg-white"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-bold text-slate-700">Email Address *</label>
+                    <label className="text-xs font-semibold text-slate-700">Email Address *</label>
                     {fieldSource.email === 'uiv' && (
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
+                      <span className="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Provided through UIV
                       </span>
                     )}
@@ -489,16 +455,16 @@ export const ThirdPartyApp: React.FC = () => {
                       setFormData({ ...formData, email: e.target.value });
                       setFieldSource({ ...fieldSource, email: 'manual' });
                     }}
-                    placeholder="e.g. student@example.edu"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+                    placeholder="applicant@example.edu"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:bg-white"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-bold text-slate-700">Phone Number</label>
+                    <label className="text-xs font-semibold text-slate-700">Phone Number</label>
                     {fieldSource.phone === 'uiv' && (
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
+                      <span className="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Provided through UIV
                       </span>
                     )}
@@ -510,17 +476,17 @@ export const ThirdPartyApp: React.FC = () => {
                       setFormData({ ...formData, phone: e.target.value });
                       setFieldSource({ ...fieldSource, phone: 'manual' });
                     }}
-                    placeholder="e.g. +91 98765 43210"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+                    placeholder="+91 00000 00000"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1.5">Scholarship Category</label>
+                  <label className="text-xs font-semibold text-slate-700 block mb-1.5">Scholarship Category</label>
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:bg-white"
                   >
                     <option value="General Merit">General Merit (State Technical Stream)</option>
                     <option value="Economically Weaker Section">Economically Weaker Section (EWS)</option>
@@ -530,18 +496,18 @@ export const ThirdPartyApp: React.FC = () => {
               </div>
             </div>
 
-            {/* Section 2: Academic Credentials */}
+            {/* Section 2: Academic Enrollment */}
             <div className="space-y-4 pt-2">
               <div className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2">
-                2. Academic Enrollment Details
+                2. Academic Enrollment
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-bold text-slate-700">Enrolled College / University *</label>
+                    <label className="text-xs font-semibold text-slate-700">Enrolled College / University *</label>
                     {fieldSource.institution === 'uiv' && (
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
+                      <span className="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Provided through UIV
                       </span>
                     )}
@@ -554,16 +520,16 @@ export const ThirdPartyApp: React.FC = () => {
                       setFormData({ ...formData, institution: e.target.value });
                       setFieldSource({ ...fieldSource, institution: 'manual' });
                     }}
-                    placeholder="e.g. State Institute of Engineering & Technology"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+                    placeholder="Enter accredited institution name"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:bg-white"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-bold text-slate-700">Course / Degree</label>
+                    <label className="text-xs font-semibold text-slate-700">Course / Degree</label>
                     {fieldSource.degree === 'uiv' && (
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
+                      <span className="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Provided through UIV
                       </span>
                     )}
@@ -576,15 +542,36 @@ export const ThirdPartyApp: React.FC = () => {
                       setFieldSource({ ...fieldSource, degree: 'manual' });
                     }}
                     placeholder="e.g. Bachelor of Technology (B.Tech)"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:bg-white"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-bold text-slate-700">Current Semester</label>
+                    <label className="text-xs font-semibold text-slate-700">Branch / Specialization</label>
+                    {fieldSource.branch === 'uiv' && (
+                      <span className="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
+                        <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Provided through UIV
+                      </span>
+                    )}
+                  </div>
+                  <input
+                    type="text"
+                    value={formData.branch}
+                    onChange={(e) => {
+                      setFormData({ ...formData, branch: e.target.value });
+                      setFieldSource({ ...fieldSource, branch: 'manual' });
+                    }}
+                    placeholder="e.g. Computer Science & Engineering"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:bg-white"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="text-xs font-semibold text-slate-700">Current Semester</label>
                     {fieldSource.semester === 'uiv' && (
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
+                      <span className="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Provided through UIV
                       </span>
                     )}
@@ -597,33 +584,33 @@ export const ThirdPartyApp: React.FC = () => {
                       setFieldSource({ ...fieldSource, semester: 'manual' });
                     }}
                     placeholder="e.g. 6th Semester"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:bg-white"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Section 3: Supporting Documents */}
+            {/* Section 3: Document Attachments */}
             <div className="space-y-4 pt-2">
               <div className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2">
-                3. Required Document Attachments
+                3. Required Supporting Documents
               </div>
 
               {authorizedDocuments.length > 0 ? (
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {authorizedDocuments.map((doc, idx) => (
                     <div
                       key={idx}
-                      className="p-4 bg-emerald-50/60 border border-emerald-200 rounded-xl flex items-center justify-between"
+                      className="p-3.5 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="p-2 bg-emerald-100 text-emerald-700 rounded-lg">
-                          <FileCheck className="w-5 h-5" />
+                        <div className="p-2 bg-emerald-50 text-emerald-700 rounded border border-emerald-100">
+                          <FileCheck className="w-4 h-4" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-slate-900">{doc.name}</div>
+                          <div className="text-xs font-semibold text-slate-900">{doc.name}</div>
                           <div className="text-[11px] text-emerald-700 font-medium">
-                            Authorized via UIV Consent ({doc.category})
+                            {doc.status}
                           </div>
                         </div>
                       </div>
@@ -631,71 +618,179 @@ export const ThirdPartyApp: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleDownloadDocument(doc)}
-                        className="px-3 py-1.5 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors"
+                        className="px-3 py-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded text-xs font-medium flex items-center gap-1.5 transition-colors"
                       >
-                        <Download className="w-3.5 h-3.5 text-emerald-700" />
+                        <Download className="w-3.5 h-3.5 text-slate-500" />
                         <span>Stream & Verify</span>
                       </button>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-500 flex items-center justify-between">
-                  <span>No documents attached yet. Click "Continue with UIV" above to import your authorized transcript from the vault.</span>
+                <div className="p-4 bg-slate-50 border border-slate-200/90 rounded-lg space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="text-xs font-semibold text-slate-800">Academic Semester Marks Card / Transcript</div>
+                      <div className="text-[11px] text-slate-500">PDF format, maximum size 5MB</div>
+                    </div>
+                    {manualFile && (
+                      <span className="text-[11px] text-emerald-700 font-medium bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                        {manualFile.name}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 rounded text-xs font-medium text-slate-700 hover:bg-slate-100 transition-colors">
+                      <Upload className="w-3.5 h-3.5 text-slate-500" />
+                      <span>{manualFile ? 'Change File' : 'Upload Manually'}</span>
+                      <input
+                        type="file"
+                        accept=".pdf"
+                        onChange={handleManualFileUpload}
+                        className="hidden"
+                      />
+                    </label>
+                    <span className="text-[11px] text-slate-400">or reuse from UIV Vault using the popup</span>
+                  </div>
                 </div>
               )}
             </div>
 
-            {/* Declaration & Submit */}
+            {/* Section 4: Declaration & Submit */}
             <div className="pt-4 border-t border-slate-100 space-y-4">
-              <label className="flex items-center gap-2.5 cursor-pointer">
+              <label className="flex items-start gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   required
                   checked={formData.declarationSigned}
                   onChange={(e) => setFormData({ ...formData, declarationSigned: e.target.checked })}
-                  className="w-4 h-4 text-amber-600 rounded border-slate-300 focus:ring-amber-500 cursor-pointer"
+                  className="w-4 h-4 text-slate-900 rounded border-slate-300 focus:ring-slate-900 mt-0.5 cursor-pointer"
                 />
-                <span className="text-xs font-medium text-slate-700">
-                  I hereby declare that all details provided in this scholarship application are true and correct.
+                <span className="text-xs text-slate-600 leading-relaxed">
+                  I hereby declare that all particulars stated in this scholarship application are true and correct. I understand that misrepresentation of identity or academic standing will result in immediate disqualification.
                 </span>
               </label>
 
               {submitted ? (
-                <div className="p-4 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-xl font-bold text-xs text-center flex items-center justify-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                  <span>Application Successfully Submitted! Application Reference: SCH-2026-08492</span>
+                <div className="p-4 bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-lg text-xs space-y-1">
+                  <div className="font-bold flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+                    <span>Application Submitted Successfully</span>
+                  </div>
+                  <div className="text-slate-600 text-[11px]">
+                    Application Reference Number: <strong className="font-mono text-slate-900">{applicationRef}</strong>
+                  </div>
                 </div>
               ) : (
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full sm:w-auto px-8 py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                >
-                  <Send className="w-4 h-4 text-amber-400" />
-                  <span>{submitting ? 'Submitting Application...' : 'Submit Scholarship Application'}</span>
-                </button>
+                <div className="flex items-center justify-between pt-2">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs rounded-lg transition-colors shadow-xs disabled:opacity-50 cursor-pointer flex items-center gap-2"
+                  >
+                    <Send className="w-3.5 h-3.5 text-amber-400" />
+                    <span>{submitting ? 'Submitting Application...' : 'Submit Application'}</span>
+                  </button>
+                  <span className="text-[11px] text-slate-400">No application submission fees required</span>
+                </div>
               )}
             </div>
           </form>
-        </div>
+        </section>
       </main>
 
       {/* Institutional Footer */}
-      <footer className="bg-slate-900 text-slate-400 text-xs py-6 border-t border-slate-800 mt-12">
-        <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <footer className="bg-white border-t border-slate-200 text-slate-500 text-xs py-6 mt-12">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <div>
-            © 2026 Department of Higher Education • Demonstration Portal for FS-PS04 UIV Integration
+            © 2026 {SCHOLARSHIP_DETAILS.institution} • {SCHOLARSHIP_DETAILS.ministry}
           </div>
-          <div className="flex items-center gap-4 text-slate-300">
-            <span>External Client Port: 5174</span>
+          <div className="flex items-center gap-4 text-[11px] text-slate-400">
+            <span className="hover:text-slate-600 cursor-pointer">Privacy Policy</span>
             <span>•</span>
-            <a href={UIV_BASE_URL} target="_blank" rel="noreferrer" className="text-amber-400 hover:underline">
-              UIV Platform (Port 5173)
-            </a>
+            <span className="hover:text-slate-600 cursor-pointer">Terms of Service</span>
+            <span>•</span>
+            <span className="hover:text-slate-600 cursor-pointer">Helpdesk</span>
           </div>
         </div>
       </footer>
+
+      {/* STEP 2: The Small, Discreet, Contextual "Fill with UIV" Notification Popup */}
+      {shouldShowPopup && (
+        <aside
+          role="dialog"
+          aria-label="Fill with UIV"
+          className="fixed bottom-6 right-6 z-50 w-80 sm:w-88 bg-white border border-slate-200/90 rounded-2xl shadow-xl p-4 sm:p-5 transition-all animate-in fade-in slide-in-from-bottom-4 duration-200"
+        >
+          {/* Header with Title and Dismiss (X) */}
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center space-x-2.5">
+              <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-100 shrink-0">
+                <ShieldCheck className="w-4 h-4" />
+              </div>
+              <div>
+                <h4 className="text-xs font-bold text-slate-900 leading-tight">Fill with UIV</h4>
+                <p className="text-[10px] text-slate-500 font-medium">Secure identity reuse</p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleDismissPopup}
+              title="Dismiss notification"
+              className="p-1 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* Description */}
+          <p className="text-[11px] text-slate-600 mt-2.5 leading-relaxed">
+            Use your saved identity details and documents to complete this application securely.
+          </p>
+
+          {/* What can be reused list */}
+          <div className="mt-2.5 pt-2.5 border-t border-slate-100 space-y-1 text-[11px] text-slate-600">
+            <div className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+              <span>Identity profile</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+              <span>Required documents</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+              <span>Consent-controlled sharing</span>
+            </div>
+          </div>
+
+          {/* Primary Action Button */}
+          <div className="mt-3.5 space-y-2">
+            <button
+              type="button"
+              onClick={handleInitiateUIV}
+              disabled={initiatingUiv}
+              className="w-full py-2 px-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+            >
+              <span>{initiatingUiv ? 'Connecting to Vault...' : 'Continue with UIV'}</span>
+              <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+            </button>
+
+            <div className="flex items-center justify-between text-[10px] text-slate-400 px-1">
+              <span>You decide what to share</span>
+              <button
+                type="button"
+                onClick={handleDismissPopup}
+                className="hover:text-slate-600 underline cursor-pointer"
+              >
+                Fill manually
+              </button>
+            </div>
+          </div>
+        </aside>
+      )}
     </div>
   );
 };

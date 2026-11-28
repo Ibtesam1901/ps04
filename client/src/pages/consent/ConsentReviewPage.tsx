@@ -193,9 +193,9 @@ export const ConsentReviewPage: React.FC = () => {
           <span>Back to Consents</span>
         </Link>
         {callbackUrl && (
-          <span className="text-[11px] font-medium text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-100 flex items-center gap-1">
-            <ExternalLink className="w-3 h-3" />
-            External Application Request Flow
+          <span className="text-[11px] font-medium text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200 flex items-center gap-1.5">
+            <Building2 className="w-3.5 h-3.5 text-slate-500" />
+            <span>Third-Party Verification Request</span>
           </span>
         )}
       </div>

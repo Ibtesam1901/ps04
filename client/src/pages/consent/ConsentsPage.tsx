@@ -74,16 +74,6 @@ export const ConsentsPage: React.FC = () => {
             Audit which external parties have access to your data. Revoking access takes effect immediately on the API.
           </p>
         </div>
-
-        <a
-          href="http://localhost:5175"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold rounded-xl transition-colors shrink-0"
-        >
-          <span>Verify in 3rd-Party Portal (:5175)</span>
-          <ExternalLink className="w-3.5 h-3.5" />
-        </a>
       </div>
 
       {successMsg && (
@@ -115,10 +105,10 @@ export const ConsentsPage: React.FC = () => {
           </p>
           <div className="mt-5">
             <Link
-              to="/demo-recipient"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl transition-colors"
+              to="/app/applications"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl transition-colors"
             >
-              <span>Simulate a Third-Party Request</span>
+              <span>Browse Opportunity Catalogue</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

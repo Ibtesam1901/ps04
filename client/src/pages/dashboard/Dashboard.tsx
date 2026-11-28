@@ -71,28 +71,29 @@ export const Dashboard: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-emerald-900 to-slate-900 rounded-2xl p-6 text-white shadow-sm border border-emerald-800/50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="bg-white rounded-2xl p-6 sm:p-7 text-slate-900 shadow-sm border border-slate-200/90 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <span className="inline-block px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold rounded-full border border-emerald-500/30 mb-2">
-            FS-PS04 Sovereign Identity Vault
-          </span>
-          <h1 className="text-2xl font-bold tracking-tight">
-            Hello, {profile?.full_name || 'Identity Owner'}
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 text-emerald-800 text-[11px] font-semibold rounded-lg border border-emerald-200/80 mb-2">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Sovereign Identity Space</span>
+          </div>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+            Welcome back, {profile?.full_name || 'Identity Owner'}
           </h1>
-          <p className="text-sm text-slate-300 mt-1">
-            Your personal identity attributes and documents are stored privately under your control.
+          <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl leading-relaxed">
+            Your personal identity attributes and verified documents are stored securely. You maintain full ownership and granular consent control over third-party access.
           </p>
         </div>
 
-        <a
-          href="http://localhost:5175"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold rounded-xl transition-all shadow-md shrink-0"
-        >
-          <span>Open External 3rd-Party Portal (:5175)</span>
-          <ExternalLink className="w-4 h-4" />
-        </a>
+        <div className="flex items-center gap-2 shrink-0">
+          <Link
+            to="/app/vault"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl transition-all shadow-xs"
+          >
+            <FileLock2 className="w-4 h-4 text-emerald-400" />
+            <span>Manage Vault</span>
+          </Link>
+        </div>
       </div>
 
       {/* Overview Metric Cards */}

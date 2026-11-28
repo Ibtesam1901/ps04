@@ -129,22 +129,22 @@ export const ApplicationFormPage: React.FC = () => {
           <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
             <CheckCircle2 className="w-6 h-6" />
           </div>
-          <h2 className="text-lg font-bold text-slate-900">Application Prefilled & Ready!</h2>
+          <h2 className="text-lg font-bold text-slate-900">Application Prefilled & Prepared</h2>
           <p className="text-xs text-slate-500 max-w-md mx-auto mt-2 leading-relaxed">
-            Your form was prefilled directly from your private Sovereign Vault. To test external third-party verification and data retrieval, switch to the Third-Party Portal Simulator!
+            Your application details were populated directly from your private Sovereign Vault. All requested credentials have been formatted according to the opportunity specifications.
           </p>
           <div className="mt-6 flex justify-center gap-3">
             <Link
-              to="/demo-recipient"
-              className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-xl shadow-md transition-colors"
-            >
-              Launch 3rd-Party Verification Demo
-            </Link>
-            <Link
               to="/app/dashboard"
-              className="px-4 py-2.5 border border-slate-200 text-slate-600 font-semibold text-xs rounded-xl hover:bg-slate-50 transition-colors"
+              className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors"
             >
               Return to Vault Dashboard
+            </Link>
+            <Link
+              to="/app/applications"
+              className="px-4 py-2.5 border border-slate-200 text-slate-600 font-semibold text-xs rounded-xl hover:bg-slate-50 transition-colors"
+            >
+              View More Opportunities
             </Link>
           </div>
         </div>
