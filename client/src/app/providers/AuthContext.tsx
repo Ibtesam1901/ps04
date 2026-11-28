@@ -22,17 +22,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     const initAuth = async () => {
-      const token = localStorage.getItem('vault_token');
-      if (token) {
-        try {
-          const res = await api.getMe();
-          setUser(res.user);
-        } catch {
-          api.clearToken();
-          setUser(null);
+      try {
+        const token = localStorage.getItem('vault_token');
+        if (token) {
+          try {
+            const res = await api.getMe();
+            setUser(res.user);
+          } catch {
+            api.clearToken();
+            setUser(null);
+          }
         }
+      } catch (e) {
+        console.warn('Failed to initialize auth from storage', e);
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     };
     initAuth();
   }, []);

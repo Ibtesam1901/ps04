@@ -111,7 +111,7 @@ export const ThirdPartyPortalPage: React.FC = () => {
 
     try {
       const res = await fetch(
-        `http://localhost:5000/api/third-party/consents/${retrievalConsentId}/documents/${docId}`,
+        `http://localhost:5001/api/third-party/consents/${retrievalConsentId}/documents/${docId}`,
         {
           headers: { 'x-recipient-id': recipientId },
         }
