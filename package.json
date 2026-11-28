@@ -1,0 +1,31 @@
+{
+  "name": "unified-identity-vault",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FS-PS04 - Unified Digital Identity & Document Vault",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"blue,green\" \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "build": "npm run build --workspace=shared && npm run build --workspace=server && npm run build --workspace=client",
+    "start": "node server/dist/server.js",
+    "test": "npm run test --workspace=server"
+  },
+  "keywords": [
+    "identity",
+    "vault",
+    "consent",
+    "security",
+    "privacy"
+  ],
+  "author": "FS-PS04 Engineering Team",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}

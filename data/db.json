@@ -1,0 +1,162 @@
+{
+  "users": [],
+  "profiles": [],
+  "documents": [],
+  "applications": [
+    {
+      "id": "a1111111-1111-1111-1111-111111111111",
+      "slug": "state-merit-scholarship",
+      "name": "State Higher Education Merit Scholarship 2026",
+      "description": "Financial grant for meritorious students pursuing technical and professional undergraduate degrees.",
+      "recipient_label": "Department of Higher Education",
+      "purpose": "Eligibility evaluation, merit ranking verification, and financial assistance disbursement.",
+      "enabled": true,
+      "created_at": "2026-11-28T12:31:43.442Z"
+    },
+    {
+      "id": "b2222222-2222-2222-2222-222222222222",
+      "slug": "fintech-swe-internship",
+      "name": "Apex FinTech Software Engineering Internship 2026",
+      "description": "Summer engineering internship program focusing on high-frequency trading and secure distributed ledgers.",
+      "recipient_label": "Apex Financial Technologies Global",
+      "purpose": "Candidate screening, interview scheduling, and academic background verification.",
+      "enabled": true,
+      "created_at": "2026-11-28T12:31:43.443Z"
+    }
+  ],
+  "application_requirements": [
+    {
+      "id": "req-s-1",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "requirement_type": "profile_field",
+      "requirement_key": "full_name",
+      "required": true
+    },
+    {
+      "id": "req-s-2",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "requirement_type": "profile_field",
+      "requirement_key": "email",
+      "required": true
+    },
+    {
+      "id": "req-s-3",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "requirement_type": "profile_field",
+      "requirement_key": "phone",
+      "required": true
+    },
+    {
+      "id": "req-s-4",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "requirement_type": "profile_field",
+      "requirement_key": "institution",
+      "required": true
+    },
+    {
+      "id": "req-s-5",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "requirement_type": "profile_field",
+      "requirement_key": "degree",
+      "required": true
+    },
+    {
+      "id": "req-s-6",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "requirement_type": "profile_field",
+      "requirement_key": "branch",
+      "required": true
+    },
+    {
+      "id": "req-s-7",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "requirement_type": "profile_field",
+      "requirement_key": "semester",
+      "required": true
+    },
+    {
+      "id": "req-s-8",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "requirement_type": "document_category",
+      "requirement_key": "transcript",
+      "required": true
+    },
+    {
+      "id": "req-s-9",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "requirement_type": "document_category",
+      "requirement_key": "income_certificate",
+      "required": true
+    },
+    {
+      "id": "req-s-10",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "requirement_type": "document_category",
+      "requirement_key": "student_id",
+      "required": false
+    },
+    {
+      "id": "req-i-1",
+      "application_id": "b2222222-2222-2222-2222-222222222222",
+      "requirement_type": "profile_field",
+      "requirement_key": "full_name",
+      "required": true
+    },
+    {
+      "id": "req-i-2",
+      "application_id": "b2222222-2222-2222-2222-222222222222",
+      "requirement_type": "profile_field",
+      "requirement_key": "email",
+      "required": true
+    },
+    {
+      "id": "req-i-3",
+      "application_id": "b2222222-2222-2222-2222-222222222222",
+      "requirement_type": "profile_field",
+      "requirement_key": "phone",
+      "required": true
+    },
+    {
+      "id": "req-i-4",
+      "application_id": "b2222222-2222-2222-2222-222222222222",
+      "requirement_type": "profile_field",
+      "requirement_key": "institution",
+      "required": true
+    },
+    {
+      "id": "req-i-5",
+      "application_id": "b2222222-2222-2222-2222-222222222222",
+      "requirement_type": "profile_field",
+      "requirement_key": "degree",
+      "required": true
+    },
+    {
+      "id": "req-i-6",
+      "application_id": "b2222222-2222-2222-2222-222222222222",
+      "requirement_type": "profile_field",
+      "requirement_key": "branch",
+      "required": true
+    },
+    {
+      "id": "req-i-7",
+      "application_id": "b2222222-2222-2222-2222-222222222222",
+      "requirement_type": "document_category",
+      "requirement_key": "resume",
+      "required": true
+    },
+    {
+      "id": "req-i-8",
+      "application_id": "b2222222-2222-2222-2222-222222222222",
+      "requirement_type": "document_category",
+      "requirement_key": "transcript",
+      "required": true
+    }
+  ],
+  "consent_requests": [],
+  "consent_request_fields": [],
+  "consent_request_documents": [],
+  "consents": [],
+  "consent_fields": [],
+  "consent_documents": [],
+  "access_logs": []
+}
