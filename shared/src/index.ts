@@ -1,6 +1,6 @@
-import { DocumentCategory } from './types/index';
+import { DocumentCategory } from './types';
 
-export * from './types/index';
+export * from './types';
 
 export const DOCUMENT_CATEGORIES: { key: DocumentCategory; label: string; description: string }[] = [
   { key: 'resume', label: 'Resume / CV', description: 'Updated professional curriculum vitae' },
