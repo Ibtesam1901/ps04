@@ -84,13 +84,15 @@ export const Dashboard: React.FC = () => {
           </p>
         </div>
 
-        <Link
-          to="/demo-recipient"
+        <a
+          href="http://localhost:5175"
+          target="_blank"
+          rel="noreferrer"
           className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold rounded-xl transition-all shadow-md shrink-0"
         >
-          <span>Test 3rd-Party Portal Simulator</span>
+          <span>Open External 3rd-Party Portal (:5175)</span>
           <ExternalLink className="w-4 h-4" />
-        </Link>
+        </a>
       </div>
 
       {/* Overview Metric Cards */}

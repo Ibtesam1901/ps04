@@ -1,6 +1,31 @@
 {
-  "users": [],
-  "profiles": [],
+  "users": [
+    {
+      "id": "u1111111-1111-1111-1111-111111111111",
+      "email": "aarav.sharma@example.edu",
+      "password_hash": "$2a$10$BMvAcd3BjeQzj.IGEFpgeuTjUIOE8YrisBmx.5JdhD0IaMji4QlIC",
+      "created_at": "2026-11-28T19:35:02.622Z"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "u1111111-1111-1111-1111-111111111111",
+      "full_name": "Aarav Sharma",
+      "email": "aarav.sharma@example.edu",
+      "phone": "+91 98765 43210",
+      "date_of_birth": "2003-08-15",
+      "address_line": "42, Indiranagar 100ft Road",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "postal_code": "560038",
+      "institution": "State Institute of Engineering & Technology",
+      "degree": "Bachelor of Technology (B.Tech)",
+      "branch": "Computer Science & Engineering",
+      "semester": "6th Semester",
+      "created_at": "2026-11-28T19:35:02.623Z",
+      "updated_at": "2026-11-28T19:35:02.623Z"
+    }
+  ],
   "documents": [],
   "applications": [
     {

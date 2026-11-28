@@ -61,7 +61,8 @@ export class DatabaseAdapter {
   private state: DatabaseState;
 
   constructor() {
-    const dataDir = path.resolve(process.cwd(), './data');
+    // Always use the workspace root data directory
+    const dataDir = path.resolve(__dirname, '../../data');
     if (!fs.existsSync(dataDir)) {
       fs.mkdirSync(dataDir, { recursive: true });
     }

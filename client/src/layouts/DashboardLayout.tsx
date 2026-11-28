@@ -48,14 +48,16 @@ export const DashboardLayout: React.FC = () => {
           </div>
 
           <div className="flex items-center space-x-3">
-            {/* Third-Party Portal Simulator Switcher */}
-            <Link
-              to="/demo-recipient"
+            {/* Third-Party Portal Link on Port 5175 */}
+            <a
+              href="http://localhost:5175"
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold rounded-lg border border-indigo-200 transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              <span>Launch 3rd-Party Portal Simulator</span>
-            </Link>
+              <span>Open 3rd-Party Portal (Port 5175)</span>
+            </a>
 
             <div className="h-6 w-px bg-slate-200" />
 

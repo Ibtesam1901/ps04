@@ -75,13 +75,15 @@ export const ConsentsPage: React.FC = () => {
           </p>
         </div>
 
-        <Link
-          to="/demo-recipient"
+        <a
+          href="http://localhost:5175"
+          target="_blank"
+          rel="noreferrer"
           className="inline-flex items-center gap-2 px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold rounded-xl transition-colors shrink-0"
         >
-          <span>Verify Revocation in 3rd-Party Portal</span>
+          <span>Verify in 3rd-Party Portal (:5175)</span>
           <ExternalLink className="w-3.5 h-3.5" />
-        </Link>
+        </a>
       </div>
 
       {successMsg && (
