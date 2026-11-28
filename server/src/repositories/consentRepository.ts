@@ -116,6 +116,13 @@ export class ConsentRepository {
     return this.enrichConsent(consent);
   }
 
+  public findConsentByRequestId(requestId: string): ConsentRecord | undefined {
+    const state = dbAdapter.getState();
+    const consent = state.consents.find((c) => c.consent_request_id === requestId);
+    if (!consent) return undefined;
+    return this.enrichConsent(consent);
+  }
+
   public findConsentsByOwner(ownerId: string): ConsentRecord[] {
     const state = dbAdapter.getState();
     return state.consents

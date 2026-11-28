@@ -82,6 +82,7 @@ export interface ConsentRequest {
   recipient_id: string;
   purpose: string;
   status: ConsentRequestStatus;
+  callback_url?: string | null;
   created_at: string;
   updated_at: string;
   requested_fields: string[];

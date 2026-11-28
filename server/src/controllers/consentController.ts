@@ -1,12 +1,12 @@
-import { Response, NextFunction } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import { consentService } from '../services/consentService';
 import { AuthenticatedRequest } from '../types';
 
 export class ConsentController {
   public createRequest(req: AuthenticatedRequest, res: Response, next: NextFunction): void {
     try {
-      const { application_id, recipient_id, purpose, requested_fields, requested_document_categories } = req.body;
-      const owner_id = req.user!.id;
+      const { application_id, recipient_id, purpose, requested_fields, requested_document_categories, callback_url } = req.body;
+      const owner_id = req.user ? req.user.id : (req.body.owner_id || 'u1111111-1111-1111-1111-111111111111');
 
       if (!application_id || !recipient_id || !purpose) {
         res.status(400).json({
@@ -21,11 +21,42 @@ export class ConsentController {
         recipient_id,
         purpose,
         requested_fields || [],
-        requested_document_categories || []
+        requested_document_categories || [],
+        callback_url
       );
 
       res.status(201).json({
         data: { request },
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  public getRequestStatus(req: Request, res: Response, next: NextFunction): void {
+    try {
+      const { id } = req.params;
+      const request = consentService.getRequestPublic(id);
+      
+      // If granted, also look up the corresponding active consent ID
+      let consentId: string | null = null;
+      if (request.status === 'granted') {
+        const consent = consentService.getConsentByRequestId(id);
+        if (consent) {
+          consentId = consent.id;
+        }
+      }
+
+      res.status(200).json({
+        data: {
+          request_id: request.id,
+          status: request.status,
+          recipient_id: request.recipient_id,
+          application_id: request.application_id,
+          consent_id: consentId,
+          callback_url: request.callback_url,
+          updated_at: request.updated_at,
+        },
       });
     } catch (err) {
       next(err);

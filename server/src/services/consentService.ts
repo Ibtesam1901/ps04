@@ -12,7 +12,8 @@ export class ConsentService {
     recipientId: string,
     purpose: string,
     requestedFields: string[],
-    requestedDocumentCategories: string[]
+    requestedDocumentCategories: string[],
+    callbackUrl?: string | null
   ): ConsentRequest {
     const app = applicationRepository.findById(applicationId);
     if (!app) {
@@ -20,6 +21,26 @@ export class ConsentService {
       error.status = 400;
       error.code = 'INVALID_APPLICATION';
       throw error;
+    }
+
+    // Validate callbackUrl if provided: must be a local or trusted host (http://localhost:* or http://127.0.0.1:*)
+    if (callbackUrl) {
+      let parsed: URL;
+      try {
+        parsed = new URL(callbackUrl);
+      } catch {
+        const error: any = new Error('Malformed callback URL');
+        error.status = 400;
+        error.code = 'MALFORMED_CALLBACK_URL';
+        throw error;
+      }
+      const isLocal = parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1';
+      if (!isLocal) {
+        const error: any = new Error('Invalid callback URL: must target trusted client origin');
+        error.status = 400;
+        error.code = 'INVALID_CALLBACK_URL';
+        throw error;
+      }
     }
 
     const requestId = uuidv4();
@@ -32,6 +53,7 @@ export class ConsentService {
       recipient_id: recipientId,
       purpose,
       status: 'pending',
+      callback_url: callbackUrl || null,
       created_at: now,
       updated_at: now,
       requested_fields: requestedFields,
@@ -77,6 +99,17 @@ export class ConsentService {
       throw error;
     }
 
+    return req;
+  }
+
+  public getRequestPublic(requestId: string): ConsentRequest {
+    const req = consentRepository.findRequestById(requestId);
+    if (!req) {
+      const error: any = new Error('Consent request not found');
+      error.status = 404;
+      error.code = 'REQUEST_NOT_FOUND';
+      throw error;
+    }
     return req;
   }
 
@@ -201,6 +234,10 @@ export class ConsentService {
       }
       return c;
     });
+  }
+
+  public getConsentByRequestId(requestId: string): ConsentRecord | undefined {
+    return consentRepository.findConsentByRequestId(requestId);
   }
 
   public revokeConsent(consentId: string, ownerId: string): void {

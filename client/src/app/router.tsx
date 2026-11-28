@@ -2,7 +2,6 @@ import React from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { DashboardLayout } from '../layouts/DashboardLayout';
-import { ThirdPartyLayout } from '../layouts/ThirdPartyLayout';
 import { Login } from '../pages/auth/Login';
 import { Register } from '../pages/auth/Register';
 import { Dashboard } from '../pages/dashboard/Dashboard';
@@ -13,7 +12,6 @@ import { ApplicationFormPage } from '../pages/applications/ApplicationFormPage';
 import { ConsentReviewPage } from '../pages/consent/ConsentReviewPage';
 import { ConsentsPage } from '../pages/consent/ConsentsPage';
 import { ActivityPage } from '../pages/activity/ActivityPage';
-import { ThirdPartyPortalPage } from '../pages/third-party/ThirdPartyPortalPage';
 import { useAuth } from './providers/AuthContext';
 
 // Home Smart Redirect
@@ -79,13 +77,6 @@ export const router = createBrowserRouter([
       { path: 'consents', element: <ConsentsPage /> },
       { path: 'activity', element: <ActivityPage /> },
       { index: true, element: <Navigate to="dashboard" replace /> },
-    ],
-  },
-  {
-    path: '/demo-recipient',
-    element: <ThirdPartyLayout />,
-    children: [
-      { index: true, element: <ThirdPartyPortalPage /> },
     ],
   },
   {

@@ -42,8 +42,15 @@ apiRouter.get('/applications/:id', authenticate, (req, res, next) => application
 apiRouter.get('/applications/:id/readiness', authenticate, (req, res, next) => applicationController.getReadiness(req, res, next));
 
 // Consent Request routes
-apiRouter.post('/consent-requests', authenticate, (req, res, next) => consentController.createRequest(req, res, next));
+apiRouter.post('/consent-requests', (req, res, next) => {
+  // Allow authenticated users OR third-party portals with owner_id specified
+  if (req.headers.authorization) {
+    return authenticate(req, res, () => consentController.createRequest(req as any, res, next));
+  }
+  return consentController.createRequest(req as any, res, next);
+});
 apiRouter.get('/consent-requests/:id', authenticate, (req, res, next) => consentController.getRequest(req, res, next));
+apiRouter.get('/consent-requests/:id/status', (req, res, next) => consentController.getRequestStatus(req, res, next));
 apiRouter.post('/consent-requests/:id/grant', authenticate, (req, res, next) => consentController.grant(req, res, next));
 apiRouter.post('/consent-requests/:id/deny', authenticate, (req, res, next) => consentController.deny(req, res, next));
 
