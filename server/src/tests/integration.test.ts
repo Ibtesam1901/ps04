@@ -9,6 +9,10 @@ import { retrievalService } from '../services/retrievalService';
 import { auditService } from '../services/auditService';
 
 test('FS-PS04 Full End-to-End System Integration Test', async (t) => {
+  const runId = Date.now();
+  const userAEmail = `aarav.${runId}@example.edu`;
+  const userBEmail = `priya.${runId}@example.edu`;
+
   let userAToken = '';
   let userAId = '';
   let userBId = '';
@@ -17,24 +21,24 @@ test('FS-PS04 Full End-to-End System Integration Test', async (t) => {
   let requestId = '';
 
   await t.test('1. Authentication: Register synthetic users and verify JWT session', async () => {
-    const regA = await authService.register('aarav.sharma@example.edu', 'SecurePassword123!', 'Aarav Sharma');
+    const regA = await authService.register(userAEmail, 'SecurePassword123!', 'Aarav Sharma');
     assert.ok(regA.token, 'Token must be issued');
-    assert.strictEqual(regA.user.email, 'aarav.sharma@example.edu');
+    assert.strictEqual(regA.user.email, userAEmail);
     userAToken = regA.token;
     userAId = regA.user.id;
 
-    const regB = await authService.register('priya.patel@example.edu', 'SecurePassword123!', 'Priya Patel');
+    const regB = await authService.register(userBEmail, 'SecurePassword123!', 'Priya Patel');
     userBId = regB.user.id;
 
     // Login test
-    const loginA = await authService.login('aarav.sharma@example.edu', 'SecurePassword123!');
+    const loginA = await authService.login(userAEmail, 'SecurePassword123!');
     assert.strictEqual(loginA.user.id, userAId);
   });
 
   await t.test('2. Profile: Persist and retrieve complete identity profile', async () => {
     const updated = profileService.updateProfile(userAId, {
       full_name: 'Aarav Sharma',
-      email: 'aarav.sharma@example.edu',
+      email: userAEmail,
       phone: '+91 98765 43210',
       institution: 'State Institute of Technology',
       degree: 'B.Tech',
@@ -140,7 +144,7 @@ test('FS-PS04 Full End-to-End System Integration Test', async (t) => {
     const retrievedProfile = await retrievalService.retrieveProfile(consentId, 'dept-higher-education');
 
     assert.strictEqual(retrievedProfile.full_name, 'Aarav Sharma');
-    assert.strictEqual(retrievedProfile.email, 'aarav.sharma@example.edu');
+    assert.strictEqual(retrievedProfile.email, userAEmail);
     assert.strictEqual(retrievedProfile.institution, 'State Institute of Technology');
 
     // CRITICAL: phone was NOT granted, so it must NOT be present in retrieved profile!
