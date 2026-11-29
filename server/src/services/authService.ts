@@ -8,7 +8,7 @@ import { AuthenticatedUser } from '../types';
 
 export class AuthService {
   public async register(email: string, password: string, fullName: string): Promise<{ token: string; user: AuthenticatedUser }> {
-    const existing = userRepository.findByEmail(email);
+    const existing = await userRepository.findByEmail(email);
     if (existing) {
       const error: any = new Error('An account with this email address already exists');
       error.status = 400;
@@ -20,7 +20,7 @@ export class AuthService {
     const password_hash = await bcrypt.hash(password, salt);
     const userId = uuidv4();
 
-    const userAccount = userRepository.create({
+    const userAccount = await userRepository.create({
       id: userId,
       email,
       password_hash,
@@ -28,7 +28,7 @@ export class AuthService {
     });
 
     // Initialize corresponding profile
-    profileRepository.upsert({
+    await profileRepository.upsert({
       id: userId,
       full_name: fullName,
       email,
@@ -55,7 +55,7 @@ export class AuthService {
   }
 
   public async login(email: string, password: string): Promise<{ token: string; user: AuthenticatedUser }> {
-    const userAccount = userRepository.findByEmail(email);
+    const userAccount = await userRepository.findByEmail(email);
     if (!userAccount) {
       const error: any = new Error('Invalid email or password');
       error.status = 401;
@@ -82,7 +82,7 @@ export class AuthService {
   }
 
   public async me(userId: string): Promise<AuthenticatedUser> {
-    const userAccount = userRepository.findById(userId);
+    const userAccount = await userRepository.findById(userId);
     if (!userAccount) {
       const error: any = new Error('User not found');
       error.status = 404;

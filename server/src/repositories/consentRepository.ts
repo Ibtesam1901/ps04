@@ -1,4 +1,5 @@
 import { dbAdapter } from '../adapters/databaseAdapter';
+import { supabaseAdapter } from '../adapters/supabaseAdapter';
 import {
   ConsentRequest,
   ConsentRecord,
@@ -8,11 +9,47 @@ import {
 
 export class ConsentRepository {
   // Consent Requests
-  public createRequest(
+  public async createRequest(
     request: ConsentRequest,
     fields: string[],
     categories: string[]
-  ): ConsentRequest {
+  ): Promise<ConsentRequest> {
+    if (supabaseAdapter.isAvailable) {
+      try {
+        const client = supabaseAdapter.getClient();
+        await client.from('consent_requests').insert({
+          id: request.id,
+          owner_id: request.owner_id,
+          application_id: request.application_id,
+          recipient_id: request.recipient_id,
+          purpose: request.purpose,
+          status: request.status,
+          callback_url: request.callback_url || null,
+          created_at: request.created_at,
+          updated_at: request.updated_at,
+        });
+
+        if (fields.length > 0) {
+          const fieldRows = fields.map((f) => ({
+            request_id: request.id,
+            field_key: f,
+          }));
+          await client.from('consent_request_fields').insert(fieldRows);
+        }
+
+        if (categories.length > 0) {
+          const docRows = categories.map((cat) => ({
+            request_id: request.id,
+            document_category: cat,
+          }));
+          await client.from('consent_request_documents').insert(docRows);
+        }
+      } catch (err: any) {
+        console.warn('[SUPABASE CONSENT_REPO] Network error during createRequest:', err.message);
+      }
+    }
+
+    // Keep local store synchronized
     const state = dbAdapter.getState();
     state.consent_requests.push(request);
 
@@ -36,26 +73,167 @@ export class ConsentRepository {
     return this.enrichRequest(request);
   }
 
-  public findRequestById(id: string): ConsentRequest | undefined {
+  public async updateRequestOwner(requestId: string, newOwnerId: string): Promise<void> {
+    const now = new Date().toISOString();
+
+    if (supabaseAdapter.isAvailable) {
+      try {
+        const client = supabaseAdapter.getClient();
+        const { error, count } = await client
+          .from('consent_requests')
+          .update({ owner_id: newOwnerId, updated_at: now }, { count: 'exact' })
+          .eq('id', requestId);
+
+        // If not in Supabase yet (e.g. from local store), upsert the request along with fields & docs
+        if (!error && (!count || count === 0)) {
+          const state = dbAdapter.getState();
+          const localReq = state.consent_requests.find((r) => r.id === requestId);
+          if (localReq) {
+            await client.from('consent_requests').upsert({
+              id: localReq.id,
+              owner_id: newOwnerId,
+              application_id: localReq.application_id,
+              recipient_id: localReq.recipient_id,
+              purpose: localReq.purpose,
+              status: localReq.status,
+              callback_url: localReq.callback_url || null,
+              created_at: localReq.created_at,
+              updated_at: now,
+            });
+
+            const fields = state.consent_request_fields.filter((f) => f.request_id === requestId);
+            if (fields.length > 0) {
+              await client.from('consent_request_fields').upsert(
+                fields.map((f) => ({ request_id: requestId, field_key: f.field_key }))
+              );
+            }
+            const docs = state.consent_request_documents.filter((d) => d.request_id === requestId);
+            if (docs.length > 0) {
+              await client.from('consent_request_documents').upsert(
+                docs.map((d) => ({ request_id: requestId, document_category: d.document_category }))
+              );
+            }
+          }
+        }
+      } catch (err: any) {
+        console.warn('[SUPABASE CONSENT_REPO] updateRequestOwner error:', err.message);
+      }
+    }
+
+    const state = dbAdapter.getState();
+    const req = state.consent_requests.find((r) => r.id === requestId);
+    if (req) {
+      req.owner_id = newOwnerId;
+      req.updated_at = now;
+      dbAdapter.saveState();
+    }
+  }
+
+  public async findRequestById(id: string): Promise<ConsentRequest | undefined> {
+    if (supabaseAdapter.isAvailable) {
+      try {
+        const client = supabaseAdapter.getClient();
+        const { data: req, error } = await client
+          .from('consent_requests')
+          .select(`
+            *,
+            application:applications(*),
+            fields:consent_request_fields(field_key),
+            docs:consent_request_documents(document_category)
+          `)
+          .eq('id', id)
+          .maybeSingle();
+
+        if (!error && req) {
+          return {
+            id: req.id,
+            owner_id: req.owner_id,
+            application_id: req.application_id,
+            recipient_id: req.recipient_id,
+            purpose: req.purpose,
+            status: req.status,
+            callback_url: req.callback_url,
+            created_at: req.created_at,
+            updated_at: req.updated_at,
+            requested_fields: (req.fields || []).map((f: any) => f.field_key),
+            requested_document_categories: (req.docs || []).map((d: any) => d.document_category),
+            application: req.application || undefined,
+          };
+        }
+      } catch (err: any) {
+        console.warn('[SUPABASE CONSENT_REPO] findRequestById fallback:', err.message);
+      }
+    }
+
     const state = dbAdapter.getState();
     const req = state.consent_requests.find((r) => r.id === id);
     if (!req) return undefined;
     return this.enrichRequest(req);
   }
 
-  public findRequestsByOwner(ownerId: string): ConsentRequest[] {
+  public async findRequestsByOwner(ownerId: string): Promise<ConsentRequest[]> {
+    if (supabaseAdapter.isAvailable) {
+      try {
+        const client = supabaseAdapter.getClient();
+        const { data, error } = await client
+          .from('consent_requests')
+          .select(`
+            *,
+            application:applications(*),
+            fields:consent_request_fields(field_key),
+            docs:consent_request_documents(document_category)
+          `)
+          .eq('owner_id', ownerId)
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          console.error('[SUPABASE CONSENT_REPO] findConsentsByOwner query error:', error.message);
+        } else if (data) {
+          return data.map((req: any) => ({
+            id: req.id,
+            owner_id: req.owner_id,
+            application_id: req.application_id,
+            recipient_id: req.recipient_id,
+            purpose: req.purpose,
+            status: req.status,
+            callback_url: req.callback_url,
+            created_at: req.created_at,
+            updated_at: req.updated_at,
+            requested_fields: (req.fields || []).map((f: any) => f.field_key),
+            requested_document_categories: (req.docs || []).map((d: any) => d.document_category),
+            application: req.application || undefined,
+          }));
+        }
+      } catch (err: any) {
+        console.warn('[SUPABASE CONSENT_REPO] findRequestsByOwner fallback:', err.message);
+      }
+    }
+
     const state = dbAdapter.getState();
     return state.consent_requests
       .filter((r) => r.owner_id === ownerId)
       .map((r) => this.enrichRequest(r));
   }
 
-  public updateRequestStatus(id: string, status: ConsentRequestStatus): boolean {
+  public async updateRequestStatus(id: string, status: ConsentRequestStatus): Promise<boolean> {
+    const now = new Date().toISOString();
+    if (supabaseAdapter.isAvailable) {
+      try {
+        const client = supabaseAdapter.getClient();
+        await client
+          .from('consent_requests')
+          .update({ status, updated_at: now })
+          .eq('id', id);
+      } catch (err: any) {
+        console.warn('[SUPABASE CONSENT_REPO] updateRequestStatus fallback:', err.message);
+      }
+    }
+
     const state = dbAdapter.getState();
     const req = state.consent_requests.find((r) => r.id === id);
     if (req) {
       req.status = status;
-      req.updated_at = new Date().toISOString();
+      req.updated_at = now;
       dbAdapter.saveState();
       return true;
     }
@@ -80,12 +258,54 @@ export class ConsentRepository {
     };
   }
 
-  // Consents
-  public createConsent(
+  // Consents (Granted Records)
+  public async createConsent(
     consent: ConsentRecord,
     grantedFields: string[],
     grantedDocIds: string[]
-  ): ConsentRecord {
+  ): Promise<ConsentRecord> {
+    if (supabaseAdapter.isAvailable) {
+      try {
+        const client = supabaseAdapter.getClient();
+        const { error: insConsentErr } = await client.from('consents').insert({
+          id: consent.id,
+          owner_id: consent.owner_id,
+          application_id: consent.application_id,
+          recipient_id: consent.recipient_id,
+          consent_request_id: consent.consent_request_id,
+          purpose: consent.purpose,
+          status: consent.status,
+          granted_at: consent.granted_at,
+          expires_at: consent.expires_at || null,
+          revoked_at: consent.revoked_at || null,
+          created_at: consent.created_at,
+          updated_at: consent.updated_at,
+        });
+        if (insConsentErr) {
+          console.error('[SUPABASE CONSENT_REPO] createConsent insert error:', insConsentErr.message);
+        }
+
+        if (grantedFields.length > 0) {
+          const fieldRows = grantedFields.map((f) => ({
+            consent_id: consent.id,
+            field_key: f,
+          }));
+          await client.from('consent_fields').insert(fieldRows);
+        }
+
+        if (grantedDocIds.length > 0) {
+          const docRows = grantedDocIds.map((docId) => ({
+            consent_id: consent.id,
+            document_id: docId,
+          }));
+          await client.from('consent_documents').insert(docRows);
+        }
+      } catch (err: any) {
+        console.warn('[SUPABASE CONSENT_REPO] Network error during createConsent:', err.message);
+      }
+    }
+
+    // Keep local store synchronized
     const state = dbAdapter.getState();
     state.consents.push(consent);
 
@@ -109,21 +329,137 @@ export class ConsentRepository {
     return this.enrichConsent(consent);
   }
 
-  public findConsentById(id: string): ConsentRecord | undefined {
+  public async findConsentById(id: string): Promise<ConsentRecord | undefined> {
+    if (supabaseAdapter.isAvailable) {
+      try {
+        const client = supabaseAdapter.getClient();
+        const { data: c, error } = await client
+          .from('consents')
+          .select(`
+            *,
+            application:applications(*),
+            fields:consent_fields(field_key),
+            docs:consent_documents(document_id)
+          `)
+          .eq('id', id)
+          .maybeSingle();
+
+        if (!error && c) {
+          return {
+            id: c.id,
+            owner_id: c.owner_id,
+            application_id: c.application_id,
+            recipient_id: c.recipient_id,
+            consent_request_id: c.consent_request_id,
+            purpose: c.purpose,
+            status: c.status,
+            granted_at: c.granted_at,
+            expires_at: c.expires_at,
+            revoked_at: c.revoked_at,
+            created_at: c.created_at,
+            updated_at: c.updated_at,
+            granted_fields: (c.fields || []).map((f: any) => f.field_key),
+            granted_document_ids: (c.docs || []).map((d: any) => d.document_id),
+            application: c.application || undefined,
+          };
+        }
+      } catch (err: any) {
+        console.warn('[SUPABASE CONSENT_REPO] findConsentById fallback:', err.message);
+      }
+    }
+
     const state = dbAdapter.getState();
     const consent = state.consents.find((c) => c.id === id);
     if (!consent) return undefined;
     return this.enrichConsent(consent);
   }
 
-  public findConsentByRequestId(requestId: string): ConsentRecord | undefined {
+  public async findConsentByRequestId(requestId: string): Promise<ConsentRecord | undefined> {
+    if (supabaseAdapter.isAvailable) {
+      try {
+        const client = supabaseAdapter.getClient();
+        const { data: c, error } = await client
+          .from('consents')
+          .select(`
+            *,
+            application:applications(*),
+            fields:consent_fields(field_key),
+            docs:consent_documents(document_id)
+          `)
+          .eq('consent_request_id', requestId)
+          .maybeSingle();
+
+        if (!error && c) {
+          return {
+            id: c.id,
+            owner_id: c.owner_id,
+            application_id: c.application_id,
+            recipient_id: c.recipient_id,
+            consent_request_id: c.consent_request_id,
+            purpose: c.purpose,
+            status: c.status,
+            granted_at: c.granted_at,
+            expires_at: c.expires_at,
+            revoked_at: c.revoked_at,
+            created_at: c.created_at,
+            updated_at: c.updated_at,
+            granted_fields: (c.fields || []).map((f: any) => f.field_key),
+            granted_document_ids: (c.docs || []).map((d: any) => d.document_id),
+            application: c.application || undefined,
+          };
+        }
+      } catch (err: any) {
+        console.warn('[SUPABASE CONSENT_REPO] findConsentByRequestId fallback:', err.message);
+      }
+    }
+
     const state = dbAdapter.getState();
     const consent = state.consents.find((c) => c.consent_request_id === requestId);
     if (!consent) return undefined;
     return this.enrichConsent(consent);
   }
 
-  public findConsentsByOwner(ownerId: string): ConsentRecord[] {
+  public async findConsentsByOwner(ownerId: string): Promise<ConsentRecord[]> {
+    if (supabaseAdapter.isAvailable) {
+      try {
+        const client = supabaseAdapter.getClient();
+        const { data, error } = await client
+          .from('consents')
+          .select(`
+            *,
+            application:applications(*),
+            fields:consent_fields(field_key),
+            docs:consent_documents(document_id)
+          `)
+          .eq('owner_id', ownerId)
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          console.error('[SUPABASE CONSENT_REPO] findConsentsByOwner query error:', error.message);
+        } else if (data && data.length > 0) {
+          return data.map((c: any) => ({
+            id: c.id,
+            owner_id: c.owner_id,
+            application_id: c.application_id,
+            recipient_id: c.recipient_id,
+            consent_request_id: c.consent_request_id,
+            purpose: c.purpose,
+            status: c.status,
+            granted_at: c.granted_at,
+            expires_at: c.expires_at,
+            revoked_at: c.revoked_at,
+            created_at: c.created_at,
+            updated_at: c.updated_at,
+            granted_fields: (c.fields || []).map((f: any) => f.field_key),
+            granted_document_ids: (c.docs || []).map((d: any) => d.document_id),
+            application: c.application || undefined,
+          }));
+        }
+      } catch (err: any) {
+        console.warn('[SUPABASE CONSENT_REPO] findConsentsByOwner fallback:', err.message);
+      }
+    }
+
     const state = dbAdapter.getState();
     return state.consents
       .filter((c) => c.owner_id === ownerId)
@@ -131,17 +467,41 @@ export class ConsentRepository {
       .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
   }
 
-  public revokeConsent(id: string, ownerId: string): boolean {
+  public async revokeConsent(id: string, ownerId: string): Promise<boolean> {
+    const now = new Date().toISOString();
+    let updatedInSupabase = false;
+
+    if (supabaseAdapter.isAvailable) {
+      try {
+        const client = supabaseAdapter.getClient();
+        const { error, count } = await client
+          .from('consents')
+          .update({
+            status: 'revoked',
+            revoked_at: now,
+            updated_at: now,
+          }, { count: 'exact' })
+          .eq('id', id)
+          .eq('owner_id', ownerId);
+
+        if (!error && count && count > 0) {
+          updatedInSupabase = true;
+        }
+      } catch (err: any) {
+        console.warn('[SUPABASE CONSENT_REPO] revokeConsent error:', err.message);
+      }
+    }
+
     const state = dbAdapter.getState();
     const consent = state.consents.find((c) => c.id === id && c.owner_id === ownerId);
     if (consent) {
       consent.status = 'revoked';
-      consent.revoked_at = new Date().toISOString();
-      consent.updated_at = new Date().toISOString();
+      consent.revoked_at = now;
+      consent.updated_at = now;
       dbAdapter.saveState();
       return true;
     }
-    return false;
+    return updatedInSupabase;
   }
 
   private enrichConsent(consent: ConsentRecord): ConsentRecord {

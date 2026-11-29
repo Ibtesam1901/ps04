@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --port 5175 --host 0.0.0.0",
+    "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview --port 5175"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@unified-vault/shared": "*",

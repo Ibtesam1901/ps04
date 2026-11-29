@@ -16,12 +16,12 @@ export class RetrievalService {
     recipientId?: string
   ): Promise<Partial<UserProfile>> {
     const now = new Date();
-    const consent = consentRepository.findConsentById(consentId);
+    const consent = await consentRepository.findConsentById(consentId);
 
     // Condition 1 & 2: Consent exists
     if (!consent) {
-      this.recordDenial(
-        'unknown',
+      await this.recordDenial(
+        '00000000-0000-0000-0000-000000000000',
         recipientId || 'unknown',
         consentId,
         'profile',
@@ -36,7 +36,7 @@ export class RetrievalService {
 
     // Condition 3: Recipient context match (if provided)
     if (recipientId && consent.recipient_id !== recipientId) {
-      this.recordDenial(
+      await this.recordDenial(
         consent.owner_id,
         recipientId,
         consentId,
@@ -52,7 +52,7 @@ export class RetrievalService {
 
     // Condition 4: Consent status is active
     if (consent.status === 'revoked') {
-      this.recordDenial(
+      await this.recordDenial(
         consent.owner_id,
         consent.recipient_id,
         consentId,
@@ -68,7 +68,7 @@ export class RetrievalService {
 
     // Condition 5: Expiration check
     if (consent.expires_at && new Date(consent.expires_at) <= now) {
-      this.recordDenial(
+      await this.recordDenial(
         consent.owner_id,
         consent.recipient_id,
         consentId,
@@ -83,7 +83,7 @@ export class RetrievalService {
     }
 
     // Fetch full owner profile
-    const fullProfile = profileRepository.findByUserId(consent.owner_id);
+    const fullProfile = await profileRepository.findByUserId(consent.owner_id);
     if (!fullProfile) {
       const error: any = new Error('Owner profile not found');
       error.status = 404;
@@ -104,7 +104,7 @@ export class RetrievalService {
     }
 
     // Audit success
-    auditRepository.log({
+    await auditRepository.log({
       id: uuidv4(),
       owner_id: consent.owner_id,
       recipient_id: consent.recipient_id,
@@ -121,6 +121,34 @@ export class RetrievalService {
     return filteredProfile;
   }
 
+  public async retrieveProfileAndDocuments(
+    consentId: string,
+    recipientId?: string
+  ): Promise<{ profile: Partial<UserProfile>; documents: any[] }> {
+    const profile = await this.retrieveProfile(consentId, recipientId);
+    const consent = await consentRepository.findConsentById(consentId);
+
+    const documents: any[] = [];
+    if (consent && consent.granted_document_ids && consent.granted_document_ids.length > 0) {
+      const allDocs = await documentRepository.findByOwnerId(consent.owner_id);
+      for (const docId of consent.granted_document_ids) {
+        const found = allDocs.find((d) => d.id === docId);
+        if (found) {
+          documents.push({
+            id: found.id,
+            name: found.display_name,
+            category: found.category,
+            original_filename: found.original_filename,
+            mime_type: found.mime_type,
+            file_size: found.file_size,
+          });
+        }
+      }
+    }
+
+    return { profile, documents };
+  }
+
   /**
    * Retrieves a document approved by the user under the given consent ID.
    * Enforces all 9 authorization conditions from Section 16.7 of the PRD.
@@ -131,12 +159,12 @@ export class RetrievalService {
     recipientId?: string
   ): Promise<{ document: VaultDocument; stream: any }> {
     const now = new Date();
-    const consent = consentRepository.findConsentById(consentId);
+    const consent = await consentRepository.findConsentById(consentId);
 
     // Condition 1 & 2: Consent exists
     if (!consent) {
-      this.recordDenial(
-        'unknown',
+      await this.recordDenial(
+        '00000000-0000-0000-0000-000000000000',
         recipientId || 'unknown',
         consentId,
         'document',
@@ -151,7 +179,7 @@ export class RetrievalService {
 
     // Condition 3: Recipient context match
     if (recipientId && consent.recipient_id !== recipientId) {
-      this.recordDenial(
+      await this.recordDenial(
         consent.owner_id,
         recipientId,
         consentId,
@@ -167,7 +195,7 @@ export class RetrievalService {
 
     // Condition 4: Consent status is active
     if (consent.status === 'revoked') {
-      this.recordDenial(
+      await this.recordDenial(
         consent.owner_id,
         consent.recipient_id,
         consentId,
@@ -183,7 +211,7 @@ export class RetrievalService {
 
     // Condition 5: Expiration check
     if (consent.expires_at && new Date(consent.expires_at) <= now) {
-      this.recordDenial(
+      await this.recordDenial(
         consent.owner_id,
         consent.recipient_id,
         consentId,
@@ -200,7 +228,7 @@ export class RetrievalService {
     // Condition 6: Document scope validation
     const isGranted = consent.granted_document_ids.includes(documentId);
     if (!isGranted) {
-      this.recordDenial(
+      await this.recordDenial(
         consent.owner_id,
         consent.recipient_id,
         consentId,
@@ -215,9 +243,9 @@ export class RetrievalService {
     }
 
     // Condition 7: Document exists and belongs to consent owner
-    const document = documentRepository.findById(documentId);
+    const document = await documentRepository.findById(documentId);
     if (!document || document.owner_id !== consent.owner_id) {
-      this.recordDenial(
+      await this.recordDenial(
         consent.owner_id,
         consent.recipient_id,
         consentId,
@@ -234,7 +262,7 @@ export class RetrievalService {
     const stream = await storageAdapter.getFileStream(document.storage_key);
 
     // Audit allowed retrieval
-    auditRepository.log({
+    await auditRepository.log({
       id: uuidv4(),
       owner_id: consent.owner_id,
       recipient_id: consent.recipient_id,
@@ -251,15 +279,15 @@ export class RetrievalService {
     return { document, stream };
   }
 
-  private recordDenial(
+  private async recordDenial(
     ownerId: string,
     recipientId: string,
     consentId: string,
     resourceType: string,
     resourceId: string | null,
     reason: string
-  ): void {
-    auditRepository.log({
+  ): Promise<void> {
+    await auditRepository.log({
       id: uuidv4(),
       owner_id: ownerId,
       recipient_id: recipientId,

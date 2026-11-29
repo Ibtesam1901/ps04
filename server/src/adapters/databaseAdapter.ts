@@ -100,6 +100,14 @@ export class DatabaseAdapter {
     const tempPath = `${this.dbPath}.tmp`;
     fs.writeFileSync(tempPath, JSON.stringify(this.state, null, 2), 'utf8');
     fs.renameSync(tempPath, this.dbPath);
+
+    // Also mirror to workspace root data/db.json if separate
+    try {
+      const rootDbPath = path.resolve(process.cwd(), 'data/db.json');
+      if (rootDbPath !== this.dbPath && fs.existsSync(path.dirname(rootDbPath))) {
+        fs.writeFileSync(rootDbPath, JSON.stringify(this.state, null, 2), 'utf8');
+      }
+    } catch {}
   }
 
   public getState(): DatabaseState {

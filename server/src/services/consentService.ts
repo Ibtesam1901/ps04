@@ -6,7 +6,7 @@ import { auditRepository } from '../repositories/auditRepository';
 import { ConsentRequest, ConsentRecord } from '@unified-vault/shared';
 
 export class ConsentService {
-  public createRequest(
+  public async createRequest(
     ownerId: string,
     applicationId: string,
     recipientId: string,
@@ -14,8 +14,8 @@ export class ConsentService {
     requestedFields: string[],
     requestedDocumentCategories: string[],
     callbackUrl?: string | null
-  ): ConsentRequest {
-    const app = applicationRepository.findById(applicationId);
+  ): Promise<ConsentRequest> {
+    const app = await applicationRepository.findById(applicationId);
     if (!app) {
       const error: any = new Error('Invalid application ID');
       error.status = 400;
@@ -60,13 +60,13 @@ export class ConsentService {
       requested_document_categories: requestedDocumentCategories,
     };
 
-    const created = consentRepository.createRequest(
+    const created = await consentRepository.createRequest(
       requestRecord,
       requestedFields,
       requestedDocumentCategories
     );
 
-    auditRepository.log({
+    await auditRepository.log({
       id: uuidv4(),
       owner_id: ownerId,
       recipient_id: recipientId,
@@ -82,8 +82,8 @@ export class ConsentService {
     return created;
   }
 
-  public getRequest(requestId: string, currentUserId: string): ConsentRequest {
-    const req = consentRepository.findRequestById(requestId);
+  public async getRequest(requestId: string, currentUserId: string): Promise<ConsentRequest> {
+    const req = await consentRepository.findRequestById(requestId);
     if (!req) {
       const error: any = new Error('Consent request not found');
       error.status = 404;
@@ -91,19 +91,25 @@ export class ConsentService {
       throw error;
     }
 
-    // Must be requested for current user or demo recipient
+    // Must be requested for current user, demo recipient, or pending external request being reviewed by the user
     if (req.owner_id !== currentUserId && req.recipient_id !== currentUserId) {
-      const error: any = new Error('Unauthorized to view this consent request');
-      error.status = 403;
-      error.code = 'ACCESS_DENIED';
-      throw error;
+      if (req.status === 'pending') {
+        // Automatically bind pending external authorization request to currently authenticated reviewing user
+        req.owner_id = currentUserId;
+        await consentRepository.updateRequestOwner(requestId, currentUserId);
+      } else {
+        const error: any = new Error('Unauthorized to view this consent request');
+        error.status = 403;
+        error.code = 'ACCESS_DENIED';
+        throw error;
+      }
     }
 
     return req;
   }
 
-  public getRequestPublic(requestId: string): ConsentRequest {
-    const req = consentRepository.findRequestById(requestId);
+  public async getRequestPublic(requestId: string): Promise<ConsentRequest> {
+    const req = await consentRepository.findRequestById(requestId);
     if (!req) {
       const error: any = new Error('Consent request not found');
       error.status = 404;
@@ -113,14 +119,14 @@ export class ConsentService {
     return req;
   }
 
-  public grantConsent(
+  public async grantConsent(
     requestId: string,
     ownerId: string,
     selectedFields: string[],
     selectedDocumentIds: string[],
     expiresAt?: string | null
-  ): ConsentRecord {
-    const req = this.getRequest(requestId, ownerId);
+  ): Promise<ConsentRecord> {
+    const req = await this.getRequest(requestId, ownerId);
 
     if (req.owner_id !== ownerId) {
       const error: any = new Error('Only the identity owner can grant consent');
@@ -137,7 +143,7 @@ export class ConsentService {
     }
 
     // Verify all selected document IDs actually belong to the owner
-    const userDocs = documentRepository.findByOwnerId(ownerId);
+    const userDocs = await documentRepository.findByOwnerId(ownerId);
     const userDocIds = new Set(userDocs.map((d) => d.id));
     for (const docId of selectedDocumentIds) {
       if (!userDocIds.has(docId)) {
@@ -168,10 +174,10 @@ export class ConsentService {
       granted_document_ids: selectedDocumentIds,
     };
 
-    const created = consentRepository.createConsent(consent, selectedFields, selectedDocumentIds);
-    consentRepository.updateRequestStatus(requestId, 'granted');
+    const created = await consentRepository.createConsent(consent, selectedFields, selectedDocumentIds);
+    await consentRepository.updateRequestStatus(requestId, 'granted');
 
-    auditRepository.log({
+    await auditRepository.log({
       id: uuidv4(),
       owner_id: ownerId,
       recipient_id: req.recipient_id,
@@ -188,8 +194,8 @@ export class ConsentService {
     return created;
   }
 
-  public denyConsent(requestId: string, ownerId: string): void {
-    const req = this.getRequest(requestId, ownerId);
+  public async denyConsent(requestId: string, ownerId: string): Promise<void> {
+    const req = await this.getRequest(requestId, ownerId);
 
     if (req.owner_id !== ownerId) {
       const error: any = new Error('Only the identity owner can deny consent');
@@ -205,9 +211,9 @@ export class ConsentService {
       throw error;
     }
 
-    consentRepository.updateRequestStatus(requestId, 'denied');
+    await consentRepository.updateRequestStatus(requestId, 'denied');
 
-    auditRepository.log({
+    await auditRepository.log({
       id: uuidv4(),
       owner_id: ownerId,
       recipient_id: req.recipient_id,
@@ -221,8 +227,8 @@ export class ConsentService {
     });
   }
 
-  public listConsents(ownerId: string): ConsentRecord[] {
-    const list = consentRepository.findConsentsByOwner(ownerId);
+  public async listConsents(ownerId: string): Promise<ConsentRecord[]> {
+    const list = await consentRepository.findConsentsByOwner(ownerId);
     const now = new Date();
 
     // Check expiry
@@ -236,12 +242,12 @@ export class ConsentService {
     });
   }
 
-  public getConsentByRequestId(requestId: string): ConsentRecord | undefined {
-    return consentRepository.findConsentByRequestId(requestId);
+  public async getConsentByRequestId(requestId: string): Promise<ConsentRecord | undefined> {
+    return await consentRepository.findConsentByRequestId(requestId);
   }
 
-  public revokeConsent(consentId: string, ownerId: string): void {
-    const consent = consentRepository.findConsentById(consentId);
+  public async revokeConsent(consentId: string, ownerId: string): Promise<void> {
+    const consent = await consentRepository.findConsentById(consentId);
     if (!consent) {
       const error: any = new Error('Consent record not found');
       error.status = 404;
@@ -256,9 +262,9 @@ export class ConsentService {
       throw error;
     }
 
-    const success = consentRepository.revokeConsent(consentId, ownerId);
+    const success = await consentRepository.revokeConsent(consentId, ownerId);
     if (success) {
-      auditRepository.log({
+      await auditRepository.log({
         id: uuidv4(),
         owner_id: ownerId,
         recipient_id: consent.recipient_id,

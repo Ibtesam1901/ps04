@@ -5,11 +5,11 @@ export class RetrievalController {
   public async getAuthorizedProfile(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const { consentId } = req.params;
-      const recipientId = req.headers['x-recipient-id'] as string;
+      const recipientId = (req.headers['x-recipient-id'] as string) || (req.query.recipient_id as string);
 
-      const profile = await retrievalService.retrieveProfile(consentId, recipientId);
+      const { profile, documents } = await retrievalService.retrieveProfileAndDocuments(consentId, recipientId);
       res.status(200).json({
-        data: { profile },
+        data: { profile, documents },
       });
     } catch (err) {
       next(err);
@@ -19,7 +19,7 @@ export class RetrievalController {
   public async getAuthorizedDocument(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const { consentId, documentId } = req.params;
-      const recipientId = req.headers['x-recipient-id'] as string;
+      const recipientId = (req.headers['x-recipient-id'] as string) || (req.query.recipient_id as string);
 
       const { document, stream } = await retrievalService.retrieveDocument(consentId, documentId, recipientId);
 

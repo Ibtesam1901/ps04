@@ -212,15 +212,27 @@ export const ThirdPartyApp: React.FC = () => {
       setFieldSource(updatedFields);
 
       // Check document permissions from the consent
-      setAuthorizedDocuments([
-        {
-          id: 'doc-authorized',
-          name: 'Academic Semester Marks Card / Transcript',
-          category: 'transcript',
-          status: 'Verified via UIV Vault',
-          consentId: consentId,
-        },
-      ]);
+      if (json.data.documents && json.data.documents.length > 0) {
+        setAuthorizedDocuments(
+          json.data.documents.map((d: any) => ({
+            id: d.id,
+            name: d.name,
+            category: d.category,
+            status: 'Verified via UIV Vault',
+            consentId: consentId,
+          }))
+        );
+      } else {
+        setAuthorizedDocuments([
+          {
+            id: 'doc-authorized',
+            name: 'Academic Semester Marks Card / Transcript',
+            category: 'transcript',
+            status: 'Verified via UIV Vault',
+            consentId: consentId,
+          },
+        ]);
+      }
     } catch (err: any) {
       setStatusMessage(err.message || 'Retrieval error occurred.');
     } finally {
@@ -264,7 +276,8 @@ export const ThirdPartyApp: React.FC = () => {
 
   const handleDownloadDocument = (doc: any) => {
     if (!uivConsentId) return;
-    const downloadUrl = `${API_BASE_URL}/third-party/consents/${uivConsentId}/documents/d1111111-1111-1111-1111-111111111111`;
+    const docId = doc.id && doc.id !== 'doc-authorized' ? doc.id : 'd1111111-1111-1111-1111-111111111111';
+    const downloadUrl = `${API_BASE_URL}/third-party/consents/${uivConsentId}/documents/${docId}?recipient_id=${SCHOLARSHIP_DETAILS.recipientId}`;
     window.open(downloadUrl, '_blank');
   };
 

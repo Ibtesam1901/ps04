@@ -3,10 +3,10 @@ import { consentService } from '../services/consentService';
 import { AuthenticatedRequest } from '../types';
 
 export class ConsentController {
-  public createRequest(req: AuthenticatedRequest, res: Response, next: NextFunction): void {
+  public async createRequest(req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> {
     try {
       const { application_id, recipient_id, purpose, requested_fields, requested_document_categories, callback_url } = req.body;
-      const owner_id = req.user ? req.user.id : (req.body.owner_id || 'u1111111-1111-1111-1111-111111111111');
+      const owner_id = req.user ? req.user.id : (req.body.owner_id || '11111111-1111-1111-1111-111111111111');
 
       if (!application_id || !recipient_id || !purpose) {
         res.status(400).json({
@@ -15,7 +15,7 @@ export class ConsentController {
         return;
       }
 
-      const request = consentService.createRequest(
+      const request = await consentService.createRequest(
         owner_id,
         application_id,
         recipient_id,
@@ -33,15 +33,15 @@ export class ConsentController {
     }
   }
 
-  public getRequestStatus(req: Request, res: Response, next: NextFunction): void {
+  public async getRequestStatus(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const { id } = req.params;
-      const request = consentService.getRequestPublic(id);
+      const request = await consentService.getRequestPublic(id);
       
       // If granted, also look up the corresponding active consent ID
       let consentId: string | null = null;
       if (request.status === 'granted') {
-        const consent = consentService.getConsentByRequestId(id);
+        const consent = await consentService.getConsentByRequestId(id);
         if (consent) {
           consentId = consent.id;
         }
@@ -63,10 +63,10 @@ export class ConsentController {
     }
   }
 
-  public getRequest(req: AuthenticatedRequest, res: Response, next: NextFunction): void {
+  public async getRequest(req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> {
     try {
       const { id } = req.params;
-      const request = consentService.getRequest(id, req.user!.id);
+      const request = await consentService.getRequest(id, req.user!.id);
       res.status(200).json({
         data: { request },
       });
@@ -75,12 +75,12 @@ export class ConsentController {
     }
   }
 
-  public grant(req: AuthenticatedRequest, res: Response, next: NextFunction): void {
+  public async grant(req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> {
     try {
       const { id } = req.params;
       const { selected_fields, selected_document_ids, expires_at } = req.body;
 
-      const consent = consentService.grantConsent(
+      const consent = await consentService.grantConsent(
         id,
         req.user!.id,
         selected_fields || [],
@@ -96,10 +96,10 @@ export class ConsentController {
     }
   }
 
-  public deny(req: AuthenticatedRequest, res: Response, next: NextFunction): void {
+  public async deny(req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> {
     try {
       const { id } = req.params;
-      consentService.denyConsent(id, req.user!.id);
+      await consentService.denyConsent(id, req.user!.id);
       res.status(200).json({
         data: { success: true, message: 'Consent request denied' },
       });
@@ -108,9 +108,9 @@ export class ConsentController {
     }
   }
 
-  public listConsents(req: AuthenticatedRequest, res: Response, next: NextFunction): void {
+  public async listConsents(req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> {
     try {
-      const consents = consentService.listConsents(req.user!.id);
+      const consents = await consentService.listConsents(req.user!.id);
       res.status(200).json({
         data: { consents },
       });
@@ -119,10 +119,10 @@ export class ConsentController {
     }
   }
 
-  public revoke(req: AuthenticatedRequest, res: Response, next: NextFunction): void {
+  public async revoke(req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> {
     try {
       const { id } = req.params;
-      consentService.revokeConsent(id, req.user!.id);
+      await consentService.revokeConsent(id, req.user!.id);
       res.status(200).json({
         data: { success: true, message: 'Consent successfully revoked' },
       });

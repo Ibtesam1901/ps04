@@ -1,15 +1,15 @@
 {
   "users": [
     {
-      "id": "u1111111-1111-1111-1111-111111111111",
+      "id": "11111111-1111-1111-1111-111111111111",
       "email": "aarav.sharma@example.edu",
-      "password_hash": "$2a$10$BMvAcd3BjeQzj.IGEFpgeuTjUIOE8YrisBmx.5JdhD0IaMji4QlIC",
+      "password_hash": "$2a$10$ddjqs0TEevqn/S5Xy6smluKJc0MLAHsiak3U1S1971FIkJBNe3x/y",
       "created_at": "2026-11-28T19:35:02.622Z"
     }
   ],
   "profiles": [
     {
-      "id": "u1111111-1111-1111-1111-111111111111",
+      "id": "11111111-1111-1111-1111-111111111111",
       "full_name": "Aarav Sharma",
       "email": "aarav.sharma@example.edu",
       "phone": "+91 98765 43210",
@@ -177,7 +177,31 @@
       "required": true
     }
   ],
-  "consent_requests": [],
+  "consent_requests": [
+    {
+      "id": "c205377d-5056-4847-8780-3d082bf558ee",
+      "owner_id": "fcd3b1f0-ecb9-47f8-a011-4b723fefc04d",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "purpose": "Verification of academic eligibility, student enrollment status, and direct benefit financial disbursement.",
+      "status": "pending",
+      "callback_url": "http://localhost:5174/",
+      "created_at": "2026-11-29T04:50:18.085Z",
+      "updated_at": "2026-11-29T04:50:18.085Z",
+      "requested_fields": [
+        "full_name",
+        "email",
+        "phone",
+        "institution",
+        "degree",
+        "branch",
+        "semester"
+      ],
+      "requested_document_categories": [
+        "transcript"
+      ]
+    }
+  ],
   "consent_request_fields": [],
   "consent_request_documents": [],
   "consents": [],

@@ -63,7 +63,7 @@ export const Login: React.FC = () => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            placeholder="••••••••"
+            placeholder="Enter password (or click Autofill below)"
           />
         </div>
 

@@ -27,13 +27,21 @@ export const VaultPage: React.FC = () => {
   const [displayName, setDisplayName] = useState('');
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
+  const isSubmittingRef = React.useRef(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
   const fetchDocuments = async () => {
     try {
       const res = await api.listDocuments();
-      setDocuments(res.documents);
+      // Ensure unique documents by ID
+      const seen = new Set<string>();
+      const uniqueDocs = (res.documents || []).filter((doc) => {
+        if (!doc || !doc.id || seen.has(doc.id)) return false;
+        seen.add(doc.id);
+        return true;
+      });
+      setDocuments(uniqueDocs);
     } catch (err: any) {
       setErrorMsg('Failed to load documents');
     } finally {
@@ -63,6 +71,10 @@ export const VaultPage: React.FC = () => {
       return;
     }
 
+    if (isSubmittingRef.current || uploading) {
+      return;
+    }
+    isSubmittingRef.current = true;
     setUploading(true);
     setErrorMsg(null);
     try {
@@ -75,6 +87,7 @@ export const VaultPage: React.FC = () => {
     } catch (err: any) {
       setErrorMsg(err.message || 'Upload failed');
     } finally {
+      isSubmittingRef.current = false;
       setUploading(false);
     }
   };

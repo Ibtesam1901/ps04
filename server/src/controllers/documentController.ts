@@ -38,9 +38,9 @@ export class DocumentController {
     }
   }
 
-  public list(req: AuthenticatedRequest, res: Response, next: NextFunction): void {
+  public async list(req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> {
     try {
-      const documents = documentService.listDocuments(req.user!.id);
+      const documents = await documentService.listDocuments(req.user!.id);
       res.status(200).json({
         data: { documents },
       });

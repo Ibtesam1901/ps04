@@ -37,7 +37,7 @@ test('FS-PS04 Full End-to-End System Integration Test', async (t) => {
   });
 
   await t.test('2. Profile: Persist and retrieve complete identity profile', async () => {
-    const updated = profileService.updateProfile(userAId, {
+    const updated = await profileService.updateProfile(userAId, {
       full_name: 'Aarav Sharma',
       email: userAEmail,
       phone: '+91 98765 43210',
@@ -51,11 +51,11 @@ test('FS-PS04 Full End-to-End System Integration Test', async (t) => {
     });
 
     assert.strictEqual(updated.institution, 'State Institute of Technology');
-    const fetched = profileService.getProfile(userAId);
+    const fetched = await profileService.getProfile(userAId);
     assert.strictEqual(fetched.phone, '+91 98765 43210');
 
     // Tenant boundary: User B cannot access or modify User A's profile via userAId scoping
-    const profileB = profileService.getProfile(userBId);
+    const profileB = await profileService.getProfile(userBId);
     assert.notStrictEqual(profileB.full_name, 'Aarav Sharma');
   });
 
@@ -89,39 +89,39 @@ test('FS-PS04 Full End-to-End System Integration Test', async (t) => {
     unapprovedDocId = incomeDoc.id;
 
     // List documents for owner
-    const docsA = documentService.listDocuments(userAId);
+    const docsA = await documentService.listDocuments(userAId);
     assert.strictEqual(docsA.length, 2);
 
     // Cross-user isolation: User B must not see User A's document
-    const docsB = documentService.listDocuments(userBId);
+    const docsB = await documentService.listDocuments(userBId);
     assert.strictEqual(docsB.length, 0);
 
     // User B direct download attempt must fail
-    assert.throws(() => {
-      documentService.getDocument(docId, userBId);
+    await assert.rejects(async () => {
+      await documentService.getDocument(docId, userBId);
     }, /Document not found or access denied/);
   });
 
   await t.test('4. Applications & Readiness: Check catalogue requirements and readiness scoring', async () => {
-    const apps = applicationService.listApplications();
+    const apps = await applicationService.listApplications();
     assert.ok(apps.length >= 2, 'Must have at least 2 seeded applications');
 
     const scholarshipApp = apps.find((a) => a.slug === 'state-merit-scholarship');
     assert.ok(scholarshipApp, 'Scholarship app exists');
 
-    const readiness = applicationService.calculateReadiness(scholarshipApp!.id, userAId);
+    const readiness = await applicationService.calculateReadiness(scholarshipApp!.id, userAId);
     assert.ok(readiness.score > 0, 'Readiness score calculated');
     assert.ok(readiness.provided_profile_fields.includes('institution'));
     assert.ok(readiness.provided_document_categories.includes('transcript'));
   });
 
   await t.test('5. Consent Flow & Validation: Callback validation & granular scope grant', async () => {
-    const apps = applicationService.listApplications();
+    const apps = await applicationService.listApplications();
     const scholarshipApp = apps.find((a) => a.slug === 'state-merit-scholarship')!;
 
     // Callback security check: reject untrusted external callback URL
-    assert.throws(() => {
-      consentService.createRequest(
+    await assert.rejects(async () => {
+      await consentService.createRequest(
         userAId,
         scholarshipApp.id,
         'dept-higher-education',
@@ -134,7 +134,7 @@ test('FS-PS04 Full End-to-End System Integration Test', async (t) => {
 
     // Valid callback URL from third-party app
     const validCallback = 'http://localhost:5174/?form_id=scholarship_2026';
-    const req = consentService.createRequest(
+    const req = await consentService.createRequest(
       userAId,
       scholarshipApp.id,
       'dept-higher-education',
@@ -149,11 +149,11 @@ test('FS-PS04 Full End-to-End System Integration Test', async (t) => {
     requestId = req.id;
 
     // Public request status endpoint verification
-    const pubReq = consentService.getRequestPublic(requestId);
+    const pubReq = await consentService.getRequestPublic(requestId);
     assert.strictEqual(pubReq.id, requestId);
 
     // User reviews request and grants GRANULAR scope (excludes phone, grants ONLY transcript, NOT income_certificate)
-    const granted = consentService.grantConsent(
+    const granted = await consentService.grantConsent(
       requestId,
       userAId,
       ['full_name', 'email', 'institution'], // Excluded phone!
@@ -167,7 +167,7 @@ test('FS-PS04 Full End-to-End System Integration Test', async (t) => {
     consentId = granted.id;
 
     // Check status lookup by request ID now returns active consent ID
-    const consentByReq = consentService.getConsentByRequestId(requestId);
+    const consentByReq = await consentService.getConsentByRequestId(requestId);
     assert.strictEqual(consentByReq?.id, consentId);
   });
 
@@ -199,10 +199,10 @@ test('FS-PS04 Full End-to-End System Integration Test', async (t) => {
   });
 
   await t.test('7. Denial Workflow: Persisted denial blocks retrieval', async () => {
-    const apps = applicationService.listApplications();
+    const apps = await applicationService.listApplications();
     const app = apps[0];
 
-    const denyReq = consentService.createRequest(
+    const denyReq = await consentService.createRequest(
       userAId,
       app.id,
       'denial-test-recipient',
@@ -212,21 +212,21 @@ test('FS-PS04 Full End-to-End System Integration Test', async (t) => {
     );
 
     // User denies the consent request
-    consentService.denyConsent(denyReq.id, userAId);
-    const updatedDenyReq = consentService.getRequest(denyReq.id, userAId);
+    await consentService.denyConsent(denyReq.id, userAId);
+    const updatedDenyReq = await consentService.getRequest(denyReq.id, userAId);
     assert.strictEqual(updatedDenyReq.status, 'denied');
 
     // Cannot grant a denied request
-    assert.throws(() => {
-      consentService.grantConsent(denyReq.id, userAId, ['full_name'], []);
+    await assert.rejects(async () => {
+      await consentService.grantConsent(denyReq.id, userAId, ['full_name'], []);
     }, /Cannot grant consent on request with status 'denied'/);
   });
 
   await t.test('8. Expiry Enforcement: Expired consent automatically blocks retrieval', async () => {
-    const apps = applicationService.listApplications();
+    const apps = await applicationService.listApplications();
     const app = apps[0];
 
-    const expReq = consentService.createRequest(
+    const expReq = await consentService.createRequest(
       userAId,
       app.id,
       'expiry-recipient',
@@ -237,7 +237,7 @@ test('FS-PS04 Full End-to-End System Integration Test', async (t) => {
 
     // Grant with expired timestamp in the past
     const pastDate = new Date(Date.now() - 3600 * 1000).toISOString();
-    const expConsent = consentService.grantConsent(
+    const expConsent = await consentService.grantConsent(
       expReq.id,
       userAId,
       ['full_name'],
@@ -253,10 +253,10 @@ test('FS-PS04 Full End-to-End System Integration Test', async (t) => {
 
   await t.test('9. Revocation: Immediate platform-mediated access denial', async () => {
     // Identity owner revokes the consent
-    consentService.revokeConsent(consentId, userAId);
+    await consentService.revokeConsent(consentId, userAId);
 
     // Verify status is revoked
-    const consents = consentService.listConsents(userAId);
+    const consents = await consentService.listConsents(userAId);
     const targetConsent = consents.find((c) => c.id === consentId);
     assert.strictEqual(targetConsent?.status, 'revoked');
 
@@ -271,7 +271,7 @@ test('FS-PS04 Full End-to-End System Integration Test', async (t) => {
   });
 
   await t.test('10. Audit & Activity: Verify immutable log trail across all actions', async () => {
-    const logs = auditService.getLogs(userAId);
+    const logs = await auditService.getLogs(userAId);
     assert.ok(logs.length >= 6, 'Audit logs must capture events');
 
     const eventTypes = logs.map((l) => l.event_type);
@@ -281,5 +281,9 @@ test('FS-PS04 Full End-to-End System Integration Test', async (t) => {
     assert.ok(eventTypes.includes('retrieval_allowed'));
     assert.ok(eventTypes.includes('consent_revoked'));
     assert.ok(eventTypes.includes('retrieval_denied'));
+
+    // Clean up test documents so tests do not pollute storage or database
+    if (docId) await documentService.deleteDocument(docId, userAId).catch(() => {});
+    if (unapprovedDocId) await documentService.deleteDocument(unapprovedDocId, userAId).catch(() => {});
   });
 });

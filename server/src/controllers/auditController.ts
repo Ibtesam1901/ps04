@@ -3,9 +3,9 @@ import { auditService } from '../services/auditService';
 import { AuthenticatedRequest } from '../types';
 
 export class AuditController {
-  public list(req: AuthenticatedRequest, res: Response, next: NextFunction): void {
+  public async list(req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> {
     try {
-      const logs = auditService.getLogs(req.user!.id);
+      const logs = await auditService.getLogs(req.user!.id);
       res.status(200).json({
         data: { logs },
       });
