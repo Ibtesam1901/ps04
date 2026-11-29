@@ -2,6 +2,7 @@ import React from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { DashboardLayout } from '../layouts/DashboardLayout';
+import { LandingPage } from '../pages/LandingPage';
 import { Login } from '../pages/auth/Login';
 import { Register } from '../pages/auth/Register';
 import { Dashboard } from '../pages/dashboard/Dashboard';
@@ -14,27 +15,14 @@ import { ConsentsPage } from '../pages/consent/ConsentsPage';
 import { ActivityPage } from '../pages/activity/ActivityPage';
 import { useAuth } from './providers/AuthContext';
 
-// Home Smart Redirect
-const HomeRedirect: React.FC = () => {
-  const { user, loading } = useAuth();
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-900 text-white">
-        <div className="animate-spin rounded-full h-8 w-8 border-2 border-slate-700 border-b-emerald-500"></div>
-      </div>
-    );
-  }
-  return <Navigate to={user ? '/app/dashboard' : '/auth/login'} replace />;
-};
-
 // Protected Route Guard
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, loading } = useAuth();
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
-        <div className="animate-spin rounded-full h-8 w-8 border-2 border-slate-200 border-b-emerald-600"></div>
+      <div className="min-h-screen flex items-center justify-center bg-[#FAF5E4]">
+        <div className="animate-spin rounded-full h-8 w-8 border-2 border-[#E2DDD0] border-b-[#1E3A2E]"></div>
       </div>
     );
   }
@@ -49,7 +37,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
 export const router = createBrowserRouter([
   {
     path: '/',
-    element: <HomeRedirect />,
+    element: <LandingPage />,
   },
   {
     path: '/auth',
@@ -81,6 +69,6 @@ export const router = createBrowserRouter([
   },
   {
     path: '*',
-    element: <Navigate to="/app/dashboard" replace />,
+    element: <Navigate to="/" replace />,
   },
 ]);

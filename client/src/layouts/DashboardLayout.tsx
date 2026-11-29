@@ -1,114 +1,205 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Outlet, NavLink, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../app/providers/AuthContext';
+import { api } from '../services/apiClient';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import {
-  ShieldCheck,
-  LayoutDashboard,
-  UserCheck,
+  LayoutGrid,
+  User,
   FileLock2,
-  FileSpreadsheet,
-  KeyRound,
+  Briefcase,
+  ShieldCheck,
   History,
   LogOut,
-  ExternalLink,
-  ChevronRight,
+  Search,
+  Bell,
+  Menu,
+  X,
 } from 'lucide-react';
 
 export const DashboardLayout: React.FC = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [displayName, setDisplayName] = useState<string>('');
+
+  useEffect(() => {
+    let mounted = true;
+    api
+      .getProfile()
+      .then((res) => {
+        if (mounted && res.profile?.full_name) {
+          setDisplayName(res.profile.full_name);
+        }
+      })
+      .catch(() => {
+        // Fallback to email prefix
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const handleLogout = () => {
     logout();
     navigate('/auth/login');
   };
 
+  const resolvedName = displayName || user?.email?.split('@')[0] || 'Identity Owner';
+  const initials = resolvedName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('') || 'IV';
+
   const navItems = [
-    { label: 'Dashboard', path: '/app/dashboard', icon: LayoutDashboard },
-    { label: 'My Identity Profile', path: '/app/profile', icon: UserCheck },
+    { label: 'Dashboard', path: '/app/dashboard', icon: LayoutGrid },
+    { label: 'Profile', path: '/app/profile', icon: User },
     { label: 'Document Vault', path: '/app/vault', icon: FileLock2 },
-    { label: 'Application Catalogue', path: '/app/applications', icon: FileSpreadsheet },
-    { label: 'Sharing & Consent', path: '/app/consents', icon: KeyRound },
-    { label: 'Activity & Audit Logs', path: '/app/activity', icon: History },
+    { label: 'Applications', path: '/app/applications', icon: Briefcase },
+    { label: 'Consents', path: '/app/consents', icon: ShieldCheck },
+    { label: 'Activity Logs', path: '/app/activity', icon: History },
   ];
 
-  return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      {/* Top Navigation Bar */}
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className="p-2 bg-emerald-50 rounded-xl text-emerald-600 border border-emerald-100">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <div>
-              <span className="font-bold text-slate-900 text-lg leading-tight block">Identity Vault</span>
-              <span className="text-xs text-slate-500 font-medium">User Sovereign Space</span>
-            </div>
+  const SidebarContent = (
+    <div className="flex flex-col h-full justify-between py-6 px-4 bg-[#F5F0E1] border-r border-[#E2DDD0]">
+      <div>
+        <Link to="/" className="block px-2 mb-8">
+          <BrandLogo size="sm" />
+        </Link>
+
+        <nav className="space-y-1">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-150 ${
+                    isActive
+                      ? 'bg-[#1E3A2E] text-[#FFFDF7] shadow-sm'
+                      : 'text-[#4A4E45] hover:bg-[#E8E4D8]/70 hover:text-[#252823]'
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <Icon
+                      className={`w-4 h-4 shrink-0 stroke-[1.85] ${
+                        isActive ? 'text-[#FFFDF7]' : 'text-[#6A6E64]'
+                      }`}
+                    />
+                    <span>{item.label}</span>
+                  </>
+                )}
+              </NavLink>
+            );
+          })}
+        </nav>
+      </div>
+
+      {/* Bottom User Card */}
+      <div className="pt-4 border-t border-[#E2DDD0] flex items-center justify-between gap-2 px-1">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-9 h-9 rounded-full bg-[#4E6353] text-[#FFFDF7] text-xs font-semibold flex items-center justify-center shrink-0">
+            {initials}
           </div>
-
-          <div className="flex items-center space-x-3">
-            <div className="text-right hidden sm:block">
-              <div className="text-xs font-semibold text-slate-800">{user?.email}</div>
-              <div className="text-[11px] text-emerald-600 font-medium flex items-center justify-end gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Verified Session
-              </div>
-            </div>
-
-            <button
-              onClick={handleLogout}
-              title="Sign Out"
-              className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
-            >
-              <LogOut className="w-5 h-5" />
-            </button>
+          <div className="min-w-0">
+            <div className="text-xs font-semibold text-[#252823] truncate">{resolvedName}</div>
+            <div className="text-[11px] text-[#5A5E55]">Verified User</div>
           </div>
         </div>
-      </header>
+        <button
+          type="button"
+          onClick={handleLogout}
+          title="Sign Out"
+          aria-label="Sign Out"
+          className="p-2 rounded-lg text-[#6A6E64] hover:text-[#9B2C2C] hover:bg-[#FDF2F2] transition-colors shrink-0 cursor-pointer"
+        >
+          <LogOut className="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+  );
 
-      {/* Main Body */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1 flex flex-col md:flex-row gap-6">
-        {/* Sidebar Nav */}
-        <aside className="w-full md:w-64 shrink-0">
-          <nav className="bg-white border border-slate-200 rounded-2xl p-2 shadow-sm space-y-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  className={({ isActive }) =>
-                    `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                      isActive
-                        ? 'bg-emerald-600 text-white shadow-sm'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      <div className="flex items-center space-x-3">
-                        <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400'}`} />
-                        <span>{item.label}</span>
-                      </div>
-                      <ChevronRight className={`w-3.5 h-3.5 ${isActive ? 'text-emerald-200' : 'text-slate-300'}`} />
-                    </>
-                  )}
-                </NavLink>
-              );
-            })}
-          </nav>
+  return (
+    <div className="min-h-screen bg-[#FAF5E4] text-[#252823] flex">
+      {/* Desktop Fixed Sidebar */}
+      <aside className="hidden lg:block w-60 shrink-0 sticky top-0 h-screen">
+        {SidebarContent}
+      </aside>
 
-          <div className="mt-4 p-4 bg-emerald-50/60 border border-emerald-100 rounded-2xl text-xs text-slate-600">
-            <div className="font-semibold text-emerald-900 mb-1 flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" /> Granular Privacy
-            </div>
-            Third parties only receive data you explicitly approve. Revoking consent stops all future platform access immediately.
+      {/* Mobile Drawer Overlay */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-40 lg:hidden bg-[#252823]/30 backdrop-blur-[2px]"
+          onClick={() => setMobileOpen(false)}
+        >
+          <aside
+            className="w-64 h-full relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              className="absolute top-5 right-3 p-1.5 rounded-lg text-[#5A5E55] hover:bg-[#E8E4D8]"
+              aria-label="Close menu"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            {SidebarContent}
+          </aside>
+        </div>
+      )}
+
+      {/* Main Content Area */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        {/* Minimal Top Utility Bar */}
+        <header className="h-16 px-5 sm:px-8 flex items-center justify-between lg:justify-end">
+          <div className="flex items-center gap-3 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="p-2 rounded-xl border border-[#E2DDD0] bg-[#FFFDF7] text-[#252823]"
+              aria-label="Open navigation"
+            >
+              <Menu className="w-4 h-4" />
+            </button>
+            <Link to="/app/dashboard">
+              <BrandLogo size="sm" />
+            </Link>
           </div>
-        </aside>
 
-        {/* Content View */}
-        <main className="flex-1 min-w-0">
+          <div className="flex items-center gap-2.5">
+            <Link
+              to="/app/vault"
+              title="Search Document Vault"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-[#5A5E55] hover:text-[#252823] hover:bg-[#EFEAD8] transition-colors"
+            >
+              <Search className="w-4 h-4 stroke-[1.8]" />
+            </Link>
+            <Link
+              to="/app/activity"
+              title="Activity & Audit Logs"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-[#5A5E55] hover:text-[#252823] hover:bg-[#EFEAD8] transition-colors relative"
+            >
+              <Bell className="w-4 h-4 stroke-[1.8]" />
+            </Link>
+            <Link
+              to="/app/profile"
+              title={user?.email || 'Profile'}
+              className="w-8 h-8 rounded-full bg-[#4E6353] text-[#FFFDF7] text-[11px] font-semibold flex items-center justify-center ml-1 shadow-xs"
+            >
+              {initials}
+            </Link>
+          </div>
+        </header>
+
+        {/* Page Outlet */}
+        <main className="flex-1 px-5 sm:px-8 pb-12 pt-1 max-w-6xl w-full mx-auto">
           <Outlet />
         </main>
       </div>

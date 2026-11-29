@@ -2,18 +2,24 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../services/apiClient';
 import { UserProfile, VaultDocument, ConsentRecord, DemoApplication } from '@unified-vault/shared';
+import { LoadingState } from '../../components/ui/StateViews';
+import { FeedbackBanner } from '../../components/ui/FeedbackBanner';
 import {
-  UserCheck,
-  FileLock2,
-  KeyRound,
-  FileSpreadsheet,
-  ArrowRight,
+  FileText,
   ShieldCheck,
-  ExternalLink,
-  CheckCircle2,
-  AlertTriangle,
-  History,
+  Layers,
+  Upload,
+  Rocket,
+  SlidersHorizontal,
+  ArrowUpRight,
 } from 'lucide-react';
+
+function getTimeGreeting(): string {
+  const hour = new Date().getHours();
+  if (hour < 12) return 'Good Morning';
+  if (hour < 17) return 'Good Afternoon';
+  return 'Good Evening';
+}
 
 export const Dashboard: React.FC = () => {
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -21,6 +27,7 @@ export const Dashboard: React.FC = () => {
   const [consents, setConsents] = useState<ConsentRecord[]>([]);
   const [applications, setApplications] = useState<DemoApplication[]>([]);
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
     const loadDashboard = async () => {
@@ -32,11 +39,11 @@ export const Dashboard: React.FC = () => {
           api.listApplications(),
         ]);
         setProfile(profRes.profile);
-        setDocuments(docsRes.documents);
-        setConsents(consentsRes.consents);
-        setApplications(appsRes.applications);
-      } catch (err) {
-        console.error('Error loading dashboard stats', err);
+        setDocuments(docsRes.documents || []);
+        setConsents(consentsRes.consents || []);
+        setApplications(appsRes.applications || []);
+      } catch (err: any) {
+        setErrorMsg(err.message || 'Unable to load vault overview.');
       } finally {
         setLoading(false);
       }
@@ -45,14 +52,9 @@ export const Dashboard: React.FC = () => {
   }, []);
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-[350px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600"></div>
-      </div>
-    );
+    return <LoadingState label="Loading your sovereign vault..." />;
   }
 
-  // Calculate profile completeness
   const profileFields = [
     profile?.full_name,
     profile?.email,
@@ -65,189 +67,166 @@ export const Dashboard: React.FC = () => {
   ];
   const filledFields = profileFields.filter((f) => f && f.trim().length > 0).length;
   const profilePercent = Math.round((filledFields / profileFields.length) * 100);
-
   const activeConsents = consents.filter((c) => c.status === 'active');
+  const firstName = profile?.full_name?.split(' ')[0] || 'Identity Owner';
 
   return (
-    <div className="space-y-6">
-      {/* Welcome Banner */}
-      <div className="bg-white rounded-2xl p-6 sm:p-7 text-slate-900 shadow-sm border border-slate-200/90 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 text-emerald-800 text-[11px] font-semibold rounded-lg border border-emerald-200/80 mb-2">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Sovereign Identity Space</span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
-            Welcome back, {profile?.full_name || 'Identity Owner'}
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl leading-relaxed">
-            Your personal identity attributes and verified documents are stored securely. You maintain full ownership and granular consent control over third-party access.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2 shrink-0">
-          <Link
-            to="/app/vault"
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl transition-all shadow-xs"
-          >
-            <FileLock2 className="w-4 h-4 text-emerald-400" />
-            <span>Manage Vault</span>
-          </Link>
-        </div>
+    <div className="space-y-8 animate-fade-in-up">
+      {/* Greeting Header */}
+      <div>
+        <h1 className="font-serif text-2xl sm:text-3xl font-medium text-[#252823] tracking-tight">
+          {getTimeGreeting()}, {firstName} <span aria-hidden="true">👋</span>
+        </h1>
+        <p className="text-xs sm:text-sm text-[#5A5E55] mt-1">
+          Your digital identity, all in one place.
+        </p>
       </div>
 
-      {/* Overview Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Profile Card */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Profile</span>
-            <div className="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
-              <UserCheck className="w-5 h-5" />
-            </div>
-          </div>
-          <div className="text-2xl font-bold text-slate-900">{profilePercent}%</div>
-          <p className="text-xs text-slate-500 mt-1">Identity attributes completed</p>
-          <div className="w-full bg-slate-100 rounded-full h-1.5 mt-3 overflow-hidden">
-            <div className="bg-emerald-500 h-1.5 rounded-full" style={{ width: `${profilePercent}%` }}></div>
-          </div>
-          <Link
-            to="/app/profile"
-            className="mt-3 text-xs font-semibold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1"
-          >
-            <span>Edit Profile</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
+      {errorMsg && (
+        <FeedbackBanner type="error" message={errorMsg} onDismiss={() => setErrorMsg(null)} />
+      )}
 
-        {/* Documents Card */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Document Vault</span>
-            <div className="p-2 bg-blue-50 text-blue-600 rounded-xl">
-              <FileLock2 className="w-5 h-5" />
+      {/* Primary Row: Identity Overview + 3 Summary Metrics */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        {/* Identity Overview Card (Deep Forest Green with organic contour) */}
+        <Link
+          to="/app/profile"
+          className="lg:col-span-5 group relative rounded-2xl bg-[#1E3A2E] text-[#FFFDF7] p-6 shadow-editorial overflow-hidden flex flex-col justify-between min-h-[168px] hover:shadow-floating transition-all"
+        >
+          {/* Subtle organic mountain/topographic backdrop */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 400 180"
+            className="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0,180 L0,120 Q70,85 140,115 T280,75 T400,55 L400,180 Z"
+              fill="#355E4B"
+            />
+            <path
+              d="M120,180 Q210,110 290,135 T400,90 L400,180 Z"
+              fill="#152920"
+            />
+          </svg>
+
+          <div className="relative z-10 flex items-start justify-between">
+            <div>
+              <h2 className="text-base font-medium text-[#FFFDF7]">Identity Overview</h2>
+              <p className="text-xs text-[#C7CBB8] mt-1">Profile Completeness</p>
+            </div>
+            <span className="p-1.5 rounded-lg bg-white/10 text-[#E8E4D8] opacity-80 group-hover:opacity-100 transition-opacity">
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </span>
+          </div>
+
+          <div className="relative z-10 mt-5">
+            <div className="font-serif text-3xl font-semibold text-[#FFFDF7] mb-3">
+              {profilePercent}%
+            </div>
+            <div className="w-full h-2 rounded-full bg-white/20 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-[#E8E4D8] transition-all duration-700"
+                style={{ width: `${profilePercent}%` }}
+              />
             </div>
           </div>
-          <div className="text-2xl font-bold text-slate-900">{documents.length}</div>
-          <p className="text-xs text-slate-500 mt-1">Private documents stored</p>
-          <div className="w-full bg-slate-100 rounded-full h-1.5 mt-3 overflow-hidden">
-            <div className="bg-blue-500 h-1.5 rounded-full" style={{ width: `${Math.min(documents.length * 25, 100)}%` }}></div>
-          </div>
+        </Link>
+
+        {/* 3 Minimal Metric Cards */}
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <Link
             to="/app/vault"
-            className="mt-3 text-xs font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1"
+            className="bg-[#FFFDF7] border border-[#E2DDD0] rounded-2xl p-5 shadow-card hover:border-[#C7CBB8] hover:shadow-editorial transition-all flex flex-col justify-between min-h-[168px]"
           >
-            <span>Manage Vault</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-
-        {/* Active Consents Card */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Permissions</span>
-            <div className="p-2 bg-amber-50 text-amber-600 rounded-xl">
-              <KeyRound className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-xl bg-[#EAF0EC] text-[#1E3A2E] flex items-center justify-center">
+              <FileText className="w-4 h-4 stroke-[1.85]" />
             </div>
-          </div>
-          <div className="text-2xl font-bold text-slate-900">{activeConsents.length}</div>
-          <p className="text-xs text-slate-500 mt-1">Active platform consents</p>
-          <div className="w-full bg-slate-100 rounded-full h-1.5 mt-3 overflow-hidden">
-            <div className="bg-amber-500 h-1.5 rounded-full" style={{ width: `${activeConsents.length > 0 ? 100 : 0}%` }}></div>
-          </div>
+            <div className="mt-4">
+              <div className="font-serif text-3xl font-semibold text-[#252823]">
+                {documents.length}
+              </div>
+              <div className="text-xs text-[#5A5E55] mt-1 font-medium">Documents</div>
+            </div>
+          </Link>
+
           <Link
             to="/app/consents"
-            className="mt-3 text-xs font-semibold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1"
+            className="bg-[#FFFDF7] border border-[#E2DDD0] rounded-2xl p-5 shadow-card hover:border-[#C7CBB8] hover:shadow-editorial transition-all flex flex-col justify-between min-h-[168px]"
           >
-            <span>Review Consents</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-
-        {/* Applications Card */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Catalogue</span>
-            <div className="p-2 bg-purple-50 text-purple-600 rounded-xl">
-              <FileSpreadsheet className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-xl bg-[#EAF0EC] text-[#1E3A2E] flex items-center justify-center">
+              <ShieldCheck className="w-4 h-4 stroke-[1.85]" />
             </div>
-          </div>
-          <div className="text-2xl font-bold text-slate-900">{applications.length}</div>
-          <p className="text-xs text-slate-500 mt-1">Autofill demo opportunities</p>
-          <div className="w-full bg-slate-100 rounded-full h-1.5 mt-3 overflow-hidden">
-            <div className="bg-purple-500 h-1.5 rounded-full" style={{ width: '100%' }}></div>
-          </div>
+            <div className="mt-4">
+              <div className="font-serif text-3xl font-semibold text-[#252823]">
+                {activeConsents.length}
+              </div>
+              <div className="text-xs text-[#5A5E55] mt-1 font-medium">Active Consents</div>
+            </div>
+          </Link>
+
           <Link
             to="/app/applications"
-            className="mt-3 text-xs font-semibold text-purple-600 hover:text-purple-700 inline-flex items-center gap-1"
+            className="bg-[#FFFDF7] border border-[#E2DDD0] rounded-2xl p-5 shadow-card hover:border-[#C7CBB8] hover:shadow-editorial transition-all flex flex-col justify-between min-h-[168px]"
           >
-            <span>View Applications</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </div>
-
-      {/* Demo Applications Grid */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">Demo Applications (Autofill Showcase)</h2>
-            <p className="text-xs text-slate-500">Apply to opportunities using your prefilled identity profile</p>
-          </div>
-          <Link to="/app/applications" className="text-xs font-semibold text-emerald-600 hover:underline">
-            View All ({applications.length})
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {applications.map((app) => (
-            <div key={app.id} className="p-4 border border-slate-200 rounded-xl hover:border-emerald-300 transition-all bg-slate-50/50">
-              <div className="flex items-start justify-between">
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-slate-200 text-slate-700 rounded-md">
-                    {app.recipient_label}
-                  </span>
-                  <h3 className="text-sm font-bold text-slate-900 mt-2">{app.name}</h3>
-                  <p className="text-xs text-slate-500 mt-1 line-clamp-2">{app.description}</p>
-                </div>
-              </div>
-              <div className="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
-                <span className="text-[11px] text-emerald-700 font-medium flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Autofill Ready
-                </span>
-                <Link
-                  to={`/app/applications/${app.id}`}
-                  className="px-3 py-1.5 bg-white border border-slate-300 hover:border-emerald-500 text-slate-700 text-xs font-semibold rounded-lg transition-colors"
-                >
-                  Apply Form
-                </Link>
-              </div>
+            <div className="w-10 h-10 rounded-xl bg-[#EAF0EC] text-[#1E3A2E] flex items-center justify-center">
+              <Layers className="w-4 h-4 stroke-[1.85]" />
             </div>
-          ))}
+            <div className="mt-4">
+              <div className="font-serif text-3xl font-semibold text-[#252823]">
+                {applications.length}
+              </div>
+              <div className="text-xs text-[#5A5E55] mt-1 font-medium">Applications</div>
+            </div>
+          </Link>
         </div>
       </div>
 
-      {/* Security & Audit Guidance Card */}
-      <div className="bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <div className="p-2.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-xl shrink-0">
-            <ShieldCheck className="w-6 h-6" />
-          </div>
-          <div>
-            <h3 className="text-sm font-bold">Immutable Access Audit Trail</h3>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Every third-party request, approval, data access, and revocation is recorded securely.
-            </p>
-          </div>
+      {/* Quick Actions */}
+      <section className="space-y-3.5">
+        <h2 className="text-sm font-semibold text-[#252823] tracking-tight">Quick Actions</h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Link
+            to="/app/vault"
+            className="group bg-[#FFFDF7] border border-[#E2DDD0] rounded-2xl p-4 sm:p-5 shadow-card hover:border-[#1E3A2E]/40 hover:shadow-editorial transition-all flex items-center gap-4"
+          >
+            <div className="w-10 h-10 rounded-xl bg-[#F3EEDB] text-[#1E3A2E] flex items-center justify-center shrink-0 group-hover:bg-[#1E3A2E] group-hover:text-[#FFFDF7] transition-colors">
+              <Upload className="w-4 h-4 stroke-[1.85]" />
+            </div>
+            <div>
+              <div className="text-sm font-semibold text-[#252823]">Upload Document</div>
+              <div className="text-xs text-[#5A5E55] mt-0.5">Add to your vault</div>
+            </div>
+          </Link>
+
+          <Link
+            to="/app/applications"
+            className="group bg-[#FFFDF7] border border-[#E2DDD0] rounded-2xl p-4 sm:p-5 shadow-card hover:border-[#1E3A2E]/40 hover:shadow-editorial transition-all flex items-center gap-4"
+          >
+            <div className="w-10 h-10 rounded-xl bg-[#F3EEDB] text-[#1E3A2E] flex items-center justify-center shrink-0 group-hover:bg-[#1E3A2E] group-hover:text-[#FFFDF7] transition-colors">
+              <Rocket className="w-4 h-4 stroke-[1.85]" />
+            </div>
+            <div>
+              <div className="text-sm font-semibold text-[#252823]">Apply to Opportunity</div>
+              <div className="text-xs text-[#5A5E55] mt-0.5">Use your saved data</div>
+            </div>
+          </Link>
+
+          <Link
+            to="/app/consents"
+            className="group bg-[#FFFDF7] border border-[#E2DDD0] rounded-2xl p-4 sm:p-5 shadow-card hover:border-[#1E3A2E]/40 hover:shadow-editorial transition-all flex items-center gap-4"
+          >
+            <div className="w-10 h-10 rounded-xl bg-[#F3EEDB] text-[#1E3A2E] flex items-center justify-center shrink-0 group-hover:bg-[#1E3A2E] group-hover:text-[#FFFDF7] transition-colors">
+              <SlidersHorizontal className="w-4 h-4 stroke-[1.85]" />
+            </div>
+            <div>
+              <div className="text-sm font-semibold text-[#252823]">Manage Consent</div>
+              <div className="text-xs text-[#5A5E55] mt-0.5">Review &amp; control access</div>
+            </div>
+          </Link>
         </div>
-        <Link
-          to="/app/activity"
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition-colors shrink-0"
-        >
-          <History className="w-3.5 h-3.5" />
-          <span>View Audit Log</span>
-        </Link>
-      </div>
+      </section>
     </div>
   );
 };

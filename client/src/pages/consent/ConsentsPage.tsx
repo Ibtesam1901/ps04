@@ -1,25 +1,30 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../services/apiClient';
 import { ConsentRecord } from '@unified-vault/shared';
 import {
   KeyRound,
-  ShieldCheck,
   Building2,
-  Trash2,
-  AlertCircle,
   CheckCircle2,
+  AlertCircle,
   Clock,
   Ban,
   ArrowRight,
-  ExternalLink,
   RefreshCw,
-  ShieldAlert,
 } from 'lucide-react';
+import { StatusBadge } from '../../components/ui/StatusBadge';
+import { Button } from '../../components/ui/Button';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
+import { FeedbackBanner } from '../../components/ui/FeedbackBanner';
+import { EmptyState, LoadingState } from '../../components/ui/StateViews';
+
+type ConsentTab = 'active' | 'revoked' | 'expired';
 
 export const ConsentsPage: React.FC = () => {
   const [consents, setConsents] = useState<ConsentRecord[]>([]);
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState<ConsentTab>('active');
+  const [consentToRevoke, setConsentToRevoke] = useState<ConsentRecord | null>(null);
   const [revokingId, setRevokingId] = useState<string | null>(null);
   const [retryingId, setRetryingId] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -28,8 +33,8 @@ export const ConsentsPage: React.FC = () => {
   const fetchConsents = async () => {
     try {
       const res = await api.listConsents();
-      setConsents(res.consents);
-    } catch (err: any) {
+      setConsents(res.consents || []);
+    } catch {
       setErrorMsg('Failed to load consents');
     } finally {
       setLoading(false);
@@ -40,26 +45,39 @@ export const ConsentsPage: React.FC = () => {
     fetchConsents();
   }, []);
 
-  const handleRevoke = async (consent: ConsentRecord) => {
-    if (
-      !confirm(
-        `Are you sure you want to revoke consent for '${consent.application?.recipient_label || consent.recipient_id}'? This will immediately block future platform data retrieval.`
-      )
-    ) {
-      return;
-    }
+  const counts = useMemo(
+    () => ({
+      active: consents.filter((c) => c.status === 'active').length,
+      revoked: consents.filter((c) => c.status === 'revoked').length,
+      expired: consents.filter((c) => c.status === 'expired').length,
+    }),
+    [consents]
+  );
 
-    setRevokingId(consent.id);
+  const filteredConsents = useMemo(
+    () => consents.filter((c) => c.status === activeTab),
+    [consents, activeTab]
+  );
+
+  const confirmRevoke = async () => {
+    if (!consentToRevoke) return;
+    setRevokingId(consentToRevoke.id);
     setErrorMsg(null);
     setSuccessMsg(null);
 
     try {
-      const res = await api.revokeConsent(consent.id);
+      const res = await api.revokeConsent(consentToRevoke.id);
       if (res.consent?.recipient_deletion_status === 'confirmed') {
-        setSuccessMsg(`Consent revoked and recipient acknowledged complete deletion of stored identity data and documents.`);
+        setSuccessMsg(
+          'Consent revoked and recipient acknowledged complete deletion of stored identity data and documents.'
+        );
       } else {
-        setSuccessMsg(`Consent revoked. Subsequent platform-mediated data retrieval attempts are blocked immediately.`);
+        setSuccessMsg(
+          'Consent revoked. Subsequent platform-mediated data retrieval attempts are blocked immediately.'
+        );
       }
+      setConsentToRevoke(null);
+      setActiveTab('revoked');
       await fetchConsents();
     } catch (err: any) {
       setErrorMsg(err.message || 'Failed to revoke consent');
@@ -76,7 +94,9 @@ export const ConsentsPage: React.FC = () => {
     try {
       const res = await api.retryConsentDeletion(consentId);
       if (res.consent?.recipient_deletion_status === 'confirmed') {
-        setSuccessMsg('Recipient acknowledged successful deletion of all identity data and documents.');
+        setSuccessMsg(
+          'Recipient acknowledged successful deletion of all identity data and documents.'
+        );
       } else {
         setErrorMsg('Recipient deletion notification could not be confirmed. You may retry again.');
       }
@@ -89,163 +109,182 @@ export const ConsentsPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-emerald-600 font-semibold text-xs uppercase tracking-wider mb-1">
-            <KeyRound className="w-4 h-4" />
-            <span>Active & Historic Permissions</span>
-          </div>
-          <h1 className="text-xl font-bold text-slate-900">Sharing & Consent Management</h1>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Audit which external parties have access to your data. Revoking access takes effect immediately on the API.
-          </p>
-        </div>
+    <div className="space-y-6 animate-fade-in-up">
+      {/* Header */}
+      <div>
+        <h1 className="font-serif text-2xl sm:text-3xl font-medium text-[#252823] tracking-tight">
+          Consents
+        </h1>
+        <p className="text-xs sm:text-sm text-[#5A5E55] mt-1">
+          Manage which organizations can access your data. Revoking access takes effect immediately.
+        </p>
       </div>
 
       {successMsg && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-          <span>{successMsg}</span>
-        </div>
+        <FeedbackBanner type="success" message={successMsg} onDismiss={() => setSuccessMsg(null)} />
+      )}
+      {errorMsg && (
+        <FeedbackBanner type="error" message={errorMsg} onDismiss={() => setErrorMsg(null)} />
       )}
 
-      {errorMsg && (
-        <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
-          <span>{errorMsg}</span>
-        </div>
-      )}
+      {/* Filter Tabs */}
+      <div className="border-b border-[#E2DDD0] flex items-center gap-6">
+        {(['active', 'revoked', 'expired'] as ConsentTab[]).map((tab) => {
+          const isCurrent = activeTab === tab;
+          const label = tab.charAt(0).toUpperCase() + tab.slice(1);
+          return (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setActiveTab(tab)}
+              className={`pb-3 text-xs sm:text-[13px] font-medium border-b-2 transition-colors cursor-pointer ${
+                isCurrent
+                  ? 'border-[#1E3A2E] text-[#252823] font-semibold'
+                  : 'border-transparent text-[#5A5E55] hover:text-[#252823]'
+              }`}
+            >
+              {label} ({counts[tab]})
+            </button>
+          );
+        })}
+      </div>
 
       {loading ? (
-        <div className="flex items-center justify-center min-h-[250px]">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600"></div>
-        </div>
+        <LoadingState label="Loading consent records..." />
       ) : consents.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm">
-          <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-400 flex items-center justify-center mx-auto mb-3">
-            <KeyRound className="w-6 h-6" />
-          </div>
-          <h3 className="text-sm font-bold text-slate-800">No Consent Grants Issued Yet</h3>
-          <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-            When a third-party organization requests verification data and you approve it, active permissions appear here.
-          </p>
-          <div className="mt-5">
+        <EmptyState
+          icon={<KeyRound className="w-5 h-5" />}
+          title="No Consent Grants Issued Yet"
+          description="When a third-party organization requests verification data and you approve it, active permissions appear here."
+          action={
             <Link
               to="/app/applications"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1E3A2E] hover:bg-[#162C22] text-[#FFFDF7] text-xs font-medium"
             >
-              <span>Browse Opportunity Catalogue</span>
+              <span>Browse Application Catalogue</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
-          </div>
-        </div>
+          }
+        />
+      ) : filteredConsents.length === 0 ? (
+        <EmptyState
+          icon={<KeyRound className="w-5 h-5" />}
+          title={`No ${activeTab} consents`}
+          description={`You do not have any ${activeTab} consent grants at the moment.`}
+        />
       ) : (
         <div className="space-y-4">
-          {consents.map((c) => {
+          {filteredConsents.map((c) => {
             const isActive = c.status === 'active';
             const isRevoked = c.status === 'revoked';
-            const isExpired = c.status === 'expired';
 
             return (
               <div
                 key={c.id}
-                className={`bg-white border rounded-2xl p-5 shadow-sm transition-all ${
-                  isActive ? 'border-emerald-200' : 'border-slate-200 opacity-90'
-                }`}
+                className="bg-[#FFFDF7] border border-[#E2DDD0] rounded-2xl p-5 sm:p-6 shadow-card transition-all"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`p-2.5 rounded-xl ${
-                        isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'
-                      }`}
-                    >
-                      <Building2 className="w-5 h-5" />
+                {/* Top Summary Row */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-start sm:items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-[#F3EEDB] border border-[#E2DDD0] text-[#1E3A2E] flex items-center justify-center shrink-0">
+                      <Building2 className="w-5 h-5 stroke-[1.75]" />
                     </div>
                     <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-sm font-bold text-slate-900">
-                          {c.application?.recipient_label || c.recipient_id}
-                        </h3>
-                        <span
-                          className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                            isActive
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : isRevoked
-                              ? 'bg-rose-100 text-rose-800'
-                              : 'bg-amber-100 text-amber-800'
-                          }`}
-                        >
-                          {c.status}
-                        </span>
-                      </div>
-                      <div className="text-[11px] text-slate-500 mt-0.5">
-                        Application: {c.application?.name || 'General Opportunity'}
-                      </div>
+                      <h2 className="text-sm sm:text-[15px] font-semibold text-[#252823]">
+                        {c.application?.recipient_label || c.recipient_id}
+                      </h2>
+                      <p className="text-xs text-[#5A5E55] mt-0.5">
+                        Access to: Profile ({c.granted_fields.length} fields) · Documents (
+                        {c.granted_document_ids.length})
+                      </p>
                     </div>
                   </div>
 
-                  {isActive && (
-                    <button
-                      onClick={() => handleRevoke(c)}
-                      disabled={revokingId === c.id}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold rounded-xl transition-colors disabled:opacity-50 shrink-0"
-                    >
-                      <Ban className="w-3.5 h-3.5" />
-                      <span>{revokingId === c.id ? 'Revoking...' : 'Revoke Access'}</span>
-                    </button>
-                  )}
+                  <div className="flex flex-wrap items-center gap-3 sm:justify-end">
+                    <div className="text-left sm:text-right">
+                      <StatusBadge
+                        tone={isActive ? 'forest' : isRevoked ? 'rose' : 'amber'}
+                      >
+                        {isActive && <CheckCircle2 className="w-3 h-3" />}
+                        {isRevoked && <Ban className="w-3 h-3" />}
+                        <span className="capitalize">{c.status}</span>
+                      </StatusBadge>
+                      <div className="text-[11px] text-[#868A80] mt-1">
+                        Granted on{' '}
+                        {new Date(c.granted_at).toLocaleDateString(undefined, {
+                          day: '2-digit',
+                          month: 'short',
+                          year: 'numeric',
+                        })}
+                      </div>
+                    </div>
+
+                    {isActive && (
+                      <Button
+                        type="button"
+                        variant="danger"
+                        size="sm"
+                        onClick={() => setConsentToRevoke(c)}
+                        disabled={revokingId === c.id}
+                      >
+                        <Ban className="w-3.5 h-3.5" />
+                        <span>{revokingId === c.id ? 'Revoking...' : 'Revoke'}</span>
+                      </Button>
+                    )}
+                  </div>
                 </div>
 
-                <div className="mt-3 text-xs text-slate-600">
-                  <span className="font-semibold text-slate-800">Purpose:</span> {c.purpose}
+                {/* Purpose */}
+                <div className="mt-3 pt-3 border-t border-[#ECE7DA] text-xs text-[#5A5E55]">
+                  <span className="font-semibold text-[#252823]">Purpose:</span> {c.purpose}
                 </div>
 
                 {/* Recipient Sovereign Deletion Status Banner (when revoked) */}
                 {isRevoked && (
-                  <div className="mt-3 p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs bg-slate-50/90 border-slate-200">
+                  <div className="mt-3.5 p-3.5 rounded-xl border border-[#E2DDD0] bg-[#FAF5E4]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                     <div className="flex items-start gap-2.5">
                       {c.recipient_deletion_status === 'confirmed' ? (
                         <>
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-[#1E3A2E] shrink-0 mt-0.5" />
                           <div>
-                            <div className="font-bold text-emerald-800 flex items-center gap-1.5">
+                            <div className="font-semibold text-[#1E3A2E] flex items-center gap-2">
                               <span>Recipient Confirmed Data Deletion</span>
-                              <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-semibold uppercase">
-                                Verified
-                              </span>
+                              <StatusBadge tone="forest">Verified</StatusBadge>
                             </div>
-                            <span className="text-slate-500 text-[11px] block mt-0.5">
-                              All imported identity attributes and private storage document files purged by recipient backend
-                              {c.deletion_confirmed_at && ` on ${new Date(c.deletion_confirmed_at).toLocaleTimeString()}`}.
+                            <span className="text-[#5A5E55] text-[11px] block mt-0.5">
+                              All imported identity attributes and storage documents purged by
+                              recipient backend
+                              {c.deletion_confirmed_at &&
+                                ` on ${new Date(c.deletion_confirmed_at).toLocaleTimeString()}`}
+                              .
                             </span>
                           </div>
                         </>
                       ) : c.recipient_deletion_status === 'pending' ? (
                         <>
-                          <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5 animate-spin" />
+                          <Clock className="w-4 h-4 text-[#8A5A12] shrink-0 mt-0.5 animate-spin" />
                           <div>
-                            <div className="font-bold text-amber-800">
+                            <div className="font-semibold text-[#8A5A12]">
                               Recipient Deletion Notification In Progress...
                             </div>
-                            <span className="text-slate-500 text-[11px] block mt-0.5">
-                              Vault access blocked immediately. HMAC revocation webhook dispatch pending (Attempt {c.deletion_attempts || 1}).
+                            <span className="text-[#5A5E55] text-[11px] block mt-0.5">
+                              Vault access blocked immediately. HMAC revocation webhook dispatch
+                              pending (Attempt {c.deletion_attempts || 1}).
                             </span>
                           </div>
                         </>
                       ) : (
                         <>
-                          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                          <AlertCircle className="w-4 h-4 text-[#9B2C2C] shrink-0 mt-0.5" />
                           <div>
-                            <div className="font-bold text-rose-800 flex items-center gap-1.5">
+                            <div className="font-semibold text-[#9B2C2C] flex items-center gap-2">
                               <span>Recipient Deletion Unconfirmed</span>
-                              <span className="text-[10px] bg-rose-100 text-rose-800 px-1.5 py-0.2 rounded font-semibold uppercase">
-                                Attention
-                              </span>
+                              <StatusBadge tone="rose">Attention</StatusBadge>
                             </div>
-                            <span className="text-slate-500 text-[11px] block mt-0.5">
-                              {c.deletion_last_error || 'Recipient webhook did not acknowledge deletion.'} Vault access remains blocked.
+                            <span className="text-[#5A5E55] text-[11px] block mt-0.5">
+                              {c.deletion_last_error ||
+                                'Recipient webhook did not acknowledge deletion.'}{' '}
+                              Vault access remains blocked.
                             </span>
                           </div>
                         </>
@@ -253,44 +292,57 @@ export const ConsentsPage: React.FC = () => {
                     </div>
 
                     {c.recipient_deletion_status !== 'confirmed' && (
-                      <button
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
                         onClick={() => handleRetryDeletion(c.id)}
                         disabled={retryingId === c.id}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold transition-colors disabled:opacity-50 shrink-0 cursor-pointer"
+                        className="shrink-0"
                       >
-                        <RefreshCw className={`w-3.5 h-3.5 ${retryingId === c.id ? 'animate-spin' : ''}`} />
-                        <span>{retryingId === c.id ? 'Retrying Notification...' : 'Retry Deletion Notification'}</span>
-                      </button>
+                        <RefreshCw
+                          className={`w-3.5 h-3.5 ${retryingId === c.id ? 'animate-spin' : ''}`}
+                        />
+                        <span>
+                          {retryingId === c.id ? 'Retrying...' : 'Retry Deletion Notification'}
+                        </span>
+                      </Button>
                     )}
                   </div>
                 )}
 
-                {/* Scopes */}
-                <div className="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                {/* Scopes & Metadata */}
+                <div className="mt-3.5 pt-3.5 border-t border-[#ECE7DA] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
-                    <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
-                      Granted Attributes ({c.granted_fields.length}):
+                    <span className="text-[10px] font-semibold text-[#5A5E55] uppercase tracking-wider block mb-1.5">
+                      Granted Attributes ({c.granted_fields.length})
                     </span>
-                    <div className="flex flex-wrap gap-1">
+                    <div className="flex flex-wrap gap-1.5">
                       {c.granted_fields.map((f) => (
-                        <span key={f} className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[10px] font-medium">
-                          {f.replace('_', ' ')}
+                        <span
+                          key={f}
+                          className="px-2 py-0.5 bg-[#F3EEDB] text-[#252823] rounded-md text-[11px] font-medium"
+                        >
+                          {f.replace(/_/g, ' ')}
                         </span>
                       ))}
                     </div>
                   </div>
 
                   <div>
-                    <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
-                      Granted Documents ({c.granted_document_ids.length}):
+                    <span className="text-[10px] font-semibold text-[#5A5E55] uppercase tracking-wider block mb-1.5">
+                      Granted Documents ({c.granted_document_ids.length})
                     </span>
-                    <div className="flex flex-wrap gap-1">
+                    <div className="flex flex-wrap gap-1.5">
                       {c.granted_document_ids.length === 0 ? (
-                        <span className="text-[11px] text-slate-400">None</span>
+                        <span className="text-[11px] text-[#868A80]">None</span>
                       ) : (
                         c.granted_document_ids.map((docId) => (
-                          <span key={docId} className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-[10px] font-medium">
-                            Doc ID: {docId.slice(0, 8)}...
+                          <span
+                            key={docId}
+                            className="px-2 py-0.5 bg-[#EAF0EC] text-[#1E3A2E] rounded-md text-[11px] font-medium font-mono"
+                          >
+                            Doc {docId.slice(0, 8)}...
                           </span>
                         ))
                       )}
@@ -299,30 +351,37 @@ export const ConsentsPage: React.FC = () => {
                 </div>
 
                 {/* Timestamps */}
-                <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-[11px] text-slate-400 gap-2">
-                  <span className="flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5" />
-                    Granted: {new Date(c.granted_at).toLocaleString()}
-                  </span>
-                  {c.expires_at && (
-                    <span className="text-amber-600">
-                      Expires: {new Date(c.expires_at).toLocaleString()}
-                    </span>
-                  )}
-                  {c.revoked_at && (
-                    <span className="text-rose-600">
-                      Revoked: {new Date(c.revoked_at).toLocaleString()}
-                    </span>
-                  )}
-                  <span className="font-mono text-[10px] text-slate-400">
-                    Consent ID: {c.id}
-                  </span>
+                <div className="mt-3.5 pt-3 border-t border-[#ECE7DA] flex flex-wrap items-center justify-between text-[11px] text-[#868A80] gap-2">
+                  <div className="flex flex-wrap items-center gap-4">
+                    {c.expires_at && (
+                      <span>Expires: {new Date(c.expires_at).toLocaleString()}</span>
+                    )}
+                    {c.revoked_at && (
+                      <span className="text-[#9B2C2C]">
+                        Revoked: {new Date(c.revoked_at).toLocaleString()}
+                      </span>
+                    )}
+                  </div>
+                  <span className="font-mono text-[10px]">Consent ID: {c.id}</span>
                 </div>
               </div>
             );
           })}
         </div>
       )}
+
+      {/* Revoke Confirmation Dialog */}
+      <ConfirmDialog
+        open={Boolean(consentToRevoke)}
+        onClose={() => setConsentToRevoke(null)}
+        onConfirm={confirmRevoke}
+        loading={Boolean(revokingId)}
+        title="Revoke Organization Access"
+        description={`Are you sure you want to revoke consent for '${
+          consentToRevoke?.application?.recipient_label || consentToRevoke?.recipient_id
+        }'? This will immediately block future API access and trigger a signed deletion request to the recipient.`}
+        confirmLabel="Revoke Access"
+      />
     </div>
   );
 };

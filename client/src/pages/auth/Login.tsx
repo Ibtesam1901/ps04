@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../app/providers/AuthContext';
-import { Sparkles, AlertCircle } from 'lucide-react';
+import { Sparkles, AlertCircle, ArrowRight } from 'lucide-react';
+import { Button } from '../../components/ui/Button';
 
 export const Login: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -32,11 +33,16 @@ export const Login: React.FC = () => {
 
   return (
     <div>
-      <h3 className="text-xl font-bold text-white mb-2">Welcome Back</h3>
-      <p className="text-xs text-slate-400 mb-6">Enter credentials to unlock your private vault</p>
+      <p className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#5A5E55] mb-1.5">
+        Sovereign Access
+      </p>
+      <h1 className="font-serif text-2xl font-medium text-[#252823]">Welcome Back</h1>
+      <p className="text-xs text-[#5A5E55] mt-1 mb-6">
+        Enter your credentials to unlock your private identity vault.
+      </p>
 
       {error && (
-        <div className="mb-4 p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-rose-400 text-xs flex items-center gap-2">
+        <div className="mb-4 p-3 bg-[#FDF2F2] border border-[#F0C8C8] rounded-xl text-[#9B2C2C] text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -44,53 +50,54 @@ export const Login: React.FC = () => {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-slate-300 mb-1">Email Address</label>
+          <label className="block text-xs font-medium text-[#252823] mb-1.5">Email Address</label>
           <input
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="editorial-input"
             placeholder="aarav.sharma@example.edu"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-slate-300 mb-1">Password</label>
+          <label className="block text-xs font-medium text-[#252823] mb-1.5">Password</label>
           <input
             type="password"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            placeholder="Enter password (or click Autofill below)"
+            className="editorial-input"
+            placeholder="Enter password"
           />
         </div>
 
-        <button
+        <Button
           type="submit"
           disabled={submitting}
-          className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl text-sm transition-all shadow-md hover:shadow-emerald-900/40 disabled:opacity-50"
+          pill
+          className="w-full py-2.5"
         >
-          {submitting ? 'Authenticating...' : 'Sign In to Vault'}
-        </button>
+          <span>{submitting ? 'Authenticating...' : 'Sign In to Vault'}</span>
+          {!submitting && <ArrowRight className="w-3.5 h-3.5" />}
+        </Button>
       </form>
 
-      {/* Demo helper button */}
-      <div className="mt-5 pt-4 border-t border-slate-700/60">
+      <div className="mt-5 pt-4 border-t border-[#ECE7DA]">
         <button
           type="button"
           onClick={handleFillDemo}
-          className="w-full py-2 px-3 bg-slate-700/50 hover:bg-slate-700 border border-slate-600 text-slate-300 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors"
+          className="w-full py-2.5 px-3 bg-[#F3EEDB]/80 hover:bg-[#E8E4D8] border border-[#E2DDD0] text-[#252823] rounded-xl text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
         >
-          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+          <Sparkles className="w-3.5 h-3.5 text-[#1E3A2E]" />
           <span>Autofill Demo Account (Aarav Sharma)</span>
         </button>
       </div>
 
-      <div className="mt-6 text-center text-xs text-slate-400">
-        Don't have a vault yet?{' '}
-        <Link to="/auth/register" className="text-emerald-400 font-semibold hover:underline">
+      <div className="mt-6 text-center text-xs text-[#5A5E55]">
+        Don&apos;t have a vault yet?{' '}
+        <Link to="/auth/register" className="text-[#1E3A2E] font-semibold hover:underline">
           Create Identity Vault
         </Link>
       </div>

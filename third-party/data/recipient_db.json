@@ -53,6 +53,15 @@
       "application_status": "consent_revoked_invalidated",
       "created_at": "2026-11-29T08:22:34.908+00:00",
       "updated_at": "2026-11-29T08:25:31.841Z"
+    },
+    {
+      "id": "92af5f8d-09c9-43dc-8c3b-5e4a1eb13009",
+      "applicant_reference": "SCH-2026-57507",
+      "scholarship_name": "State Higher Education Merit Scholarship 2026",
+      "consent_id": "d8de86cf-7eff-4bf9-acf7-99c242b5c81c",
+      "application_status": "consent_revoked_invalidated",
+      "created_at": "2026-11-29T09:00:04.466+00:00",
+      "updated_at": "2026-11-29T09:02:24.572Z"
     }
   ],
   "received_identity_data": [
@@ -391,6 +400,20 @@
         "storage_files_purged": 1,
         "applications_invalidated": 1
       }
+    },
+    {
+      "id": "c96e9804-949c-44ab-b23c-3d6eb6e1ac60",
+      "consent_id": "d8de86cf-7eff-4bf9-acf7-99c242b5c81c",
+      "event_id": "evt_4cca1b5e-2144-4fff-8da8-34c7a34a3cfa",
+      "event_type": "consent_revoked",
+      "status": "processed",
+      "processed_at": "2026-11-29T09:02:24.155Z",
+      "details": {
+        "identity_fields_purged": 8,
+        "documents_purged": 1,
+        "storage_files_purged": 1,
+        "applications_invalidated": 1
+      }
     }
   ],
   "recipient_access_logs": [
@@ -537,6 +560,44 @@
       "timestamp": "2026-11-29T08:25:30.791Z",
       "details": {
         "event_id": "evt_3d4e7e30-d05c-4846-abd1-17b67c8b5409",
+        "purged": {
+          "identity_fields": 8,
+          "documents": 1,
+          "storage_files": 1
+        }
+      }
+    },
+    {
+      "id": "102fd12d-0bec-48d2-b260-2b6f385ead23",
+      "application_id": "92af5f8d-09c9-43dc-8c3b-5e4a1eb13009",
+      "consent_id": "d8de86cf-7eff-4bf9-acf7-99c242b5c81c",
+      "action": "uiv_data_imported",
+      "status": "success",
+      "timestamp": "2026-11-29T09:00:10.432Z",
+      "details": {
+        "fields_imported": 8,
+        "documents_transferred": 1
+      }
+    },
+    {
+      "id": "f15edb4c-124a-4012-8ea6-8efa7eeff6c1",
+      "application_id": "92af5f8d-09c9-43dc-8c3b-5e4a1eb13009",
+      "consent_id": "d8de86cf-7eff-4bf9-acf7-99c242b5c81c",
+      "action": "application_submitted",
+      "status": "success",
+      "timestamp": "2026-11-29T09:00:56.832Z",
+      "details": {
+        "applicant_reference": "SCH-2026-57507"
+      }
+    },
+    {
+      "id": "f499231f-f7e3-4ed3-9c6e-17e0688054a2",
+      "consent_id": "d8de86cf-7eff-4bf9-acf7-99c242b5c81c",
+      "action": "revocation_processed_data_purged",
+      "status": "success",
+      "timestamp": "2026-11-29T09:02:24.155Z",
+      "details": {
+        "event_id": "evt_4cca1b5e-2144-4fff-8da8-34c7a34a3cfa",
         "purged": {
           "identity_fields": 8,
           "documents": 1,
