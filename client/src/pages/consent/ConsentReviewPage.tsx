@@ -172,15 +172,62 @@ export const ConsentReviewPage: React.FC = () => {
       <div className="p-8 text-center bg-white rounded-2xl border border-slate-200 max-w-lg mx-auto mt-12 space-y-4">
         <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
         <h2 className="text-base font-bold text-slate-800">Consent Request Not Found</h2>
-        <p className="text-xs text-slate-500">The requested authorization record does not exist or has already been completed.</p>
-        <Link to="/app/consents" className="inline-block px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-semibold">
-          Return to Consents
-        </Link>
+        <p className="text-xs text-slate-500 leading-relaxed">
+          The requested authorization record does not exist or has already been completed.
+        </p>
+        <div className="flex items-center justify-center gap-3 pt-2">
+          {queryCallbackUrl && (
+            <a
+              href={queryCallbackUrl}
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold transition-colors"
+            >
+              <span>Return to Portal</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
+          <Link
+            to="/app/consents"
+            className="inline-block px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-colors"
+          >
+            Return to Consents
+          </Link>
+        </div>
       </div>
     );
   }
 
   const callbackUrl = getEffectiveCallbackUrl();
+
+  if (request.status !== 'pending') {
+    return (
+      <div className="p-8 text-center bg-white rounded-2xl border border-slate-200 max-w-lg mx-auto mt-12 space-y-4">
+        <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
+        <h2 className="text-base font-bold text-slate-800">
+          Authorization Already {request.status === 'granted' ? 'Approved' : 'Completed'}
+        </h2>
+        <p className="text-xs text-slate-500 leading-relaxed">
+          This consent request has already been {request.status}. You can review active permissions or revoke access at any time from your Consent Dashboard.
+        </p>
+        <div className="flex items-center justify-center gap-3 pt-2">
+          {callbackUrl && (
+            <a
+              href={callbackUrl}
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold transition-colors"
+            >
+              <span>Return to Requesting Service</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
+          <Link
+            to="/app/consents"
+            className="inline-block px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-colors"
+          >
+            Manage Consents
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6 max-w-3xl mx-auto pb-12">

@@ -181,7 +181,13 @@ class ApiClient {
   }
 
   public async revokeConsent(id: string) {
-    return this.request<{ success: boolean; message: string }>(`/consents/${id}/revoke`, {
+    return this.request<{ consent: ConsentRecord; success: boolean; message: string }>(`/consents/${id}/revoke`, {
+      method: 'POST',
+    });
+  }
+
+  public async retryConsentDeletion(id: string) {
+    return this.request<{ consent: ConsentRecord; success: boolean; message: string }>(`/consents/${id}/retry-deletion`, {
       method: 'POST',
     });
   }

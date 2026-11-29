@@ -1,0 +1,548 @@
+{
+  "scholarship_applications": [
+    {
+      "id": "418a0052-d2e9-4d4d-b09b-45c7cd3bf05b",
+      "applicant_reference": "SCH-2026-74609",
+      "scholarship_name": "State Higher Education Merit Scholarship 2026",
+      "consent_id": "da9afd1a-62db-4d9c-a590-b18d32c715b5",
+      "application_status": "draft",
+      "created_at": "2026-11-29T07:20:00.399Z",
+      "updated_at": "2026-11-29T07:20:00.399Z"
+    },
+    {
+      "id": "f8f55ecf-3776-4cc4-be75-02d5b1f199ae",
+      "applicant_reference": "SCH-2026-93420",
+      "scholarship_name": "State Higher Education Merit Scholarship 2026",
+      "consent_id": "da9afd1a-62db-4d9c-a590-b18d32c715b5",
+      "application_status": "draft",
+      "created_at": "2026-11-29T07:22:53.224Z",
+      "updated_at": "2026-11-29T07:22:53.224Z"
+    },
+    {
+      "id": "1d772389-446e-4c35-9d43-efaae6d83733",
+      "applicant_reference": "SCH-2026-54819",
+      "scholarship_name": "State Higher Education Merit Scholarship 2026",
+      "consent_id": "e11acb55-fa84-4787-aca7-96332601614d",
+      "application_status": "draft",
+      "created_at": "2026-11-29T07:43:08.579Z",
+      "updated_at": "2026-11-29T07:43:08.579Z"
+    },
+    {
+      "id": "36b899b0-d868-45fa-85e6-3d9af343e0c0",
+      "applicant_reference": "SCH-2026-43029",
+      "scholarship_name": "State Higher Education Merit Scholarship 2026",
+      "consent_id": "1e8376db-0e25-4951-ba17-f3174e7b2343",
+      "application_status": "submitted",
+      "created_at": "2026-11-29T07:51:08.936+00:00",
+      "updated_at": "2026-11-29T07:52:12.858Z"
+    },
+    {
+      "id": "35840c02-0d39-437d-bb46-abc95cc2f4ad",
+      "applicant_reference": "SCH-2026-99585",
+      "scholarship_name": "State Higher Education Merit Scholarship 2026",
+      "consent_id": "b5844f6e-3092-4ccf-b127-fc9734d0c24f",
+      "application_status": "submitted",
+      "created_at": "2026-11-29T08:17:06.052+00:00",
+      "updated_at": "2026-11-29T08:17:34.508Z"
+    },
+    {
+      "id": "bcd9d70f-4658-4c87-abb3-758b77564c27",
+      "applicant_reference": "SCH-2026-91336",
+      "scholarship_name": "State Higher Education Merit Scholarship 2026",
+      "consent_id": "c8fbb024-363d-440a-9690-092bf1d6c439",
+      "application_status": "consent_revoked_invalidated",
+      "created_at": "2026-11-29T08:22:34.908+00:00",
+      "updated_at": "2026-11-29T08:25:31.841Z"
+    }
+  ],
+  "received_identity_data": [
+    {
+      "id": "b081140e-77c0-438a-a1c7-cab4ede59868",
+      "application_id": "418a0052-d2e9-4d4d-b09b-45c7cd3bf05b",
+      "consent_id": "da9afd1a-62db-4d9c-a590-b18d32c715b5",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "full_name",
+      "field_value": "Syed Aakif Zain",
+      "received_at": "2026-11-29T07:20:00.403Z"
+    },
+    {
+      "id": "4ff045a5-2fc0-403e-b5b2-49a1ab3f2b26",
+      "application_id": "418a0052-d2e9-4d4d-b09b-45c7cd3bf05b",
+      "consent_id": "da9afd1a-62db-4d9c-a590-b18d32c715b5",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "email",
+      "field_value": "syedaakifzain71@gmail.com",
+      "received_at": "2026-11-29T07:20:00.403Z"
+    },
+    {
+      "id": "6d100f18-3ee1-4c23-a492-a501e279ada2",
+      "application_id": "418a0052-d2e9-4d4d-b09b-45c7cd3bf05b",
+      "consent_id": "da9afd1a-62db-4d9c-a590-b18d32c715b5",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "phone",
+      "field_value": "9844730372",
+      "received_at": "2026-11-29T07:20:00.403Z"
+    },
+    {
+      "id": "a0e37924-0c5a-4e82-a948-98007f9f92f1",
+      "application_id": "f8f55ecf-3776-4cc4-be75-02d5b1f199ae",
+      "consent_id": "da9afd1a-62db-4d9c-a590-b18d32c715b5",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "full_name",
+      "field_value": "Syed Aakif Zain",
+      "received_at": "2026-11-29T07:22:53.227Z"
+    },
+    {
+      "id": "ad99d83f-4696-43d1-8a54-50fa12d63064",
+      "application_id": "f8f55ecf-3776-4cc4-be75-02d5b1f199ae",
+      "consent_id": "da9afd1a-62db-4d9c-a590-b18d32c715b5",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "email",
+      "field_value": "syedaakifzain71@gmail.com",
+      "received_at": "2026-11-29T07:22:53.227Z"
+    },
+    {
+      "id": "6f8e148f-c9dc-4a8c-a6c1-845020d9fe8a",
+      "application_id": "f8f55ecf-3776-4cc4-be75-02d5b1f199ae",
+      "consent_id": "da9afd1a-62db-4d9c-a590-b18d32c715b5",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "phone",
+      "field_value": "9844730372",
+      "received_at": "2026-11-29T07:22:53.227Z"
+    },
+    {
+      "id": "a2993d25-6f69-4264-99d2-d90fc1f54a6d",
+      "application_id": "1d772389-446e-4c35-9d43-efaae6d83733",
+      "consent_id": "e11acb55-fa84-4787-aca7-96332601614d",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "full_name",
+      "field_value": "Syed Aakif Zain",
+      "received_at": "2026-11-29T07:43:09.672Z"
+    },
+    {
+      "id": "9af91b2d-c2cb-4d08-997f-49ce61fa612f",
+      "application_id": "1d772389-446e-4c35-9d43-efaae6d83733",
+      "consent_id": "e11acb55-fa84-4787-aca7-96332601614d",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "email",
+      "field_value": "syedaakifzain71@gmail.com",
+      "received_at": "2026-11-29T07:43:09.672Z"
+    },
+    {
+      "id": "b83afb33-3ba8-4917-98ba-c6d7f8102221",
+      "application_id": "1d772389-446e-4c35-9d43-efaae6d83733",
+      "consent_id": "e11acb55-fa84-4787-aca7-96332601614d",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "phone",
+      "field_value": "9844730372",
+      "received_at": "2026-11-29T07:43:09.672Z"
+    },
+    {
+      "id": "23db4404-e085-4ca7-b231-d3036614889e",
+      "application_id": "36b899b0-d868-45fa-85e6-3d9af343e0c0",
+      "consent_id": "1e8376db-0e25-4951-ba17-f3174e7b2343",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "full_name",
+      "field_value": "Syed Aakif Zain",
+      "received_at": "2026-11-29T07:52:13.254Z"
+    },
+    {
+      "id": "2d2241c8-5d4d-405f-a426-d82ef12ca1a0",
+      "application_id": "36b899b0-d868-45fa-85e6-3d9af343e0c0",
+      "consent_id": "1e8376db-0e25-4951-ba17-f3174e7b2343",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "email",
+      "field_value": "syedaakifzain71@gmail.com",
+      "received_at": "2026-11-29T07:52:13.254Z"
+    },
+    {
+      "id": "4e3e7545-6d29-4673-8d58-aeb03bab3a10",
+      "application_id": "36b899b0-d868-45fa-85e6-3d9af343e0c0",
+      "consent_id": "1e8376db-0e25-4951-ba17-f3174e7b2343",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "phone",
+      "field_value": "9844730372",
+      "received_at": "2026-11-29T07:52:13.254Z"
+    },
+    {
+      "id": "b705cb94-9ee9-4a47-84dd-c4743eba8fa6",
+      "application_id": "36b899b0-d868-45fa-85e6-3d9af343e0c0",
+      "consent_id": "1e8376db-0e25-4951-ba17-f3174e7b2343",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "institution",
+      "field_value": "Bapuji Institute of Engineering and Technology",
+      "received_at": "2026-11-29T07:52:13.254Z"
+    },
+    {
+      "id": "07066650-6045-4884-be74-481902bf0eed",
+      "application_id": "36b899b0-d868-45fa-85e6-3d9af343e0c0",
+      "consent_id": "1e8376db-0e25-4951-ba17-f3174e7b2343",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "degree",
+      "field_value": "B.E",
+      "received_at": "2026-11-29T07:52:13.254Z"
+    },
+    {
+      "id": "e7ba8a64-6f1a-41d2-9379-3a50063c3f86",
+      "application_id": "36b899b0-d868-45fa-85e6-3d9af343e0c0",
+      "consent_id": "1e8376db-0e25-4951-ba17-f3174e7b2343",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "branch",
+      "field_value": "Computer science and design",
+      "received_at": "2026-11-29T07:52:13.254Z"
+    },
+    {
+      "id": "a27c48b2-bfaf-403a-a7b2-85793195619e",
+      "application_id": "36b899b0-d868-45fa-85e6-3d9af343e0c0",
+      "consent_id": "1e8376db-0e25-4951-ba17-f3174e7b2343",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "semester",
+      "field_value": "7th semester",
+      "received_at": "2026-11-29T07:52:13.254Z"
+    },
+    {
+      "id": "b17323bf-5e99-4b65-9fcd-667be59ba515",
+      "application_id": "36b899b0-d868-45fa-85e6-3d9af343e0c0",
+      "consent_id": "1e8376db-0e25-4951-ba17-f3174e7b2343",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "category",
+      "field_value": "General Merit",
+      "received_at": "2026-11-29T07:52:13.254Z"
+    },
+    {
+      "id": "c5614ba9-b494-4880-91c3-821e2bc18437",
+      "application_id": "35840c02-0d39-437d-bb46-abc95cc2f4ad",
+      "consent_id": "b5844f6e-3092-4ccf-b127-fc9734d0c24f",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "full_name",
+      "field_value": "Syed Aakif Zain",
+      "received_at": "2026-11-29T08:17:34.622Z"
+    },
+    {
+      "id": "ee6bcdf9-24f6-4698-9e94-6074b794da8b",
+      "application_id": "35840c02-0d39-437d-bb46-abc95cc2f4ad",
+      "consent_id": "b5844f6e-3092-4ccf-b127-fc9734d0c24f",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "email",
+      "field_value": "syedaakifzain71@gmail.com",
+      "received_at": "2026-11-29T08:17:34.622Z"
+    },
+    {
+      "id": "2ad9dd6c-4cfe-4d42-b70c-0ecec2915595",
+      "application_id": "35840c02-0d39-437d-bb46-abc95cc2f4ad",
+      "consent_id": "b5844f6e-3092-4ccf-b127-fc9734d0c24f",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "phone",
+      "field_value": "9844730372",
+      "received_at": "2026-11-29T08:17:34.622Z"
+    },
+    {
+      "id": "04eed2af-393f-4a7a-9129-7f6fa57b6d4c",
+      "application_id": "35840c02-0d39-437d-bb46-abc95cc2f4ad",
+      "consent_id": "b5844f6e-3092-4ccf-b127-fc9734d0c24f",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "institution",
+      "field_value": "gmit",
+      "received_at": "2026-11-29T08:17:34.622Z"
+    },
+    {
+      "id": "c4563e0d-11e0-430e-9191-6bd1ba7660aa",
+      "application_id": "35840c02-0d39-437d-bb46-abc95cc2f4ad",
+      "consent_id": "b5844f6e-3092-4ccf-b127-fc9734d0c24f",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "degree",
+      "field_value": "be",
+      "received_at": "2026-11-29T08:17:34.622Z"
+    },
+    {
+      "id": "e7cf8c3b-b20f-4abd-882d-d593fc6b700e",
+      "application_id": "35840c02-0d39-437d-bb46-abc95cc2f4ad",
+      "consent_id": "b5844f6e-3092-4ccf-b127-fc9734d0c24f",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "branch",
+      "field_value": "cse",
+      "received_at": "2026-11-29T08:17:34.622Z"
+    },
+    {
+      "id": "1c44102c-1aeb-409e-910e-1a0630e33679",
+      "application_id": "35840c02-0d39-437d-bb46-abc95cc2f4ad",
+      "consent_id": "b5844f6e-3092-4ccf-b127-fc9734d0c24f",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "semester",
+      "field_value": "7th",
+      "received_at": "2026-11-29T08:17:34.622Z"
+    },
+    {
+      "id": "c6a16839-c5e3-442d-bb56-ee5347346cb1",
+      "application_id": "35840c02-0d39-437d-bb46-abc95cc2f4ad",
+      "consent_id": "b5844f6e-3092-4ccf-b127-fc9734d0c24f",
+      "recipient_id": "state-merit-scholarship",
+      "field_name": "category",
+      "field_value": "General Merit",
+      "received_at": "2026-11-29T08:17:34.622Z"
+    }
+  ],
+  "received_documents": [
+    {
+      "id": "57ce3a41-a5ac-479b-baf6-8f8c0e39beed",
+      "application_id": "418a0052-d2e9-4d4d-b09b-45c7cd3bf05b",
+      "consent_id": "da9afd1a-62db-4d9c-a590-b18d32c715b5",
+      "vault_document_id": "2983e693-ed9e-4bc0-89c9-667048ee91f5",
+      "document_reference": "DOC-REC-2587",
+      "document_name": "Sample Marks Card / Transcript",
+      "document_category": "transcript",
+      "storage_path": "rec_ba03a397-1e04-4197-94bb-8ce636f7fce0.pdf",
+      "mime_type": "application/pdf",
+      "file_size": 1441177,
+      "received_at": "2026-11-29T07:20:02.039Z"
+    },
+    {
+      "id": "d27b767a-1247-4bb0-a375-6ce5b3df516c",
+      "application_id": "f8f55ecf-3776-4cc4-be75-02d5b1f199ae",
+      "consent_id": "da9afd1a-62db-4d9c-a590-b18d32c715b5",
+      "vault_document_id": "2983e693-ed9e-4bc0-89c9-667048ee91f5",
+      "document_reference": "DOC-REC-8795",
+      "document_name": "Sample Marks Card / Transcript",
+      "document_category": "transcript",
+      "storage_path": "rec_09d6dec1-1ea5-4e57-bb23-07b66d9c3611.pdf",
+      "mime_type": "application/pdf",
+      "file_size": 1441177,
+      "received_at": "2026-11-29T07:22:54.696Z"
+    },
+    {
+      "id": "62902f39-97c2-4f05-bedf-68cafa5659f9",
+      "application_id": "1d772389-446e-4c35-9d43-efaae6d83733",
+      "consent_id": "e11acb55-fa84-4787-aca7-96332601614d",
+      "vault_document_id": "2983e693-ed9e-4bc0-89c9-667048ee91f5",
+      "document_reference": "DOC-REC-2778",
+      "document_name": "Sample Marks Card / Transcript",
+      "document_category": "transcript",
+      "storage_path": "rec_8da8d544-3628-42b0-944a-8818c4ce44f8.pdf",
+      "mime_type": "application/pdf",
+      "file_size": 1441177,
+      "received_at": "2026-11-29T07:43:12.717Z"
+    },
+    {
+      "id": "3fd3d283-f9b3-4577-a489-22bd74528c7b",
+      "application_id": "36b899b0-d868-45fa-85e6-3d9af343e0c0",
+      "consent_id": "1e8376db-0e25-4951-ba17-f3174e7b2343",
+      "vault_document_id": "2983e693-ed9e-4bc0-89c9-667048ee91f5",
+      "document_reference": "DOC-REC-5863",
+      "document_name": "Sample Marks Card / Transcript",
+      "document_category": "transcript",
+      "storage_path": "rec_1cccbf66-be6a-43a8-a7da-67bc1469f2b3.pdf",
+      "mime_type": "application/pdf",
+      "file_size": 1441177,
+      "received_at": "2026-11-29T07:51:13.829Z"
+    },
+    {
+      "id": "704ff258-08a3-4170-9490-6a7454f7dd86",
+      "application_id": "35840c02-0d39-437d-bb46-abc95cc2f4ad",
+      "consent_id": "b5844f6e-3092-4ccf-b127-fc9734d0c24f",
+      "vault_document_id": "2983e693-ed9e-4bc0-89c9-667048ee91f5",
+      "document_reference": "DOC-REC-6346",
+      "document_name": "Sample Marks Card / Transcript",
+      "document_category": "transcript",
+      "storage_path": "rec_86736c8d-8b84-4e8f-9c10-8fc350d0e343.pdf",
+      "mime_type": "application/pdf",
+      "file_size": 1441177,
+      "received_at": "2026-11-29T08:17:10.443Z"
+    }
+  ],
+  "revocation_events": [
+    {
+      "id": "6f71d20e-6a92-41f1-acea-707bcc3b35ba",
+      "consent_id": "ff2cd8be-71b7-4114-a016-cce96054f6e8",
+      "event_id": "evt_571df6b5-c6a9-4311-a4cd-91a859e109f4",
+      "event_type": "consent_revoked",
+      "status": "processed",
+      "processed_at": "2026-11-29T07:53:51.106Z",
+      "details": {
+        "identity_fields_purged": 0,
+        "documents_purged": 0,
+        "storage_files_purged": 0,
+        "applications_invalidated": 0
+      }
+    },
+    {
+      "id": "98f916cd-3e2d-4100-857e-67350743d53a",
+      "consent_id": "ff2cd8be-71b7-4114-a016-cce96054f6e8",
+      "event_id": "evt_6f2b3c89-444c-46a5-bf0d-fa54800dd12a",
+      "event_type": "consent_revoked",
+      "status": "processed",
+      "processed_at": "2026-11-29T08:19:26.465Z",
+      "details": {
+        "identity_fields_purged": 0,
+        "documents_purged": 0,
+        "storage_files_purged": 0,
+        "applications_invalidated": 0
+      }
+    },
+    {
+      "id": "7cdfc570-a24b-4572-b077-258cebcf6eed",
+      "consent_id": "c8fbb024-363d-440a-9690-092bf1d6c439",
+      "event_id": "evt_3d4e7e30-d05c-4846-abd1-17b67c8b5409",
+      "event_type": "consent_revoked",
+      "status": "processed",
+      "processed_at": "2026-11-29T08:25:30.791Z",
+      "details": {
+        "identity_fields_purged": 8,
+        "documents_purged": 1,
+        "storage_files_purged": 1,
+        "applications_invalidated": 1
+      }
+    }
+  ],
+  "recipient_access_logs": [
+    {
+      "id": "89be8603-89a5-44b1-bad7-199f2937000d",
+      "application_id": "418a0052-d2e9-4d4d-b09b-45c7cd3bf05b",
+      "consent_id": "da9afd1a-62db-4d9c-a590-b18d32c715b5",
+      "action": "uiv_data_imported",
+      "status": "success",
+      "timestamp": "2026-11-29T07:20:02.042Z",
+      "details": {
+        "fields_imported": 8,
+        "documents_transferred": 1
+      }
+    },
+    {
+      "id": "7e5f27bd-7af8-4334-be92-821bfb0ffcee",
+      "application_id": "f8f55ecf-3776-4cc4-be75-02d5b1f199ae",
+      "consent_id": "da9afd1a-62db-4d9c-a590-b18d32c715b5",
+      "action": "uiv_data_imported",
+      "status": "success",
+      "timestamp": "2026-11-29T07:22:54.700Z",
+      "details": {
+        "fields_imported": 8,
+        "documents_transferred": 1
+      }
+    },
+    {
+      "id": "1cda4ba5-965f-4c1c-af2e-5b4c0a9840c8",
+      "application_id": "1d772389-446e-4c35-9d43-efaae6d83733",
+      "consent_id": "e11acb55-fa84-4787-aca7-96332601614d",
+      "action": "uiv_data_imported",
+      "status": "success",
+      "timestamp": "2026-11-29T07:43:12.855Z",
+      "details": {
+        "fields_imported": 8,
+        "documents_transferred": 1
+      }
+    },
+    {
+      "id": "119b31a0-2933-406d-b0cc-4e8ca4c3a781",
+      "application_id": "36b899b0-d868-45fa-85e6-3d9af343e0c0",
+      "consent_id": "1e8376db-0e25-4951-ba17-f3174e7b2343",
+      "action": "uiv_data_imported",
+      "status": "success",
+      "timestamp": "2026-11-29T07:51:14.291Z",
+      "details": {
+        "fields_imported": 8,
+        "documents_transferred": 1
+      }
+    },
+    {
+      "id": "0713e371-87f3-4d74-a1a0-48165fa267b6",
+      "application_id": "36b899b0-d868-45fa-85e6-3d9af343e0c0",
+      "consent_id": "1e8376db-0e25-4951-ba17-f3174e7b2343",
+      "action": "application_submitted",
+      "status": "success",
+      "timestamp": "2026-11-29T07:52:15.126Z",
+      "details": {
+        "applicant_reference": "SCH-2026-43029"
+      }
+    },
+    {
+      "id": "1ba871d5-72d8-4659-b630-8b7d5bda4130",
+      "consent_id": "ff2cd8be-71b7-4114-a016-cce96054f6e8",
+      "action": "revocation_processed_data_purged",
+      "status": "success",
+      "timestamp": "2026-11-29T07:53:51.106Z",
+      "details": {
+        "event_id": "evt_571df6b5-c6a9-4311-a4cd-91a859e109f4",
+        "purged": {
+          "identity_fields": 0,
+          "documents": 0,
+          "storage_files": 0
+        }
+      }
+    },
+    {
+      "id": "010505a2-d51d-48f5-beaa-e41e58ee2dca",
+      "application_id": "35840c02-0d39-437d-bb46-abc95cc2f4ad",
+      "consent_id": "b5844f6e-3092-4ccf-b127-fc9734d0c24f",
+      "action": "uiv_data_imported",
+      "status": "success",
+      "timestamp": "2026-11-29T08:17:10.630Z",
+      "details": {
+        "fields_imported": 8,
+        "documents_transferred": 1
+      }
+    },
+    {
+      "id": "23e0e8c1-1eb7-446e-b681-8c98c5675400",
+      "application_id": "35840c02-0d39-437d-bb46-abc95cc2f4ad",
+      "consent_id": "b5844f6e-3092-4ccf-b127-fc9734d0c24f",
+      "action": "application_submitted",
+      "status": "success",
+      "timestamp": "2026-11-29T08:17:34.752Z",
+      "details": {
+        "applicant_reference": "SCH-2026-99585"
+      }
+    },
+    {
+      "id": "a56cebe6-1740-486b-ae81-7623110d9f5c",
+      "consent_id": "ff2cd8be-71b7-4114-a016-cce96054f6e8",
+      "action": "revocation_processed_data_purged",
+      "status": "success",
+      "timestamp": "2026-11-29T08:19:26.465Z",
+      "details": {
+        "event_id": "evt_6f2b3c89-444c-46a5-bf0d-fa54800dd12a",
+        "purged": {
+          "identity_fields": 0,
+          "documents": 0,
+          "storage_files": 0
+        }
+      }
+    },
+    {
+      "id": "4c83d07a-91f3-499c-8773-4a78b3450aa4",
+      "application_id": "bcd9d70f-4658-4c87-abb3-758b77564c27",
+      "consent_id": "c8fbb024-363d-440a-9690-092bf1d6c439",
+      "action": "uiv_data_imported",
+      "status": "success",
+      "timestamp": "2026-11-29T08:22:51.573Z",
+      "details": {
+        "fields_imported": 8,
+        "documents_transferred": 1
+      }
+    },
+    {
+      "id": "d83a93f6-9e2b-4107-a6be-ef910fdaa92c",
+      "application_id": "bcd9d70f-4658-4c87-abb3-758b77564c27",
+      "consent_id": "c8fbb024-363d-440a-9690-092bf1d6c439",
+      "action": "application_submitted",
+      "status": "success",
+      "timestamp": "2026-11-29T08:23:33.041Z",
+      "details": {
+        "applicant_reference": "SCH-2026-91336"
+      }
+    },
+    {
+      "id": "2801ac4f-e9bb-492e-87fd-9bbf443894a3",
+      "consent_id": "c8fbb024-363d-440a-9690-092bf1d6c439",
+      "action": "revocation_processed_data_purged",
+      "status": "success",
+      "timestamp": "2026-11-29T08:25:30.791Z",
+      "details": {
+        "event_id": "evt_3d4e7e30-d05c-4846-abd1-17b67c8b5409",
+        "purged": {
+          "identity_fields": 8,
+          "documents": 1,
+          "storage_files": 1
+        }
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { consentRepository } from '../repositories/consentRepository';
 import { applicationRepository } from '../repositories/applicationRepository';
 import { documentRepository } from '../repositories/documentRepository';
 import { auditRepository } from '../repositories/auditRepository';
+import { webhookService } from './webhookService';
 import { ConsentRequest, ConsentRecord } from '@unified-vault/shared';
 
 export class ConsentService {
@@ -246,7 +247,7 @@ export class ConsentService {
     return await consentRepository.findConsentByRequestId(requestId);
   }
 
-  public async revokeConsent(consentId: string, ownerId: string): Promise<void> {
+  public async revokeConsent(consentId: string, ownerId: string): Promise<ConsentRecord> {
     const consent = await consentRepository.findConsentById(consentId);
     if (!consent) {
       const error: any = new Error('Consent record not found');
@@ -262,22 +263,188 @@ export class ConsentService {
       throw error;
     }
 
-    const success = await consentRepository.revokeConsent(consentId, ownerId);
-    if (success) {
-      await auditRepository.log({
-        id: uuidv4(),
-        owner_id: ownerId,
-        recipient_id: consent.recipient_id,
-        application_id: consent.application_id,
-        consent_id: consentId,
-        event_type: 'consent_revoked',
-        resource_type: 'consent',
-        resource_id: consentId,
-        outcome: 'success',
-        reason: 'User revoked platform consent access',
-        created_at: new Date().toISOString(),
-      });
+    // Step 1: Immediately mark as revoked in Vault to block all future platform access
+    await consentRepository.revokeConsent(consentId, ownerId);
+
+    await auditRepository.log({
+      id: uuidv4(),
+      owner_id: ownerId,
+      recipient_id: consent.recipient_id,
+      application_id: consent.application_id,
+      consent_id: consentId,
+      event_type: 'consent_revoked',
+      resource_type: 'consent',
+      resource_id: consentId,
+      outcome: 'success',
+      reason: 'User revoked platform consent access in Identity Vault',
+      created_at: new Date().toISOString(),
+    });
+
+    // Step 2: Dispatch authenticated HMAC webhook to recipient backend
+    try {
+      const deliveryResult = await webhookService.dispatchRevocation(
+        consentId,
+        ownerId,
+        consent.recipient_id
+      );
+
+      if (deliveryResult.success) {
+        await consentRepository.updateRecipientDeletionStatus(
+          consentId,
+          'confirmed',
+          new Date().toISOString(),
+          deliveryResult.attempts,
+          null
+        );
+
+        await auditRepository.log({
+          id: uuidv4(),
+          owner_id: ownerId,
+          recipient_id: consent.recipient_id,
+          application_id: consent.application_id,
+          consent_id: consentId,
+          event_type: 'recipient_deletion_confirmed',
+          resource_type: 'consent',
+          resource_id: consentId,
+          outcome: 'success',
+          reason: `Recipient confirmed deletion via webhook (attempts: ${deliveryResult.attempts})`,
+          created_at: new Date().toISOString(),
+        });
+      } else {
+        await consentRepository.updateRecipientDeletionStatus(
+          consentId,
+          'failed',
+          null,
+          deliveryResult.attempts,
+          deliveryResult.error || 'Recipient deletion webhook delivery failed'
+        );
+
+        await auditRepository.log({
+          id: uuidv4(),
+          owner_id: ownerId,
+          recipient_id: consent.recipient_id,
+          application_id: consent.application_id,
+          consent_id: consentId,
+          event_type: 'recipient_deletion_failed',
+          resource_type: 'consent',
+          resource_id: consentId,
+          outcome: 'failure',
+          reason: `Recipient deletion webhook delivery failed (attempts: ${deliveryResult.attempts}): ${deliveryResult.error}`,
+          created_at: new Date().toISOString(),
+        });
+      }
+    } catch (err: any) {
+      await consentRepository.updateRecipientDeletionStatus(
+        consentId,
+        'failed',
+        null,
+        1,
+        err.message || 'Unexpected error dispatching webhook'
+      );
     }
+
+    const updated = await consentRepository.findConsentById(consentId);
+    return updated || consent;
+  }
+
+  public async retryConsentDeletion(consentId: string, ownerId: string): Promise<ConsentRecord> {
+    const consent = await consentRepository.findConsentById(consentId);
+    if (!consent) {
+      const error: any = new Error('Consent record not found');
+      error.status = 404;
+      error.code = 'CONSENT_NOT_FOUND';
+      throw error;
+    }
+
+    if (consent.owner_id !== ownerId) {
+      const error: any = new Error('Unauthorized to manage this consent');
+      error.status = 403;
+      error.code = 'ACCESS_DENIED';
+      throw error;
+    }
+
+    if (consent.status !== 'revoked') {
+      const error: any = new Error('Can only retry deletion notification for revoked consents');
+      error.status = 400;
+      error.code = 'INVALID_STATUS';
+      throw error;
+    }
+
+    const currentAttempts = consent.deletion_attempts || 0;
+    await consentRepository.updateRecipientDeletionStatus(
+      consentId,
+      'pending',
+      null,
+      currentAttempts + 1,
+      null
+    );
+
+    try {
+      const deliveryResult = await webhookService.dispatchRevocation(
+        consentId,
+        ownerId,
+        consent.recipient_id
+      );
+
+      const totalAttempts = currentAttempts + deliveryResult.attempts;
+
+      if (deliveryResult.success) {
+        await consentRepository.updateRecipientDeletionStatus(
+          consentId,
+          'confirmed',
+          new Date().toISOString(),
+          totalAttempts,
+          null
+        );
+
+        await auditRepository.log({
+          id: uuidv4(),
+          owner_id: ownerId,
+          recipient_id: consent.recipient_id,
+          application_id: consent.application_id,
+          consent_id: consentId,
+          event_type: 'recipient_deletion_confirmed',
+          resource_type: 'consent',
+          resource_id: consentId,
+          outcome: 'success',
+          reason: `Recipient confirmed deletion on retry attempt (total: ${totalAttempts})`,
+          created_at: new Date().toISOString(),
+        });
+      } else {
+        await consentRepository.updateRecipientDeletionStatus(
+          consentId,
+          'failed',
+          null,
+          totalAttempts,
+          deliveryResult.error || 'Recipient deletion retry failed'
+        );
+
+        await auditRepository.log({
+          id: uuidv4(),
+          owner_id: ownerId,
+          recipient_id: consent.recipient_id,
+          application_id: consent.application_id,
+          consent_id: consentId,
+          event_type: 'recipient_deletion_failed',
+          resource_type: 'consent',
+          resource_id: consentId,
+          outcome: 'failure',
+          reason: `Recipient deletion retry failed (total: ${totalAttempts}): ${deliveryResult.error}`,
+          created_at: new Date().toISOString(),
+        });
+      }
+    } catch (err: any) {
+      await consentRepository.updateRecipientDeletionStatus(
+        consentId,
+        'failed',
+        null,
+        currentAttempts + 1,
+        err.message || 'Unexpected error retrying webhook'
+      );
+    }
+
+    const updated = await consentRepository.findConsentById(consentId);
+    return updated || consent;
   }
 }
 

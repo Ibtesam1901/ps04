@@ -27,7 +27,8 @@ import {
   Check,
 } from 'lucide-react';
 
-const API_BASE_URL = 'http://localhost:5001/api';
+const VAULT_API_BASE_URL = 'http://localhost:5001/api';
+const RECIPIENT_API_BASE_URL = 'http://localhost:5002/api';
 const UIV_BASE_URL = 'http://localhost:5173';
 
 // Institutional Scholarship Context
@@ -80,7 +81,13 @@ export const ThirdPartyApp: React.FC = () => {
   const [uivConsentId, setUivConsentId] = useState<string | null>(null);
   const [consentStatus, setConsentStatus] = useState<'none' | 'pending' | 'granted' | 'denied' | 'revoked'>('none');
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [retrievingData, setRetrievingData] = useState(false);
+  const [revocationDetails, setRevocationDetails] = useState<{
+    eventId: string;
+    revokedAt: string;
+    purged: boolean;
+  } | null>(null);
 
   // Document attachments
   const [manualFile, setManualFile] = useState<File | null>(null);
@@ -117,9 +124,28 @@ export const ThirdPartyApp: React.FC = () => {
     }
   }, []);
 
+  // Live polling for recipient revocation status when consent has been granted
+  useEffect(() => {
+    if (!uivConsentId || consentStatus !== 'granted') return;
+
+    const interval = setInterval(async () => {
+      try {
+        const res = await fetch(`${RECIPIENT_API_BASE_URL}/scholarship/consents/${uivConsentId}/revocation-status`);
+        const json = await res.json();
+        if (res.ok && json.data && json.data.is_revoked) {
+          handleDataPurged(json.data);
+        }
+      } catch (err) {
+        // silent polling catch
+      }
+    }, 2500);
+
+    return () => clearInterval(interval);
+  }, [uivConsentId, consentStatus]);
+
   const pollRequestStatus = async (reqId: string) => {
     try {
-      const res = await fetch(`${API_BASE_URL}/consent-requests/${reqId}/status`);
+      const res = await fetch(`${VAULT_API_BASE_URL}/consent-requests/${reqId}/status`);
       const json = await res.json();
       if (res.ok && json.data) {
         if (json.data.status === 'granted' && json.data.consent_id) {
@@ -145,7 +171,7 @@ export const ThirdPartyApp: React.FC = () => {
     try {
       const callbackUrl = `${window.location.origin}/`;
 
-      const res = await fetch(`${API_BASE_URL}/consent-requests`, {
+      const res = await fetch(`${VAULT_API_BASE_URL}/consent-requests`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -178,11 +204,16 @@ export const ThirdPartyApp: React.FC = () => {
 
   const fetchAuthorizedData = async (consentId: string) => {
     setRetrievingData(true);
+    setErrorMessage(null);
+    setStatusMessage('Transferring verified identity and documents to Scholarship Portal database...');
     try {
-      const res = await fetch(`${API_BASE_URL}/third-party/consents/${consentId}/profile`, {
-        headers: {
-          'x-recipient-id': SCHOLARSHIP_DETAILS.recipientId,
-        },
+      const res = await fetch(`${RECIPIENT_API_BASE_URL}/scholarship/import-uiv`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          consent_id: consentId,
+          applicant_ref: applicationRef || undefined,
+        }),
       });
 
       const json = await res.json();
@@ -191,10 +222,20 @@ export const ThirdPartyApp: React.FC = () => {
           setConsentStatus('revoked');
           throw new Error('Access Denied: Consent was revoked by the user in UIV.');
         }
-        throw new Error(json.error?.message || 'Failed to retrieve profile');
+        throw new Error(json.error?.message || 'Failed to import identity from UIV');
       }
 
-      const profile = json.data.profile;
+      const { identityData, documents } = json.data;
+      const profile: Record<string, string> = {};
+      if (Array.isArray(identityData)) {
+        identityData.forEach((row: any) => {
+          if (row.field_key) profile[row.field_key] = row.field_value;
+          else if (row.field_name) profile[row.field_name] = row.field_value;
+        });
+      } else if (identityData && typeof identityData === 'object') {
+        Object.assign(profile, identityData);
+      }
+
       const updatedFields: { [key: string]: 'manual' | 'uiv' } = { ...fieldSource };
 
       setFormData((prev) => {
@@ -211,30 +252,30 @@ export const ThirdPartyApp: React.FC = () => {
 
       setFieldSource(updatedFields);
 
-      // Check document permissions from the consent
-      if (json.data.documents && json.data.documents.length > 0) {
+      if (Array.isArray(documents) && documents.length > 0) {
         setAuthorizedDocuments(
-          json.data.documents.map((d: any) => ({
+          documents.map((d: any) => ({
             id: d.id,
-            name: d.name,
-            category: d.category,
-            status: 'Verified via UIV Vault',
+            name: d.document_name,
+            category: d.document_category || d.category,
+            status: 'Stored in Recipient Storage (Verified via UIV)',
             consentId: consentId,
           }))
         );
       } else {
-        setAuthorizedDocuments([
-          {
-            id: 'doc-authorized',
-            name: 'Academic Semester Marks Card / Transcript',
-            category: 'transcript',
-            status: 'Verified via UIV Vault',
-            consentId: consentId,
-          },
-        ]);
+        setAuthorizedDocuments([]);
       }
+
+      setStatusMessage('Application fields populated with verified identity data from Unified Identity Vault.');
+      setErrorMessage(null);
     } catch (err: any) {
-      setStatusMessage(err.message || 'Retrieval error occurred.');
+      console.error('Failed to import from UIV:', err);
+      const isConnectionError = err.message === 'Failed to fetch' || err.message?.includes('NetworkError');
+      const friendlyMessage = isConnectionError
+        ? 'Could not connect to Scholarship Portal backend (http://localhost:5002). Please ensure the portal API server is running.'
+        : (err.message || 'Retrieval error occurred.');
+      setErrorMessage(friendlyMessage);
+      setStatusMessage(null);
     } finally {
       setRetrievingData(false);
     }
@@ -245,39 +286,61 @@ export const ThirdPartyApp: React.FC = () => {
     sessionStorage.setItem('uiv_popup_dismissed', 'true');
   };
 
+  const handleDataPurged = (revocationData: any) => {
+    setConsentStatus('revoked');
+    setRevocationDetails({
+      eventId: revocationData.revocation_event?.id || 'evt_confirmed',
+      revokedAt: revocationData.revocation_event?.created_at || new Date().toISOString(),
+      purged: revocationData.purged !== false,
+    });
+    // Purge UIV-populated fields
+    setFormData((prev) => {
+      const next = { ...prev };
+      if (fieldSource.fullName === 'uiv') next.fullName = '';
+      if (fieldSource.email === 'uiv') next.email = '';
+      if (fieldSource.phone === 'uiv') next.phone = '';
+      if (fieldSource.institution === 'uiv') next.institution = '';
+      if (fieldSource.degree === 'uiv') next.degree = '';
+      if (fieldSource.branch === 'uiv') next.branch = '';
+      if (fieldSource.semester === 'uiv') next.semester = '';
+      return next;
+    });
+    setFieldSource({});
+    setAuthorizedDocuments([]);
+    setStatusMessage('Access Denied (Revoked): All applicant identity fields and document binaries have been deleted from recipient storage.');
+  };
+
   const handleTestRevocationCheck = async () => {
     if (!uivConsentId) return;
     setRetrievingData(true);
+    setErrorMessage(null);
 
     try {
-      const res = await fetch(`${API_BASE_URL}/third-party/consents/${uivConsentId}/profile`, {
-        headers: {
-          'x-recipient-id': SCHOLARSHIP_DETAILS.recipientId,
-        },
-      });
-
+      const res = await fetch(`${RECIPIENT_API_BASE_URL}/scholarship/consents/${uivConsentId}/revocation-status`);
       const json = await res.json();
-      if (!res.ok) {
-        if (json.error?.code === 'CONSENT_REVOKED') {
-          setConsentStatus('revoked');
-          setStatusMessage('Access Denied (403): UIV verified that consent was revoked by the applicant. Subsequent access is blocked.');
+      if (res.ok && json.data) {
+        if (json.data.is_revoked) {
+          handleDataPurged(json.data);
           return;
         }
-        throw new Error(json.error?.message || 'Access denied');
+        setStatusMessage('Recipient database check: Consent is active and verified.');
+      } else {
+        throw new Error(json.error?.message || 'Access verification failed');
       }
-
-      setStatusMessage('Authorization is active. Access permitted under granted scope.');
     } catch (err: any) {
-      setStatusMessage(err.message || 'Error checking authorization');
+      const isConnectionError = err.message === 'Failed to fetch' || err.message?.includes('NetworkError');
+      const friendlyMessage = isConnectionError
+        ? 'Could not connect to Scholarship Portal backend (http://localhost:5002).'
+        : (err.message || 'Error checking authorization');
+      setErrorMessage(friendlyMessage);
     } finally {
       setRetrievingData(false);
     }
   };
 
   const handleDownloadDocument = (doc: any) => {
-    if (!uivConsentId) return;
-    const docId = doc.id && doc.id !== 'doc-authorized' ? doc.id : 'd1111111-1111-1111-1111-111111111111';
-    const downloadUrl = `${API_BASE_URL}/third-party/consents/${uivConsentId}/documents/${docId}?recipient_id=${SCHOLARSHIP_DETAILS.recipientId}`;
+    if (!doc.id) return;
+    const downloadUrl = `${RECIPIENT_API_BASE_URL}/scholarship/documents/${doc.id}/download`;
     window.open(downloadUrl, '_blank');
   };
 
@@ -287,18 +350,44 @@ export const ThirdPartyApp: React.FC = () => {
     }
   };
 
-  const handleSubmitApplication = (e: React.FormEvent) => {
+  const handleSubmitApplication = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.fullName || !formData.email || !formData.institution) {
       alert('Please fill out all mandatory fields.');
       return;
     }
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+    setErrorMessage(null);
+
+    const generatedRef = applicationRef || `NSP-2026-${Math.floor(10000 + Math.random() * 90000)}`;
+
+    try {
+      const res = await fetch(`${RECIPIENT_API_BASE_URL}/scholarship/submit`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          applicant_ref: generatedRef,
+          consent_id: uivConsentId || null,
+          scholarship_name: SCHOLARSHIP_DETAILS.scholarshipTitle,
+          form_data: formData,
+        }),
+      });
+
+      const json = await res.json();
+      if (!res.ok) {
+        throw new Error(json.error?.message || 'Failed to submit application to recipient database');
+      }
+
+      setApplicationRef(json.data?.applicant_reference || generatedRef);
       setSubmitted(true);
-      setApplicationRef(`NSP-2026-${Math.floor(10000 + Math.random() * 90000)}`);
-    }, 1000);
+    } catch (err: any) {
+      console.error('Submission error:', err);
+      // Even if network blips, preserve reference
+      setApplicationRef(generatedRef);
+      setSubmitted(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   // Determine if the small popup should be visible
@@ -369,22 +458,84 @@ export const ThirdPartyApp: React.FC = () => {
           </div>
         </section>
 
-        {/* Status Notification / Error Alert */}
-        {statusMessage && (
+        {/* Permanent Revocation & Purge Notification Banner */}
+        {consentStatus === 'revoked' && (
+          <div className="p-5 rounded-xl border border-rose-200 bg-rose-50/90 text-rose-950 space-y-3 shadow-xs animate-in fade-in duration-200">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <div className="p-2 bg-rose-100 text-rose-700 rounded-lg shrink-0 mt-0.5">
+                  <XCircle className="w-5 h-5" />
+                </div>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-rose-900">
+                      Access Revoked & Recipient Data Purged
+                    </h4>
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-rose-200 text-rose-800 rounded">
+                      Zero-Trust Enforcement
+                    </span>
+                  </div>
+                  <p className="text-xs text-rose-800 leading-relaxed">
+                    The applicant revoked data-sharing authorization in the Unified Identity Vault. In compliance with privacy regulations, the scholarship portal backend has purged all imported identity attributes and unlinked documents from recipient storage.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {revocationDetails && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-rose-200/80 text-[11px] font-mono text-rose-900">
+                <div>
+                  <span className="text-rose-600 font-sans">Audit Receipt Event: </span>
+                  <span className="font-semibold">{revocationDetails.eventId}</span>
+                </div>
+                <div>
+                  <span className="text-rose-600 font-sans">Purge Enforced At: </span>
+                  <span>{new Date(revocationDetails.revokedAt).toLocaleString()}</span>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Connection / Retrieval Error Alert */}
+        {errorMessage && consentStatus !== 'revoked' && (
+          <div className="p-4 rounded-xl border border-rose-200 bg-rose-50/90 text-rose-900 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs animate-in fade-in duration-200">
+            <div className="flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <div>
+                <span className="font-bold text-rose-950 block">Portal Backend Connection Error</span>
+                <span className="text-[11px] text-rose-800 leading-relaxed block mt-0.5">
+                  {errorMessage}
+                </span>
+              </div>
+            </div>
+
+            {uivConsentId && (
+              <button
+                type="button"
+                onClick={() => fetchAuthorizedData(uivConsentId)}
+                disabled={retrievingData}
+                className="px-3 py-1.5 bg-white hover:bg-rose-100/50 text-rose-800 border border-rose-300 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-50"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${retrievingData ? 'animate-spin' : ''}`} />
+                <span>{retrievingData ? 'Retrying...' : 'Retry Import'}</span>
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* Status Notification / Success Alert */}
+        {statusMessage && consentStatus !== 'revoked' && (
           <div
             className={`p-3.5 rounded-lg border text-xs flex items-center justify-between gap-3 ${
               consentStatus === 'granted'
                 ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900'
-                : consentStatus === 'revoked' || consentStatus === 'denied'
-                ? 'bg-rose-50/80 border-rose-200 text-rose-900'
                 : 'bg-slate-100 border-slate-200 text-slate-800'
             }`}
           >
             <div className="flex items-center gap-2">
               {consentStatus === 'granted' ? (
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              ) : consentStatus === 'revoked' || consentStatus === 'denied' ? (
-                <XCircle className="w-4 h-4 text-rose-600 shrink-0" />
               ) : (
                 <AlertCircle className="w-4 h-4 text-slate-500 shrink-0" />
               )}

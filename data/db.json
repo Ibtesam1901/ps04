@@ -1,32 +1,406 @@
 {
   "users": [
     {
-      "id": "11111111-1111-1111-1111-111111111111",
-      "email": "aarav.sharma@example.edu",
-      "password_hash": "$2a$10$ddjqs0TEevqn/S5Xy6smluKJc0MLAHsiak3U1S1971FIkJBNe3x/y",
-      "created_at": "2026-11-28T19:35:02.622Z"
+      "id": "93b8c2d8-b64b-42b1-96ba-1b17f792b13b",
+      "email": "applicant.a.1795935343249@example.edu",
+      "password_hash": "$2a$10$xv5HW3vFT95hFz.cjqSNDu3B2G21em9Dd.d5LMz4wEzhrqrtSZspK",
+      "created_at": "2026-11-29T06:55:43.319Z"
+    },
+    {
+      "id": "378b5cd5-d4d9-4675-a5bf-f36bc1b6468f",
+      "email": "applicant.b.1795935343249@example.edu",
+      "password_hash": "$2a$10$Y34b9WRNXtnm7fsFaUe/f.Aj5yLcOmMccwbpP6hWlYDfl7LVAkb3a",
+      "created_at": "2026-11-29T06:55:43.394Z"
+    },
+    {
+      "id": "f2096c48-e0f5-4bbf-a55c-cda19acdab7d",
+      "email": "applicant.a.1795935414038@example.edu",
+      "password_hash": "$2a$10$Lofz1SJvUZWqPssdvZhoz.BHeWRIvTd4NQymnN9HDFaZpxVf6cFNK",
+      "created_at": "2026-11-29T06:56:54.110Z"
+    },
+    {
+      "id": "cf694063-c83d-4530-8461-4e07f37b26d3",
+      "email": "applicant.b.1795935414038@example.edu",
+      "password_hash": "$2a$10$JIelh79fKoRtAuQoCN64JOnAusUkcTWyzkeNxeRUWyd6vk9ybB0b2",
+      "created_at": "2026-11-29T06:56:54.193Z"
+    },
+    {
+      "id": "ad97e127-9968-456e-bb03-04ce508efd34",
+      "email": "applicant.a.1795935442236@example.edu",
+      "password_hash": "$2a$10$PMX2Z0D3F1qVgFNiBOUsyekkXaR6Bmu4ouPGO3fxPQ2sMa/GTU566",
+      "created_at": "2026-11-29T06:57:22.307Z"
+    },
+    {
+      "id": "0df6c4da-e53c-48ef-9d79-916c48a82940",
+      "email": "applicant.b.1795935442236@example.edu",
+      "password_hash": "$2a$10$0Qwjzue5kFz.E73isCrdnOgaztDl5tsS9ACp/Kg5SqK54o2MJP9BW",
+      "created_at": "2026-11-29T06:57:22.383Z"
+    },
+    {
+      "id": "6258e074-702e-4477-84ee-1b29cd58a9d3",
+      "email": "applicant.a.1795935476790@example.edu",
+      "password_hash": "$2a$10$W8Phi/GJqgXLlqXqwVBM2eDiq3cj5T0qH.KMOCDd2Y1e8E80s/gJm",
+      "created_at": "2026-11-29T06:57:56.862Z"
+    },
+    {
+      "id": "db293256-2cbc-48d3-a2a0-69bd137c7ccc",
+      "email": "applicant.b.1795935476790@example.edu",
+      "password_hash": "$2a$10$UQcboVUSM7tgsSuUu.UCT.LWHtkKJavPTdQGLknRynWywBNPEcFBu",
+      "created_at": "2026-11-29T06:57:56.937Z"
+    },
+    {
+      "id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "email": "aarav.1795935484417@example.edu",
+      "password_hash": "$2a$10$xeGYrAppFdjD.RJ4d8irEOaDNpmW.X319hFZHxyqe2gAGu8az9Nb2",
+      "created_at": "2026-11-29T06:58:04.488Z"
+    },
+    {
+      "id": "ed6ab592-c273-4a34-bd71-0097e0a5851e",
+      "email": "priya.1795935484417@example.edu",
+      "password_hash": "$2a$10$BLElwNOKQg3Udg39Nz1Zuu7WzcfisGsK1TjjhrEYNkPFU1tzpIwdS",
+      "created_at": "2026-11-29T06:58:04.559Z"
+    },
+    {
+      "id": "9fe4621e-5ced-4a61-a563-0883bdaa298b",
+      "email": "applicant.a.1795936892014@example.edu",
+      "password_hash": "$2a$10$wW1g1/ugDytWf3yX.pd7LuBKJrTYvaUT2d0DZjdDBwqTCSUfqsSCe",
+      "created_at": "2026-11-29T07:21:32.084Z"
+    },
+    {
+      "id": "be906080-6758-4a33-9aca-29e60e9dba58",
+      "email": "applicant.b.1795936892014@example.edu",
+      "password_hash": "$2a$10$B14ktKk.Db46jHjojiOfTOqqQr/sp3.EGoUcq8BB.nH5v7uraVY4y",
+      "created_at": "2026-11-29T07:21:32.159Z"
     }
   ],
   "profiles": [
     {
-      "id": "11111111-1111-1111-1111-111111111111",
+      "id": "93b8c2d8-b64b-42b1-96ba-1b17f792b13b",
       "full_name": "Aarav Sharma",
-      "email": "aarav.sharma@example.edu",
+      "email": "applicant.a.1795935343249@example.edu",
       "phone": "+91 98765 43210",
-      "date_of_birth": "2003-08-15",
-      "address_line": "42, Indiranagar 100ft Road",
+      "date_of_birth": null,
+      "address_line": null,
+      "city": null,
+      "state": null,
+      "postal_code": null,
+      "institution": "National Institute of Technology",
+      "degree": "B.Tech",
+      "branch": "Computer Science",
+      "semester": "6th Semester",
+      "created_at": "2026-11-29T06:55:43.324Z",
+      "updated_at": "2026-11-29T06:55:43.324Z"
+    },
+    {
+      "id": "378b5cd5-d4d9-4675-a5bf-f36bc1b6468f",
+      "full_name": "Priya Patel",
+      "email": "applicant.b.1795935343249@example.edu",
+      "phone": "+91 98765 11111",
+      "date_of_birth": null,
+      "address_line": null,
+      "city": null,
+      "state": null,
+      "postal_code": null,
+      "institution": "State Engineering College",
+      "degree": "B.E.",
+      "branch": "Electronics",
+      "semester": "4th Semester",
+      "created_at": "2026-11-29T06:55:43.400Z",
+      "updated_at": "2026-11-29T06:55:43.400Z"
+    },
+    {
+      "id": "f2096c48-e0f5-4bbf-a55c-cda19acdab7d",
+      "full_name": "Aarav Sharma",
+      "email": "applicant.a.1795935414038@example.edu",
+      "phone": "+91 98765 43210",
+      "date_of_birth": null,
+      "address_line": null,
+      "city": null,
+      "state": null,
+      "postal_code": null,
+      "institution": "National Institute of Technology",
+      "degree": "B.Tech",
+      "branch": "Computer Science",
+      "semester": "6th Semester",
+      "created_at": "2026-11-29T06:56:54.117Z",
+      "updated_at": "2026-11-29T06:56:54.117Z"
+    },
+    {
+      "id": "cf694063-c83d-4530-8461-4e07f37b26d3",
+      "full_name": "Priya Patel",
+      "email": "applicant.b.1795935414038@example.edu",
+      "phone": "+91 98765 11111",
+      "date_of_birth": null,
+      "address_line": null,
+      "city": null,
+      "state": null,
+      "postal_code": null,
+      "institution": "State Engineering College",
+      "degree": "B.E.",
+      "branch": "Electronics",
+      "semester": "4th Semester",
+      "created_at": "2026-11-29T06:56:54.196Z",
+      "updated_at": "2026-11-29T06:56:54.196Z"
+    },
+    {
+      "id": "ad97e127-9968-456e-bb03-04ce508efd34",
+      "full_name": "Aarav Sharma",
+      "email": "applicant.a.1795935442236@example.edu",
+      "phone": "+91 98765 43210",
+      "date_of_birth": null,
+      "address_line": null,
+      "city": null,
+      "state": null,
+      "postal_code": null,
+      "institution": "National Institute of Technology",
+      "degree": "B.Tech",
+      "branch": "Computer Science",
+      "semester": "6th Semester",
+      "created_at": "2026-11-29T06:57:22.315Z",
+      "updated_at": "2026-11-29T06:57:22.315Z"
+    },
+    {
+      "id": "0df6c4da-e53c-48ef-9d79-916c48a82940",
+      "full_name": "Priya Patel",
+      "email": "applicant.b.1795935442236@example.edu",
+      "phone": "+91 98765 11111",
+      "date_of_birth": null,
+      "address_line": null,
+      "city": null,
+      "state": null,
+      "postal_code": null,
+      "institution": "State Engineering College",
+      "degree": "B.E.",
+      "branch": "Electronics",
+      "semester": "4th Semester",
+      "created_at": "2026-11-29T06:57:22.386Z",
+      "updated_at": "2026-11-29T06:57:22.386Z"
+    },
+    {
+      "id": "6258e074-702e-4477-84ee-1b29cd58a9d3",
+      "full_name": "Aarav Sharma",
+      "email": "applicant.a.1795935476790@example.edu",
+      "phone": "+91 98765 43210",
+      "date_of_birth": null,
+      "address_line": null,
+      "city": null,
+      "state": null,
+      "postal_code": null,
+      "institution": "National Institute of Technology",
+      "degree": "B.Tech",
+      "branch": "Computer Science",
+      "semester": "6th Semester",
+      "created_at": "2026-11-29T06:57:56.871Z",
+      "updated_at": "2026-11-29T06:57:56.871Z"
+    },
+    {
+      "id": "db293256-2cbc-48d3-a2a0-69bd137c7ccc",
+      "full_name": "Priya Patel",
+      "email": "applicant.b.1795935476790@example.edu",
+      "phone": "+91 98765 11111",
+      "date_of_birth": null,
+      "address_line": null,
+      "city": null,
+      "state": null,
+      "postal_code": null,
+      "institution": "State Engineering College",
+      "degree": "B.E.",
+      "branch": "Electronics",
+      "semester": "4th Semester",
+      "created_at": "2026-11-29T06:57:56.941Z",
+      "updated_at": "2026-11-29T06:57:56.941Z"
+    },
+    {
+      "id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "full_name": "Aarav Sharma",
+      "email": "aarav.1795935484417@example.edu",
+      "phone": "+91 98765 43210",
+      "date_of_birth": null,
+      "address_line": null,
       "city": "Bengaluru",
       "state": "Karnataka",
-      "postal_code": "560038",
-      "institution": "State Institute of Engineering & Technology",
-      "degree": "Bachelor of Technology (B.Tech)",
+      "postal_code": "560001",
+      "institution": "State Institute of Technology",
+      "degree": "B.Tech",
       "branch": "Computer Science & Engineering",
       "semester": "6th Semester",
-      "created_at": "2026-11-28T19:35:02.623Z",
-      "updated_at": "2026-11-28T19:35:02.623Z"
+      "created_at": "2026-11-29T06:58:04.627Z",
+      "updated_at": "2026-11-29T06:58:04.627Z"
+    },
+    {
+      "id": "ed6ab592-c273-4a34-bd71-0097e0a5851e",
+      "full_name": "Priya Patel",
+      "email": "priya.1795935484417@example.edu",
+      "phone": "",
+      "date_of_birth": "",
+      "address_line": "",
+      "city": "",
+      "state": "",
+      "postal_code": "",
+      "institution": "",
+      "degree": "",
+      "branch": "",
+      "semester": "",
+      "created_at": "2026-11-29T06:58:04.562Z",
+      "updated_at": "2026-11-29T06:58:04.562Z"
+    },
+    {
+      "id": "9fe4621e-5ced-4a61-a563-0883bdaa298b",
+      "full_name": "Aarav Sharma",
+      "email": "applicant.a.1795936892014@example.edu",
+      "phone": "+91 98765 43210",
+      "date_of_birth": null,
+      "address_line": null,
+      "city": null,
+      "state": null,
+      "postal_code": null,
+      "institution": "National Institute of Technology",
+      "degree": "B.Tech",
+      "branch": "Computer Science",
+      "semester": "6th Semester",
+      "created_at": "2026-11-29T07:21:32.093Z",
+      "updated_at": "2026-11-29T07:21:32.093Z"
+    },
+    {
+      "id": "be906080-6758-4a33-9aca-29e60e9dba58",
+      "full_name": "Priya Patel",
+      "email": "applicant.b.1795936892014@example.edu",
+      "phone": "+91 98765 11111",
+      "date_of_birth": null,
+      "address_line": null,
+      "city": null,
+      "state": null,
+      "postal_code": null,
+      "institution": "State Engineering College",
+      "degree": "B.E.",
+      "branch": "Electronics",
+      "semester": "4th Semester",
+      "created_at": "2026-11-29T07:21:32.163Z",
+      "updated_at": "2026-11-29T07:21:32.163Z"
     }
   ],
-  "documents": [],
+  "documents": [
+    {
+      "id": "c1612950-3e72-4d11-a1d1-9ba5628d18b4",
+      "owner_id": "93b8c2d8-b64b-42b1-96ba-1b17f792b13b",
+      "category": "transcript",
+      "display_name": "Academic Semester Marks Card",
+      "original_filename": "transcript.pdf",
+      "mime_type": "application/pdf",
+      "file_size": 100,
+      "storage_key": "c1612950-3e72-4d11-a1d1-9ba5628d18b4.pdf",
+      "created_at": "2026-11-29T06:55:43.328Z",
+      "updated_at": "2026-11-29T06:55:43.328Z"
+    },
+    {
+      "id": "dd380128-7989-49d2-a8cc-33e5368f4efc",
+      "owner_id": "378b5cd5-d4d9-4675-a5bf-f36bc1b6468f",
+      "category": "transcript",
+      "display_name": "Priya Marks Card",
+      "original_filename": "transcript_b.pdf",
+      "mime_type": "application/pdf",
+      "file_size": 100,
+      "storage_key": "dd380128-7989-49d2-a8cc-33e5368f4efc.pdf",
+      "created_at": "2026-11-29T06:55:43.401Z",
+      "updated_at": "2026-11-29T06:55:43.401Z"
+    },
+    {
+      "id": "fed59ca0-4d66-425b-9e6d-92cb8c76d7dd",
+      "owner_id": "f2096c48-e0f5-4bbf-a55c-cda19acdab7d",
+      "category": "transcript",
+      "display_name": "Academic Semester Marks Card",
+      "original_filename": "transcript.pdf",
+      "mime_type": "application/pdf",
+      "file_size": 100,
+      "storage_key": "fed59ca0-4d66-425b-9e6d-92cb8c76d7dd.pdf",
+      "created_at": "2026-11-29T06:56:54.128Z",
+      "updated_at": "2026-11-29T06:56:54.128Z"
+    },
+    {
+      "id": "5e41436e-8812-40c3-a5aa-dd5793875b77",
+      "owner_id": "cf694063-c83d-4530-8461-4e07f37b26d3",
+      "category": "transcript",
+      "display_name": "Priya Marks Card",
+      "original_filename": "transcript_b.pdf",
+      "mime_type": "application/pdf",
+      "file_size": 100,
+      "storage_key": "5e41436e-8812-40c3-a5aa-dd5793875b77.pdf",
+      "created_at": "2026-11-29T06:56:54.198Z",
+      "updated_at": "2026-11-29T06:56:54.198Z"
+    },
+    {
+      "id": "f0053732-801b-4433-9f49-b779eff6ea1c",
+      "owner_id": "ad97e127-9968-456e-bb03-04ce508efd34",
+      "category": "transcript",
+      "display_name": "Academic Semester Marks Card",
+      "original_filename": "transcript.pdf",
+      "mime_type": "application/pdf",
+      "file_size": 100,
+      "storage_key": "f0053732-801b-4433-9f49-b779eff6ea1c.pdf",
+      "created_at": "2026-11-29T06:57:22.318Z",
+      "updated_at": "2026-11-29T06:57:22.318Z"
+    },
+    {
+      "id": "20887048-1809-4da0-8c8f-d1cdc12e5339",
+      "owner_id": "0df6c4da-e53c-48ef-9d79-916c48a82940",
+      "category": "transcript",
+      "display_name": "Priya Marks Card",
+      "original_filename": "transcript_b.pdf",
+      "mime_type": "application/pdf",
+      "file_size": 100,
+      "storage_key": "20887048-1809-4da0-8c8f-d1cdc12e5339.pdf",
+      "created_at": "2026-11-29T06:57:22.388Z",
+      "updated_at": "2026-11-29T06:57:22.388Z"
+    },
+    {
+      "id": "8d31f814-fbd4-4225-843a-5cd321e7d1dd",
+      "owner_id": "6258e074-702e-4477-84ee-1b29cd58a9d3",
+      "category": "transcript",
+      "display_name": "Academic Semester Marks Card",
+      "original_filename": "transcript.pdf",
+      "mime_type": "application/pdf",
+      "file_size": 100,
+      "storage_key": "8d31f814-fbd4-4225-843a-5cd321e7d1dd.pdf",
+      "created_at": "2026-11-29T06:57:56.874Z",
+      "updated_at": "2026-11-29T06:57:56.874Z"
+    },
+    {
+      "id": "e88e624a-d3d5-4ad7-91a8-c145d95ff516",
+      "owner_id": "db293256-2cbc-48d3-a2a0-69bd137c7ccc",
+      "category": "transcript",
+      "display_name": "Priya Marks Card",
+      "original_filename": "transcript_b.pdf",
+      "mime_type": "application/pdf",
+      "file_size": 100,
+      "storage_key": "e88e624a-d3d5-4ad7-91a8-c145d95ff516.pdf",
+      "created_at": "2026-11-29T06:57:56.943Z",
+      "updated_at": "2026-11-29T06:57:56.943Z"
+    },
+    {
+      "id": "bc42b5e5-e578-4410-a6e0-964018f861a2",
+      "owner_id": "9fe4621e-5ced-4a61-a563-0883bdaa298b",
+      "category": "transcript",
+      "display_name": "Academic Semester Marks Card",
+      "original_filename": "transcript.pdf",
+      "mime_type": "application/pdf",
+      "file_size": 100,
+      "storage_key": "bc42b5e5-e578-4410-a6e0-964018f861a2.pdf",
+      "created_at": "2026-11-29T07:21:32.096Z",
+      "updated_at": "2026-11-29T07:21:32.096Z"
+    },
+    {
+      "id": "c4f5f6f9-1f6d-4ff0-a82e-fb6a403e54ba",
+      "owner_id": "be906080-6758-4a33-9aca-29e60e9dba58",
+      "category": "transcript",
+      "display_name": "Priya Marks Card",
+      "original_filename": "transcript_b.pdf",
+      "mime_type": "application/pdf",
+      "file_size": 100,
+      "storage_key": "c4f5f6f9-1f6d-4ff0-a82e-fb6a403e54ba.pdf",
+      "created_at": "2026-11-29T07:21:32.166Z",
+      "updated_at": "2026-11-29T07:21:32.166Z"
+    }
+  ],
   "applications": [
     {
       "id": "a1111111-1111-1111-1111-111111111111",
@@ -36,7 +410,7 @@
       "recipient_label": "Department of Higher Education",
       "purpose": "Eligibility evaluation, merit ranking verification, and financial assistance disbursement.",
       "enabled": true,
-      "created_at": "2026-11-28T12:31:43.442Z"
+      "created_at": "2026-11-29T06:55:43.154Z"
     },
     {
       "id": "b2222222-2222-2222-2222-222222222222",
@@ -46,7 +420,7 @@
       "recipient_label": "Apex Financial Technologies Global",
       "purpose": "Candidate screening, interview scheduling, and academic background verification.",
       "enabled": true,
-      "created_at": "2026-11-28T12:31:43.443Z"
+      "created_at": "2026-11-29T06:55:43.155Z"
     }
   ],
   "application_requirements": [
@@ -179,15 +553,15 @@
   ],
   "consent_requests": [
     {
-      "id": "c205377d-5056-4847-8780-3d082bf558ee",
-      "owner_id": "fcd3b1f0-ecb9-47f8-a011-4b723fefc04d",
+      "id": "10c95d55-dccc-4596-988e-e7adad35308f",
+      "owner_id": "93b8c2d8-b64b-42b1-96ba-1b17f792b13b",
       "application_id": "a1111111-1111-1111-1111-111111111111",
       "recipient_id": "state-merit-scholarship",
-      "purpose": "Verification of academic eligibility, student enrollment status, and direct benefit financial disbursement.",
-      "status": "pending",
-      "callback_url": "http://localhost:5174/",
-      "created_at": "2026-11-29T04:50:18.085Z",
-      "updated_at": "2026-11-29T04:50:18.085Z",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "granted",
+      "callback_url": null,
+      "created_at": "2026-11-29T06:55:43.404Z",
+      "updated_at": "2026-11-29T06:55:43.409Z",
       "requested_fields": [
         "full_name",
         "email",
@@ -200,12 +574,2187 @@
       "requested_document_categories": [
         "transcript"
       ]
+    },
+    {
+      "id": "543ec836-af64-4f60-b9bf-feb3626df631",
+      "owner_id": "378b5cd5-d4d9-4675-a5bf-f36bc1b6468f",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "granted",
+      "callback_url": null,
+      "created_at": "2026-11-29T06:55:43.412Z",
+      "updated_at": "2026-11-29T06:55:43.417Z",
+      "requested_fields": [
+        "full_name",
+        "email",
+        "institution"
+      ],
+      "requested_document_categories": [
+        "transcript"
+      ]
+    },
+    {
+      "id": "ff42a340-ad41-4280-8410-b94df333881a",
+      "owner_id": "f2096c48-e0f5-4bbf-a55c-cda19acdab7d",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "granted",
+      "callback_url": null,
+      "created_at": "2026-11-29T06:56:54.200Z",
+      "updated_at": "2026-11-29T06:56:54.206Z",
+      "requested_fields": [
+        "full_name",
+        "email",
+        "phone",
+        "institution",
+        "degree",
+        "branch",
+        "semester"
+      ],
+      "requested_document_categories": [
+        "transcript"
+      ]
+    },
+    {
+      "id": "2548f3cd-d9b5-4660-9c96-31cdff50dbcc",
+      "owner_id": "cf694063-c83d-4530-8461-4e07f37b26d3",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "granted",
+      "callback_url": null,
+      "created_at": "2026-11-29T06:56:54.209Z",
+      "updated_at": "2026-11-29T06:56:54.213Z",
+      "requested_fields": [
+        "full_name",
+        "email",
+        "institution"
+      ],
+      "requested_document_categories": [
+        "transcript"
+      ]
+    },
+    {
+      "id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b",
+      "owner_id": "ad97e127-9968-456e-bb03-04ce508efd34",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "granted",
+      "callback_url": null,
+      "created_at": "2026-11-29T06:57:22.391Z",
+      "updated_at": "2026-11-29T06:57:22.398Z",
+      "requested_fields": [
+        "full_name",
+        "email",
+        "phone",
+        "institution",
+        "degree",
+        "branch",
+        "semester"
+      ],
+      "requested_document_categories": [
+        "transcript"
+      ]
+    },
+    {
+      "id": "b2924e4c-07fd-42b5-8990-5f29e2ec4c30",
+      "owner_id": "0df6c4da-e53c-48ef-9d79-916c48a82940",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "granted",
+      "callback_url": null,
+      "created_at": "2026-11-29T06:57:22.400Z",
+      "updated_at": "2026-11-29T06:57:22.404Z",
+      "requested_fields": [
+        "full_name",
+        "email",
+        "institution"
+      ],
+      "requested_document_categories": [
+        "transcript"
+      ]
+    },
+    {
+      "id": "3d30b850-51dd-4025-b986-83728915cb47",
+      "owner_id": "6258e074-702e-4477-84ee-1b29cd58a9d3",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "granted",
+      "callback_url": null,
+      "created_at": "2026-11-29T06:57:56.946Z",
+      "updated_at": "2026-11-29T06:57:56.954Z",
+      "requested_fields": [
+        "full_name",
+        "email",
+        "phone",
+        "institution",
+        "degree",
+        "branch",
+        "semester"
+      ],
+      "requested_document_categories": [
+        "transcript"
+      ]
+    },
+    {
+      "id": "b603002e-29da-492f-ad96-b3d87b5d56d8",
+      "owner_id": "db293256-2cbc-48d3-a2a0-69bd137c7ccc",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "granted",
+      "callback_url": null,
+      "created_at": "2026-11-29T06:57:56.956Z",
+      "updated_at": "2026-11-29T06:57:56.962Z",
+      "requested_fields": [
+        "full_name",
+        "email",
+        "institution"
+      ],
+      "requested_document_categories": [
+        "transcript"
+      ]
+    },
+    {
+      "id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "dept-higher-education",
+      "purpose": "Scholarship merit and financial verification",
+      "status": "granted",
+      "callback_url": "http://localhost:5174/?form_id=scholarship_2026",
+      "created_at": "2026-11-29T06:58:04.640Z",
+      "updated_at": "2026-11-29T06:58:04.647Z",
+      "requested_fields": [
+        "full_name",
+        "email",
+        "phone",
+        "institution",
+        "semester"
+      ],
+      "requested_document_categories": [
+        "transcript",
+        "income_certificate"
+      ]
+    },
+    {
+      "id": "d3a703ea-1341-4524-b1bb-a1012f07c7db",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "denial-test-recipient",
+      "purpose": "Purpose for denial test",
+      "status": "denied",
+      "callback_url": null,
+      "created_at": "2026-11-29T06:58:04.661Z",
+      "updated_at": "2026-11-29T06:58:04.665Z",
+      "requested_fields": [
+        "full_name"
+      ],
+      "requested_document_categories": []
+    },
+    {
+      "id": "2cc56a6e-3a2b-4e75-b2b8-54d115dddddd",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "expiry-recipient",
+      "purpose": "Purpose for expiry test",
+      "status": "granted",
+      "callback_url": null,
+      "created_at": "2026-11-29T06:58:04.668Z",
+      "updated_at": "2026-11-29T06:58:04.673Z",
+      "requested_fields": [
+        "full_name"
+      ],
+      "requested_document_categories": []
+    },
+    {
+      "id": "1097e345-6daa-4b40-b23b-9117dd41ae5a",
+      "owner_id": "9fe4621e-5ced-4a61-a563-0883bdaa298b",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "granted",
+      "callback_url": null,
+      "created_at": "2026-11-29T07:21:32.168Z",
+      "updated_at": "2026-11-29T07:21:32.176Z",
+      "requested_fields": [
+        "full_name",
+        "email",
+        "phone",
+        "institution",
+        "degree",
+        "branch",
+        "semester"
+      ],
+      "requested_document_categories": [
+        "transcript"
+      ]
+    },
+    {
+      "id": "17b99a22-8e95-4dda-8725-70406de67fe6",
+      "owner_id": "be906080-6758-4a33-9aca-29e60e9dba58",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "granted",
+      "callback_url": null,
+      "created_at": "2026-11-29T07:21:32.178Z",
+      "updated_at": "2026-11-29T07:21:32.183Z",
+      "requested_fields": [
+        "full_name",
+        "email",
+        "institution"
+      ],
+      "requested_document_categories": [
+        "transcript"
+      ]
     }
   ],
-  "consent_request_fields": [],
-  "consent_request_documents": [],
-  "consents": [],
-  "consent_fields": [],
-  "consent_documents": [],
-  "access_logs": []
+  "consent_request_fields": [
+    {
+      "id": "10c95d55-dccc-4596-988e-e7adad35308f-f-full_name",
+      "request_id": "10c95d55-dccc-4596-988e-e7adad35308f",
+      "field_key": "full_name"
+    },
+    {
+      "id": "10c95d55-dccc-4596-988e-e7adad35308f-f-email",
+      "request_id": "10c95d55-dccc-4596-988e-e7adad35308f",
+      "field_key": "email"
+    },
+    {
+      "id": "10c95d55-dccc-4596-988e-e7adad35308f-f-phone",
+      "request_id": "10c95d55-dccc-4596-988e-e7adad35308f",
+      "field_key": "phone"
+    },
+    {
+      "id": "10c95d55-dccc-4596-988e-e7adad35308f-f-institution",
+      "request_id": "10c95d55-dccc-4596-988e-e7adad35308f",
+      "field_key": "institution"
+    },
+    {
+      "id": "10c95d55-dccc-4596-988e-e7adad35308f-f-degree",
+      "request_id": "10c95d55-dccc-4596-988e-e7adad35308f",
+      "field_key": "degree"
+    },
+    {
+      "id": "10c95d55-dccc-4596-988e-e7adad35308f-f-branch",
+      "request_id": "10c95d55-dccc-4596-988e-e7adad35308f",
+      "field_key": "branch"
+    },
+    {
+      "id": "10c95d55-dccc-4596-988e-e7adad35308f-f-semester",
+      "request_id": "10c95d55-dccc-4596-988e-e7adad35308f",
+      "field_key": "semester"
+    },
+    {
+      "id": "543ec836-af64-4f60-b9bf-feb3626df631-f-full_name",
+      "request_id": "543ec836-af64-4f60-b9bf-feb3626df631",
+      "field_key": "full_name"
+    },
+    {
+      "id": "543ec836-af64-4f60-b9bf-feb3626df631-f-email",
+      "request_id": "543ec836-af64-4f60-b9bf-feb3626df631",
+      "field_key": "email"
+    },
+    {
+      "id": "543ec836-af64-4f60-b9bf-feb3626df631-f-institution",
+      "request_id": "543ec836-af64-4f60-b9bf-feb3626df631",
+      "field_key": "institution"
+    },
+    {
+      "id": "ff42a340-ad41-4280-8410-b94df333881a-f-full_name",
+      "request_id": "ff42a340-ad41-4280-8410-b94df333881a",
+      "field_key": "full_name"
+    },
+    {
+      "id": "ff42a340-ad41-4280-8410-b94df333881a-f-email",
+      "request_id": "ff42a340-ad41-4280-8410-b94df333881a",
+      "field_key": "email"
+    },
+    {
+      "id": "ff42a340-ad41-4280-8410-b94df333881a-f-phone",
+      "request_id": "ff42a340-ad41-4280-8410-b94df333881a",
+      "field_key": "phone"
+    },
+    {
+      "id": "ff42a340-ad41-4280-8410-b94df333881a-f-institution",
+      "request_id": "ff42a340-ad41-4280-8410-b94df333881a",
+      "field_key": "institution"
+    },
+    {
+      "id": "ff42a340-ad41-4280-8410-b94df333881a-f-degree",
+      "request_id": "ff42a340-ad41-4280-8410-b94df333881a",
+      "field_key": "degree"
+    },
+    {
+      "id": "ff42a340-ad41-4280-8410-b94df333881a-f-branch",
+      "request_id": "ff42a340-ad41-4280-8410-b94df333881a",
+      "field_key": "branch"
+    },
+    {
+      "id": "ff42a340-ad41-4280-8410-b94df333881a-f-semester",
+      "request_id": "ff42a340-ad41-4280-8410-b94df333881a",
+      "field_key": "semester"
+    },
+    {
+      "id": "2548f3cd-d9b5-4660-9c96-31cdff50dbcc-f-full_name",
+      "request_id": "2548f3cd-d9b5-4660-9c96-31cdff50dbcc",
+      "field_key": "full_name"
+    },
+    {
+      "id": "2548f3cd-d9b5-4660-9c96-31cdff50dbcc-f-email",
+      "request_id": "2548f3cd-d9b5-4660-9c96-31cdff50dbcc",
+      "field_key": "email"
+    },
+    {
+      "id": "2548f3cd-d9b5-4660-9c96-31cdff50dbcc-f-institution",
+      "request_id": "2548f3cd-d9b5-4660-9c96-31cdff50dbcc",
+      "field_key": "institution"
+    },
+    {
+      "id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b-f-full_name",
+      "request_id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b",
+      "field_key": "full_name"
+    },
+    {
+      "id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b-f-email",
+      "request_id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b",
+      "field_key": "email"
+    },
+    {
+      "id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b-f-phone",
+      "request_id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b",
+      "field_key": "phone"
+    },
+    {
+      "id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b-f-institution",
+      "request_id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b",
+      "field_key": "institution"
+    },
+    {
+      "id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b-f-degree",
+      "request_id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b",
+      "field_key": "degree"
+    },
+    {
+      "id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b-f-branch",
+      "request_id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b",
+      "field_key": "branch"
+    },
+    {
+      "id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b-f-semester",
+      "request_id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b",
+      "field_key": "semester"
+    },
+    {
+      "id": "b2924e4c-07fd-42b5-8990-5f29e2ec4c30-f-full_name",
+      "request_id": "b2924e4c-07fd-42b5-8990-5f29e2ec4c30",
+      "field_key": "full_name"
+    },
+    {
+      "id": "b2924e4c-07fd-42b5-8990-5f29e2ec4c30-f-email",
+      "request_id": "b2924e4c-07fd-42b5-8990-5f29e2ec4c30",
+      "field_key": "email"
+    },
+    {
+      "id": "b2924e4c-07fd-42b5-8990-5f29e2ec4c30-f-institution",
+      "request_id": "b2924e4c-07fd-42b5-8990-5f29e2ec4c30",
+      "field_key": "institution"
+    },
+    {
+      "id": "3d30b850-51dd-4025-b986-83728915cb47-f-full_name",
+      "request_id": "3d30b850-51dd-4025-b986-83728915cb47",
+      "field_key": "full_name"
+    },
+    {
+      "id": "3d30b850-51dd-4025-b986-83728915cb47-f-email",
+      "request_id": "3d30b850-51dd-4025-b986-83728915cb47",
+      "field_key": "email"
+    },
+    {
+      "id": "3d30b850-51dd-4025-b986-83728915cb47-f-phone",
+      "request_id": "3d30b850-51dd-4025-b986-83728915cb47",
+      "field_key": "phone"
+    },
+    {
+      "id": "3d30b850-51dd-4025-b986-83728915cb47-f-institution",
+      "request_id": "3d30b850-51dd-4025-b986-83728915cb47",
+      "field_key": "institution"
+    },
+    {
+      "id": "3d30b850-51dd-4025-b986-83728915cb47-f-degree",
+      "request_id": "3d30b850-51dd-4025-b986-83728915cb47",
+      "field_key": "degree"
+    },
+    {
+      "id": "3d30b850-51dd-4025-b986-83728915cb47-f-branch",
+      "request_id": "3d30b850-51dd-4025-b986-83728915cb47",
+      "field_key": "branch"
+    },
+    {
+      "id": "3d30b850-51dd-4025-b986-83728915cb47-f-semester",
+      "request_id": "3d30b850-51dd-4025-b986-83728915cb47",
+      "field_key": "semester"
+    },
+    {
+      "id": "b603002e-29da-492f-ad96-b3d87b5d56d8-f-full_name",
+      "request_id": "b603002e-29da-492f-ad96-b3d87b5d56d8",
+      "field_key": "full_name"
+    },
+    {
+      "id": "b603002e-29da-492f-ad96-b3d87b5d56d8-f-email",
+      "request_id": "b603002e-29da-492f-ad96-b3d87b5d56d8",
+      "field_key": "email"
+    },
+    {
+      "id": "b603002e-29da-492f-ad96-b3d87b5d56d8-f-institution",
+      "request_id": "b603002e-29da-492f-ad96-b3d87b5d56d8",
+      "field_key": "institution"
+    },
+    {
+      "id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506-f-full_name",
+      "request_id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506",
+      "field_key": "full_name"
+    },
+    {
+      "id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506-f-email",
+      "request_id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506",
+      "field_key": "email"
+    },
+    {
+      "id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506-f-phone",
+      "request_id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506",
+      "field_key": "phone"
+    },
+    {
+      "id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506-f-institution",
+      "request_id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506",
+      "field_key": "institution"
+    },
+    {
+      "id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506-f-semester",
+      "request_id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506",
+      "field_key": "semester"
+    },
+    {
+      "id": "d3a703ea-1341-4524-b1bb-a1012f07c7db-f-full_name",
+      "request_id": "d3a703ea-1341-4524-b1bb-a1012f07c7db",
+      "field_key": "full_name"
+    },
+    {
+      "id": "2cc56a6e-3a2b-4e75-b2b8-54d115dddddd-f-full_name",
+      "request_id": "2cc56a6e-3a2b-4e75-b2b8-54d115dddddd",
+      "field_key": "full_name"
+    },
+    {
+      "id": "1097e345-6daa-4b40-b23b-9117dd41ae5a-f-full_name",
+      "request_id": "1097e345-6daa-4b40-b23b-9117dd41ae5a",
+      "field_key": "full_name"
+    },
+    {
+      "id": "1097e345-6daa-4b40-b23b-9117dd41ae5a-f-email",
+      "request_id": "1097e345-6daa-4b40-b23b-9117dd41ae5a",
+      "field_key": "email"
+    },
+    {
+      "id": "1097e345-6daa-4b40-b23b-9117dd41ae5a-f-phone",
+      "request_id": "1097e345-6daa-4b40-b23b-9117dd41ae5a",
+      "field_key": "phone"
+    },
+    {
+      "id": "1097e345-6daa-4b40-b23b-9117dd41ae5a-f-institution",
+      "request_id": "1097e345-6daa-4b40-b23b-9117dd41ae5a",
+      "field_key": "institution"
+    },
+    {
+      "id": "1097e345-6daa-4b40-b23b-9117dd41ae5a-f-degree",
+      "request_id": "1097e345-6daa-4b40-b23b-9117dd41ae5a",
+      "field_key": "degree"
+    },
+    {
+      "id": "1097e345-6daa-4b40-b23b-9117dd41ae5a-f-branch",
+      "request_id": "1097e345-6daa-4b40-b23b-9117dd41ae5a",
+      "field_key": "branch"
+    },
+    {
+      "id": "1097e345-6daa-4b40-b23b-9117dd41ae5a-f-semester",
+      "request_id": "1097e345-6daa-4b40-b23b-9117dd41ae5a",
+      "field_key": "semester"
+    },
+    {
+      "id": "17b99a22-8e95-4dda-8725-70406de67fe6-f-full_name",
+      "request_id": "17b99a22-8e95-4dda-8725-70406de67fe6",
+      "field_key": "full_name"
+    },
+    {
+      "id": "17b99a22-8e95-4dda-8725-70406de67fe6-f-email",
+      "request_id": "17b99a22-8e95-4dda-8725-70406de67fe6",
+      "field_key": "email"
+    },
+    {
+      "id": "17b99a22-8e95-4dda-8725-70406de67fe6-f-institution",
+      "request_id": "17b99a22-8e95-4dda-8725-70406de67fe6",
+      "field_key": "institution"
+    }
+  ],
+  "consent_request_documents": [
+    {
+      "id": "10c95d55-dccc-4596-988e-e7adad35308f-d-transcript",
+      "request_id": "10c95d55-dccc-4596-988e-e7adad35308f",
+      "document_category": "transcript"
+    },
+    {
+      "id": "543ec836-af64-4f60-b9bf-feb3626df631-d-transcript",
+      "request_id": "543ec836-af64-4f60-b9bf-feb3626df631",
+      "document_category": "transcript"
+    },
+    {
+      "id": "ff42a340-ad41-4280-8410-b94df333881a-d-transcript",
+      "request_id": "ff42a340-ad41-4280-8410-b94df333881a",
+      "document_category": "transcript"
+    },
+    {
+      "id": "2548f3cd-d9b5-4660-9c96-31cdff50dbcc-d-transcript",
+      "request_id": "2548f3cd-d9b5-4660-9c96-31cdff50dbcc",
+      "document_category": "transcript"
+    },
+    {
+      "id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b-d-transcript",
+      "request_id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b",
+      "document_category": "transcript"
+    },
+    {
+      "id": "b2924e4c-07fd-42b5-8990-5f29e2ec4c30-d-transcript",
+      "request_id": "b2924e4c-07fd-42b5-8990-5f29e2ec4c30",
+      "document_category": "transcript"
+    },
+    {
+      "id": "3d30b850-51dd-4025-b986-83728915cb47-d-transcript",
+      "request_id": "3d30b850-51dd-4025-b986-83728915cb47",
+      "document_category": "transcript"
+    },
+    {
+      "id": "b603002e-29da-492f-ad96-b3d87b5d56d8-d-transcript",
+      "request_id": "b603002e-29da-492f-ad96-b3d87b5d56d8",
+      "document_category": "transcript"
+    },
+    {
+      "id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506-d-transcript",
+      "request_id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506",
+      "document_category": "transcript"
+    },
+    {
+      "id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506-d-income_certificate",
+      "request_id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506",
+      "document_category": "income_certificate"
+    },
+    {
+      "id": "1097e345-6daa-4b40-b23b-9117dd41ae5a-d-transcript",
+      "request_id": "1097e345-6daa-4b40-b23b-9117dd41ae5a",
+      "document_category": "transcript"
+    },
+    {
+      "id": "17b99a22-8e95-4dda-8725-70406de67fe6-d-transcript",
+      "request_id": "17b99a22-8e95-4dda-8725-70406de67fe6",
+      "document_category": "transcript"
+    }
+  ],
+  "consents": [
+    {
+      "id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "owner_id": "93b8c2d8-b64b-42b1-96ba-1b17f792b13b",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "consent_request_id": "10c95d55-dccc-4596-988e-e7adad35308f",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "revoked",
+      "granted_at": "2026-11-29T06:55:43.407Z",
+      "expires_at": null,
+      "revoked_at": "2026-11-29T06:55:43.771Z",
+      "created_at": "2026-11-29T06:55:43.407Z",
+      "updated_at": "2026-11-29T06:55:44.722Z",
+      "granted_fields": [
+        "full_name",
+        "email",
+        "phone",
+        "institution",
+        "degree",
+        "branch",
+        "semester"
+      ],
+      "granted_document_ids": [
+        "c1612950-3e72-4d11-a1d1-9ba5628d18b4"
+      ],
+      "recipient_deletion_status": "confirmed",
+      "deletion_attempts": 1,
+      "deletion_requested_at": "2026-11-29T06:55:43.771Z",
+      "deletion_confirmed_at": "2026-11-29T06:55:44.722Z",
+      "deletion_last_error": null
+    },
+    {
+      "id": "c0692e2e-1164-4666-a31b-3502a1722104",
+      "owner_id": "378b5cd5-d4d9-4675-a5bf-f36bc1b6468f",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "consent_request_id": "543ec836-af64-4f60-b9bf-feb3626df631",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "active",
+      "granted_at": "2026-11-29T06:55:43.416Z",
+      "expires_at": null,
+      "revoked_at": null,
+      "created_at": "2026-11-29T06:55:43.416Z",
+      "updated_at": "2026-11-29T06:55:43.416Z",
+      "granted_fields": [
+        "full_name",
+        "email",
+        "institution"
+      ],
+      "granted_document_ids": [
+        "dd380128-7989-49d2-a8cc-33e5368f4efc"
+      ],
+      "recipient_deletion_status": "none",
+      "deletion_attempts": 0,
+      "deletion_requested_at": null,
+      "deletion_confirmed_at": null,
+      "deletion_last_error": null
+    },
+    {
+      "id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "owner_id": "f2096c48-e0f5-4bbf-a55c-cda19acdab7d",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "consent_request_id": "ff42a340-ad41-4280-8410-b94df333881a",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "revoked",
+      "granted_at": "2026-11-29T06:56:54.204Z",
+      "expires_at": null,
+      "revoked_at": "2026-11-29T06:56:54.300Z",
+      "created_at": "2026-11-29T06:56:54.204Z",
+      "updated_at": "2026-11-29T06:56:54.341Z",
+      "granted_fields": [
+        "full_name",
+        "email",
+        "phone",
+        "institution",
+        "degree",
+        "branch",
+        "semester"
+      ],
+      "granted_document_ids": [
+        "fed59ca0-4d66-425b-9e6d-92cb8c76d7dd"
+      ],
+      "recipient_deletion_status": "confirmed",
+      "deletion_attempts": 1,
+      "deletion_requested_at": "2026-11-29T06:56:54.300Z",
+      "deletion_confirmed_at": "2026-11-29T06:56:54.341Z",
+      "deletion_last_error": null
+    },
+    {
+      "id": "ea77e7e8-ab12-4bd4-9b64-034581a82d09",
+      "owner_id": "cf694063-c83d-4530-8461-4e07f37b26d3",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "consent_request_id": "2548f3cd-d9b5-4660-9c96-31cdff50dbcc",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "active",
+      "granted_at": "2026-11-29T06:56:54.211Z",
+      "expires_at": null,
+      "revoked_at": null,
+      "created_at": "2026-11-29T06:56:54.211Z",
+      "updated_at": "2026-11-29T06:56:54.211Z",
+      "granted_fields": [
+        "full_name",
+        "email",
+        "institution"
+      ],
+      "granted_document_ids": [
+        "5e41436e-8812-40c3-a5aa-dd5793875b77"
+      ],
+      "recipient_deletion_status": "none",
+      "deletion_attempts": 0,
+      "deletion_requested_at": null,
+      "deletion_confirmed_at": null,
+      "deletion_last_error": null
+    },
+    {
+      "id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "owner_id": "ad97e127-9968-456e-bb03-04ce508efd34",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "consent_request_id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "revoked",
+      "granted_at": "2026-11-29T06:57:22.396Z",
+      "expires_at": null,
+      "revoked_at": "2026-11-29T06:57:22.506Z",
+      "created_at": "2026-11-29T06:57:22.396Z",
+      "updated_at": "2026-11-29T06:57:22.544Z",
+      "granted_fields": [
+        "full_name",
+        "email",
+        "phone",
+        "institution",
+        "degree",
+        "branch",
+        "semester"
+      ],
+      "granted_document_ids": [
+        "f0053732-801b-4433-9f49-b779eff6ea1c"
+      ],
+      "recipient_deletion_status": "confirmed",
+      "deletion_attempts": 1,
+      "deletion_requested_at": "2026-11-29T06:57:22.506Z",
+      "deletion_confirmed_at": "2026-11-29T06:57:22.544Z",
+      "deletion_last_error": null
+    },
+    {
+      "id": "289dec31-af22-4cd5-a6cf-498be73566c6",
+      "owner_id": "0df6c4da-e53c-48ef-9d79-916c48a82940",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "consent_request_id": "b2924e4c-07fd-42b5-8990-5f29e2ec4c30",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "active",
+      "granted_at": "2026-11-29T06:57:22.403Z",
+      "expires_at": null,
+      "revoked_at": null,
+      "created_at": "2026-11-29T06:57:22.403Z",
+      "updated_at": "2026-11-29T06:57:22.403Z",
+      "granted_fields": [
+        "full_name",
+        "email",
+        "institution"
+      ],
+      "granted_document_ids": [
+        "20887048-1809-4da0-8c8f-d1cdc12e5339"
+      ],
+      "recipient_deletion_status": "none",
+      "deletion_attempts": 0,
+      "deletion_requested_at": null,
+      "deletion_confirmed_at": null,
+      "deletion_last_error": null
+    },
+    {
+      "id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "owner_id": "6258e074-702e-4477-84ee-1b29cd58a9d3",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "consent_request_id": "3d30b850-51dd-4025-b986-83728915cb47",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "revoked",
+      "granted_at": "2026-11-29T06:57:56.952Z",
+      "expires_at": null,
+      "revoked_at": "2026-11-29T06:57:57.058Z",
+      "created_at": "2026-11-29T06:57:56.952Z",
+      "updated_at": "2026-11-29T06:57:57.104Z",
+      "granted_fields": [
+        "full_name",
+        "email",
+        "phone",
+        "institution",
+        "degree",
+        "branch",
+        "semester"
+      ],
+      "granted_document_ids": [
+        "8d31f814-fbd4-4225-843a-5cd321e7d1dd"
+      ],
+      "recipient_deletion_status": "confirmed",
+      "deletion_attempts": 1,
+      "deletion_requested_at": "2026-11-29T06:57:57.058Z",
+      "deletion_confirmed_at": "2026-11-29T06:57:57.104Z",
+      "deletion_last_error": null
+    },
+    {
+      "id": "362b9216-1274-4ad8-9959-e3f3300bfd24",
+      "owner_id": "db293256-2cbc-48d3-a2a0-69bd137c7ccc",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "consent_request_id": "b603002e-29da-492f-ad96-b3d87b5d56d8",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "active",
+      "granted_at": "2026-11-29T06:57:56.960Z",
+      "expires_at": null,
+      "revoked_at": null,
+      "created_at": "2026-11-29T06:57:56.960Z",
+      "updated_at": "2026-11-29T06:57:56.960Z",
+      "granted_fields": [
+        "full_name",
+        "email",
+        "institution"
+      ],
+      "granted_document_ids": [
+        "e88e624a-d3d5-4ad7-91a8-c145d95ff516"
+      ],
+      "recipient_deletion_status": "none",
+      "deletion_attempts": 0,
+      "deletion_requested_at": null,
+      "deletion_confirmed_at": null,
+      "deletion_last_error": null
+    },
+    {
+      "id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "dept-higher-education",
+      "consent_request_id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506",
+      "purpose": "Scholarship merit and financial verification",
+      "status": "revoked",
+      "granted_at": "2026-11-29T06:58:04.645Z",
+      "expires_at": null,
+      "revoked_at": "2026-11-29T06:58:04.678Z",
+      "created_at": "2026-11-29T06:58:04.645Z",
+      "updated_at": "2026-11-29T06:58:05.635Z",
+      "granted_fields": [
+        "full_name",
+        "email",
+        "institution"
+      ],
+      "granted_document_ids": [
+        "33d98456-5fcb-4d89-a1ed-54e5c50d4223"
+      ],
+      "recipient_deletion_status": "failed",
+      "deletion_attempts": 3,
+      "deletion_requested_at": "2026-11-29T06:58:04.678Z",
+      "deletion_confirmed_at": null,
+      "deletion_last_error": "Network delivery error: fetch failed"
+    },
+    {
+      "id": "2c72790c-229a-4e3f-8d24-6f035124795f",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "expiry-recipient",
+      "consent_request_id": "2cc56a6e-3a2b-4e75-b2b8-54d115dddddd",
+      "purpose": "Purpose for expiry test",
+      "status": "active",
+      "granted_at": "2026-11-29T06:58:04.671Z",
+      "expires_at": "2026-11-29T05:58:04.671Z",
+      "revoked_at": null,
+      "created_at": "2026-11-29T06:58:04.671Z",
+      "updated_at": "2026-11-29T06:58:04.671Z",
+      "granted_fields": [
+        "full_name"
+      ],
+      "granted_document_ids": [],
+      "recipient_deletion_status": "none",
+      "deletion_attempts": 0,
+      "deletion_requested_at": null,
+      "deletion_confirmed_at": null,
+      "deletion_last_error": null
+    },
+    {
+      "id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "owner_id": "9fe4621e-5ced-4a61-a563-0883bdaa298b",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "consent_request_id": "1097e345-6daa-4b40-b23b-9117dd41ae5a",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "revoked",
+      "granted_at": "2026-11-29T07:21:32.174Z",
+      "expires_at": null,
+      "revoked_at": "2026-11-29T07:21:32.273Z",
+      "created_at": "2026-11-29T07:21:32.174Z",
+      "updated_at": "2026-11-29T07:21:32.317Z",
+      "granted_fields": [
+        "full_name",
+        "email",
+        "phone",
+        "institution",
+        "degree",
+        "branch",
+        "semester"
+      ],
+      "granted_document_ids": [
+        "bc42b5e5-e578-4410-a6e0-964018f861a2"
+      ],
+      "recipient_deletion_status": "confirmed",
+      "deletion_attempts": 1,
+      "deletion_requested_at": "2026-11-29T07:21:32.273Z",
+      "deletion_confirmed_at": "2026-11-29T07:21:32.317Z",
+      "deletion_last_error": null
+    },
+    {
+      "id": "336b19cd-77a7-4cbf-93f1-112bcf58cc9c",
+      "owner_id": "be906080-6758-4a33-9aca-29e60e9dba58",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "recipient_id": "state-merit-scholarship",
+      "consent_request_id": "17b99a22-8e95-4dda-8725-70406de67fe6",
+      "purpose": "Verification for Scholarship Grant",
+      "status": "active",
+      "granted_at": "2026-11-29T07:21:32.182Z",
+      "expires_at": null,
+      "revoked_at": null,
+      "created_at": "2026-11-29T07:21:32.182Z",
+      "updated_at": "2026-11-29T07:21:32.182Z",
+      "granted_fields": [
+        "full_name",
+        "email",
+        "institution"
+      ],
+      "granted_document_ids": [
+        "c4f5f6f9-1f6d-4ff0-a82e-fb6a403e54ba"
+      ],
+      "recipient_deletion_status": "none",
+      "deletion_attempts": 0,
+      "deletion_requested_at": null,
+      "deletion_confirmed_at": null,
+      "deletion_last_error": null
+    }
+  ],
+  "consent_fields": [
+    {
+      "id": "dccfffad-9590-41fb-81b6-5fbd549bd01f-f-full_name",
+      "consent_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "field_key": "full_name"
+    },
+    {
+      "id": "dccfffad-9590-41fb-81b6-5fbd549bd01f-f-email",
+      "consent_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "field_key": "email"
+    },
+    {
+      "id": "dccfffad-9590-41fb-81b6-5fbd549bd01f-f-phone",
+      "consent_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "field_key": "phone"
+    },
+    {
+      "id": "dccfffad-9590-41fb-81b6-5fbd549bd01f-f-institution",
+      "consent_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "field_key": "institution"
+    },
+    {
+      "id": "dccfffad-9590-41fb-81b6-5fbd549bd01f-f-degree",
+      "consent_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "field_key": "degree"
+    },
+    {
+      "id": "dccfffad-9590-41fb-81b6-5fbd549bd01f-f-branch",
+      "consent_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "field_key": "branch"
+    },
+    {
+      "id": "dccfffad-9590-41fb-81b6-5fbd549bd01f-f-semester",
+      "consent_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "field_key": "semester"
+    },
+    {
+      "id": "c0692e2e-1164-4666-a31b-3502a1722104-f-full_name",
+      "consent_id": "c0692e2e-1164-4666-a31b-3502a1722104",
+      "field_key": "full_name"
+    },
+    {
+      "id": "c0692e2e-1164-4666-a31b-3502a1722104-f-email",
+      "consent_id": "c0692e2e-1164-4666-a31b-3502a1722104",
+      "field_key": "email"
+    },
+    {
+      "id": "c0692e2e-1164-4666-a31b-3502a1722104-f-institution",
+      "consent_id": "c0692e2e-1164-4666-a31b-3502a1722104",
+      "field_key": "institution"
+    },
+    {
+      "id": "d633b772-9668-4680-b305-0e893b7cc980-f-full_name",
+      "consent_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "field_key": "full_name"
+    },
+    {
+      "id": "d633b772-9668-4680-b305-0e893b7cc980-f-email",
+      "consent_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "field_key": "email"
+    },
+    {
+      "id": "d633b772-9668-4680-b305-0e893b7cc980-f-phone",
+      "consent_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "field_key": "phone"
+    },
+    {
+      "id": "d633b772-9668-4680-b305-0e893b7cc980-f-institution",
+      "consent_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "field_key": "institution"
+    },
+    {
+      "id": "d633b772-9668-4680-b305-0e893b7cc980-f-degree",
+      "consent_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "field_key": "degree"
+    },
+    {
+      "id": "d633b772-9668-4680-b305-0e893b7cc980-f-branch",
+      "consent_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "field_key": "branch"
+    },
+    {
+      "id": "d633b772-9668-4680-b305-0e893b7cc980-f-semester",
+      "consent_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "field_key": "semester"
+    },
+    {
+      "id": "ea77e7e8-ab12-4bd4-9b64-034581a82d09-f-full_name",
+      "consent_id": "ea77e7e8-ab12-4bd4-9b64-034581a82d09",
+      "field_key": "full_name"
+    },
+    {
+      "id": "ea77e7e8-ab12-4bd4-9b64-034581a82d09-f-email",
+      "consent_id": "ea77e7e8-ab12-4bd4-9b64-034581a82d09",
+      "field_key": "email"
+    },
+    {
+      "id": "ea77e7e8-ab12-4bd4-9b64-034581a82d09-f-institution",
+      "consent_id": "ea77e7e8-ab12-4bd4-9b64-034581a82d09",
+      "field_key": "institution"
+    },
+    {
+      "id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a-f-full_name",
+      "consent_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "field_key": "full_name"
+    },
+    {
+      "id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a-f-email",
+      "consent_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "field_key": "email"
+    },
+    {
+      "id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a-f-phone",
+      "consent_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "field_key": "phone"
+    },
+    {
+      "id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a-f-institution",
+      "consent_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "field_key": "institution"
+    },
+    {
+      "id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a-f-degree",
+      "consent_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "field_key": "degree"
+    },
+    {
+      "id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a-f-branch",
+      "consent_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "field_key": "branch"
+    },
+    {
+      "id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a-f-semester",
+      "consent_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "field_key": "semester"
+    },
+    {
+      "id": "289dec31-af22-4cd5-a6cf-498be73566c6-f-full_name",
+      "consent_id": "289dec31-af22-4cd5-a6cf-498be73566c6",
+      "field_key": "full_name"
+    },
+    {
+      "id": "289dec31-af22-4cd5-a6cf-498be73566c6-f-email",
+      "consent_id": "289dec31-af22-4cd5-a6cf-498be73566c6",
+      "field_key": "email"
+    },
+    {
+      "id": "289dec31-af22-4cd5-a6cf-498be73566c6-f-institution",
+      "consent_id": "289dec31-af22-4cd5-a6cf-498be73566c6",
+      "field_key": "institution"
+    },
+    {
+      "id": "88d49773-b60e-45eb-9bc8-96102074c25a-f-full_name",
+      "consent_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "field_key": "full_name"
+    },
+    {
+      "id": "88d49773-b60e-45eb-9bc8-96102074c25a-f-email",
+      "consent_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "field_key": "email"
+    },
+    {
+      "id": "88d49773-b60e-45eb-9bc8-96102074c25a-f-phone",
+      "consent_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "field_key": "phone"
+    },
+    {
+      "id": "88d49773-b60e-45eb-9bc8-96102074c25a-f-institution",
+      "consent_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "field_key": "institution"
+    },
+    {
+      "id": "88d49773-b60e-45eb-9bc8-96102074c25a-f-degree",
+      "consent_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "field_key": "degree"
+    },
+    {
+      "id": "88d49773-b60e-45eb-9bc8-96102074c25a-f-branch",
+      "consent_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "field_key": "branch"
+    },
+    {
+      "id": "88d49773-b60e-45eb-9bc8-96102074c25a-f-semester",
+      "consent_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "field_key": "semester"
+    },
+    {
+      "id": "362b9216-1274-4ad8-9959-e3f3300bfd24-f-full_name",
+      "consent_id": "362b9216-1274-4ad8-9959-e3f3300bfd24",
+      "field_key": "full_name"
+    },
+    {
+      "id": "362b9216-1274-4ad8-9959-e3f3300bfd24-f-email",
+      "consent_id": "362b9216-1274-4ad8-9959-e3f3300bfd24",
+      "field_key": "email"
+    },
+    {
+      "id": "362b9216-1274-4ad8-9959-e3f3300bfd24-f-institution",
+      "consent_id": "362b9216-1274-4ad8-9959-e3f3300bfd24",
+      "field_key": "institution"
+    },
+    {
+      "id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6-f-full_name",
+      "consent_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "field_key": "full_name"
+    },
+    {
+      "id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6-f-email",
+      "consent_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "field_key": "email"
+    },
+    {
+      "id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6-f-institution",
+      "consent_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "field_key": "institution"
+    },
+    {
+      "id": "2c72790c-229a-4e3f-8d24-6f035124795f-f-full_name",
+      "consent_id": "2c72790c-229a-4e3f-8d24-6f035124795f",
+      "field_key": "full_name"
+    },
+    {
+      "id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d-f-full_name",
+      "consent_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "field_key": "full_name"
+    },
+    {
+      "id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d-f-email",
+      "consent_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "field_key": "email"
+    },
+    {
+      "id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d-f-phone",
+      "consent_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "field_key": "phone"
+    },
+    {
+      "id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d-f-institution",
+      "consent_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "field_key": "institution"
+    },
+    {
+      "id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d-f-degree",
+      "consent_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "field_key": "degree"
+    },
+    {
+      "id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d-f-branch",
+      "consent_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "field_key": "branch"
+    },
+    {
+      "id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d-f-semester",
+      "consent_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "field_key": "semester"
+    },
+    {
+      "id": "336b19cd-77a7-4cbf-93f1-112bcf58cc9c-f-full_name",
+      "consent_id": "336b19cd-77a7-4cbf-93f1-112bcf58cc9c",
+      "field_key": "full_name"
+    },
+    {
+      "id": "336b19cd-77a7-4cbf-93f1-112bcf58cc9c-f-email",
+      "consent_id": "336b19cd-77a7-4cbf-93f1-112bcf58cc9c",
+      "field_key": "email"
+    },
+    {
+      "id": "336b19cd-77a7-4cbf-93f1-112bcf58cc9c-f-institution",
+      "consent_id": "336b19cd-77a7-4cbf-93f1-112bcf58cc9c",
+      "field_key": "institution"
+    }
+  ],
+  "consent_documents": [
+    {
+      "id": "dccfffad-9590-41fb-81b6-5fbd549bd01f-d-c1612950-3e72-4d11-a1d1-9ba5628d18b4",
+      "consent_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "document_id": "c1612950-3e72-4d11-a1d1-9ba5628d18b4"
+    },
+    {
+      "id": "c0692e2e-1164-4666-a31b-3502a1722104-d-dd380128-7989-49d2-a8cc-33e5368f4efc",
+      "consent_id": "c0692e2e-1164-4666-a31b-3502a1722104",
+      "document_id": "dd380128-7989-49d2-a8cc-33e5368f4efc"
+    },
+    {
+      "id": "d633b772-9668-4680-b305-0e893b7cc980-d-fed59ca0-4d66-425b-9e6d-92cb8c76d7dd",
+      "consent_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "document_id": "fed59ca0-4d66-425b-9e6d-92cb8c76d7dd"
+    },
+    {
+      "id": "ea77e7e8-ab12-4bd4-9b64-034581a82d09-d-5e41436e-8812-40c3-a5aa-dd5793875b77",
+      "consent_id": "ea77e7e8-ab12-4bd4-9b64-034581a82d09",
+      "document_id": "5e41436e-8812-40c3-a5aa-dd5793875b77"
+    },
+    {
+      "id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a-d-f0053732-801b-4433-9f49-b779eff6ea1c",
+      "consent_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "document_id": "f0053732-801b-4433-9f49-b779eff6ea1c"
+    },
+    {
+      "id": "289dec31-af22-4cd5-a6cf-498be73566c6-d-20887048-1809-4da0-8c8f-d1cdc12e5339",
+      "consent_id": "289dec31-af22-4cd5-a6cf-498be73566c6",
+      "document_id": "20887048-1809-4da0-8c8f-d1cdc12e5339"
+    },
+    {
+      "id": "88d49773-b60e-45eb-9bc8-96102074c25a-d-8d31f814-fbd4-4225-843a-5cd321e7d1dd",
+      "consent_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "document_id": "8d31f814-fbd4-4225-843a-5cd321e7d1dd"
+    },
+    {
+      "id": "362b9216-1274-4ad8-9959-e3f3300bfd24-d-e88e624a-d3d5-4ad7-91a8-c145d95ff516",
+      "consent_id": "362b9216-1274-4ad8-9959-e3f3300bfd24",
+      "document_id": "e88e624a-d3d5-4ad7-91a8-c145d95ff516"
+    },
+    {
+      "id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6-d-33d98456-5fcb-4d89-a1ed-54e5c50d4223",
+      "consent_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "document_id": "33d98456-5fcb-4d89-a1ed-54e5c50d4223"
+    },
+    {
+      "id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d-d-bc42b5e5-e578-4410-a6e0-964018f861a2",
+      "consent_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "document_id": "bc42b5e5-e578-4410-a6e0-964018f861a2"
+    },
+    {
+      "id": "336b19cd-77a7-4cbf-93f1-112bcf58cc9c-d-c4f5f6f9-1f6d-4ff0-a82e-fb6a403e54ba",
+      "consent_id": "336b19cd-77a7-4cbf-93f1-112bcf58cc9c",
+      "document_id": "c4f5f6f9-1f6d-4ff0-a82e-fb6a403e54ba"
+    }
+  ],
+  "access_logs": [
+    {
+      "id": "ecde8489-864b-4048-ab1c-4aa71539e79d",
+      "owner_id": "93b8c2d8-b64b-42b1-96ba-1b17f792b13b",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "event_type": "consent_requested",
+      "resource_type": "consent_request",
+      "resource_id": "10c95d55-dccc-4596-988e-e7adad35308f",
+      "outcome": "success",
+      "reason": "Recipient 'state-merit-scholarship' requested access for purpose: Verification for Scholarship Grant",
+      "created_at": "2026-11-29T06:55:43.404Z"
+    },
+    {
+      "id": "e913232c-24d1-4cb1-835f-e3afa4584742",
+      "owner_id": "93b8c2d8-b64b-42b1-96ba-1b17f792b13b",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "event_type": "consent_granted",
+      "resource_type": "consent",
+      "resource_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "outcome": "success",
+      "reason": "User granted 7 fields and 1 documents",
+      "created_at": "2026-11-29T06:55:43.407Z"
+    },
+    {
+      "id": "acf1b9a2-0eee-48f2-85de-bbe159fdfdea",
+      "owner_id": "378b5cd5-d4d9-4675-a5bf-f36bc1b6468f",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "event_type": "consent_requested",
+      "resource_type": "consent_request",
+      "resource_id": "543ec836-af64-4f60-b9bf-feb3626df631",
+      "outcome": "success",
+      "reason": "Recipient 'state-merit-scholarship' requested access for purpose: Verification for Scholarship Grant",
+      "created_at": "2026-11-29T06:55:43.412Z"
+    },
+    {
+      "id": "44507e3e-72ba-44de-bc67-9a3e70d73875",
+      "owner_id": "378b5cd5-d4d9-4675-a5bf-f36bc1b6468f",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "c0692e2e-1164-4666-a31b-3502a1722104",
+      "event_type": "consent_granted",
+      "resource_type": "consent",
+      "resource_id": "c0692e2e-1164-4666-a31b-3502a1722104",
+      "outcome": "success",
+      "reason": "User granted 3 fields and 1 documents",
+      "created_at": "2026-11-29T06:55:43.416Z"
+    },
+    {
+      "id": "bba7ceef-eb7d-4b2d-86e9-ef273eb7669a",
+      "owner_id": "93b8c2d8-b64b-42b1-96ba-1b17f792b13b",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "event_type": "consent_revoked",
+      "resource_type": "consent",
+      "resource_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "outcome": "success",
+      "reason": "User revoked platform consent access in Identity Vault",
+      "created_at": "2026-11-29T06:55:43.773Z"
+    },
+    {
+      "id": "6d4b4acb-0b73-48d7-90ae-d13c42dc5c20",
+      "owner_id": "93b8c2d8-b64b-42b1-96ba-1b17f792b13b",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "event_type": "recipient_deletion_failed",
+      "resource_type": "consent",
+      "resource_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "outcome": "failure",
+      "reason": "Recipient deletion webhook delivery failed (attempts: 3): Network delivery error: fetch failed",
+      "created_at": "2026-11-29T06:55:44.703Z"
+    },
+    {
+      "id": "c5a6189f-3f4a-43df-855d-b3b9fa6ca6bf",
+      "owner_id": "93b8c2d8-b64b-42b1-96ba-1b17f792b13b",
+      "recipient_id": "state-merit-scholarship",
+      "consent_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "event_type": "retrieval_denied",
+      "resource_type": "profile",
+      "resource_id": null,
+      "outcome": "denied",
+      "reason": "Access denied: Consent was revoked by the user",
+      "created_at": "2026-11-29T06:55:44.706Z"
+    },
+    {
+      "id": "00950e98-6b5f-4b19-abc6-c7a6dcb44529",
+      "owner_id": "93b8c2d8-b64b-42b1-96ba-1b17f792b13b",
+      "recipient_id": "state-merit-scholarship",
+      "consent_id": "dccfffad-9590-41fb-81b6-5fbd549bd01f",
+      "event_type": "retrieval_denied",
+      "resource_type": "document",
+      "resource_id": "c1612950-3e72-4d11-a1d1-9ba5628d18b4",
+      "outcome": "denied",
+      "reason": "Access denied: Consent was revoked by the user",
+      "created_at": "2026-11-29T06:55:44.708Z"
+    },
+    {
+      "id": "ee6503b2-4573-4d38-8110-808273e55987",
+      "owner_id": "f2096c48-e0f5-4bbf-a55c-cda19acdab7d",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "event_type": "consent_requested",
+      "resource_type": "consent_request",
+      "resource_id": "ff42a340-ad41-4280-8410-b94df333881a",
+      "outcome": "success",
+      "reason": "Recipient 'state-merit-scholarship' requested access for purpose: Verification for Scholarship Grant",
+      "created_at": "2026-11-29T06:56:54.200Z"
+    },
+    {
+      "id": "13e0d58b-6e24-49b0-938e-f9b4e3fb3240",
+      "owner_id": "f2096c48-e0f5-4bbf-a55c-cda19acdab7d",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "event_type": "consent_granted",
+      "resource_type": "consent",
+      "resource_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "outcome": "success",
+      "reason": "User granted 7 fields and 1 documents",
+      "created_at": "2026-11-29T06:56:54.204Z"
+    },
+    {
+      "id": "0c5217e4-6c15-4bc2-963c-6c7d6e3edf34",
+      "owner_id": "cf694063-c83d-4530-8461-4e07f37b26d3",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "event_type": "consent_requested",
+      "resource_type": "consent_request",
+      "resource_id": "2548f3cd-d9b5-4660-9c96-31cdff50dbcc",
+      "outcome": "success",
+      "reason": "Recipient 'state-merit-scholarship' requested access for purpose: Verification for Scholarship Grant",
+      "created_at": "2026-11-29T06:56:54.209Z"
+    },
+    {
+      "id": "77c08a42-6208-4825-be94-9c71b41a72bf",
+      "owner_id": "cf694063-c83d-4530-8461-4e07f37b26d3",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "ea77e7e8-ab12-4bd4-9b64-034581a82d09",
+      "event_type": "consent_granted",
+      "resource_type": "consent",
+      "resource_id": "ea77e7e8-ab12-4bd4-9b64-034581a82d09",
+      "outcome": "success",
+      "reason": "User granted 3 fields and 1 documents",
+      "created_at": "2026-11-29T06:56:54.211Z"
+    },
+    {
+      "id": "0df23366-8c8d-485d-a639-39cc8595b1f2",
+      "owner_id": "f2096c48-e0f5-4bbf-a55c-cda19acdab7d",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "event_type": "retrieval_allowed",
+      "resource_type": "profile",
+      "resource_id": "f2096c48-e0f5-4bbf-a55c-cda19acdab7d",
+      "outcome": "allowed",
+      "reason": "Recipient retrieved 7 authorized profile fields",
+      "created_at": "2026-11-29T06:56:54.251Z"
+    },
+    {
+      "id": "10066ec4-72f3-4bbd-8d6c-7ea15f047337",
+      "owner_id": "f2096c48-e0f5-4bbf-a55c-cda19acdab7d",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "event_type": "retrieval_allowed",
+      "resource_type": "document",
+      "resource_id": "fed59ca0-4d66-425b-9e6d-92cb8c76d7dd",
+      "outcome": "allowed",
+      "reason": "Recipient downloaded document 'Academic Semester Marks Card' (transcript)",
+      "created_at": "2026-11-29T06:56:54.266Z"
+    },
+    {
+      "id": "b20e2166-bade-4ef7-bfe8-4c069205efbb",
+      "owner_id": "cf694063-c83d-4530-8461-4e07f37b26d3",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "ea77e7e8-ab12-4bd4-9b64-034581a82d09",
+      "event_type": "retrieval_allowed",
+      "resource_type": "profile",
+      "resource_id": "cf694063-c83d-4530-8461-4e07f37b26d3",
+      "outcome": "allowed",
+      "reason": "Recipient retrieved 3 authorized profile fields",
+      "created_at": "2026-11-29T06:56:54.279Z"
+    },
+    {
+      "id": "bd235651-5d63-450e-80ed-4f5d26a8b153",
+      "owner_id": "cf694063-c83d-4530-8461-4e07f37b26d3",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "ea77e7e8-ab12-4bd4-9b64-034581a82d09",
+      "event_type": "retrieval_allowed",
+      "resource_type": "document",
+      "resource_id": "5e41436e-8812-40c3-a5aa-dd5793875b77",
+      "outcome": "allowed",
+      "reason": "Recipient downloaded document 'Priya Marks Card' (transcript)",
+      "created_at": "2026-11-29T06:56:54.287Z"
+    },
+    {
+      "id": "9a0c3e2d-42c3-43af-a1ad-d6a8654554dd",
+      "owner_id": "f2096c48-e0f5-4bbf-a55c-cda19acdab7d",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "event_type": "consent_revoked",
+      "resource_type": "consent",
+      "resource_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "outcome": "success",
+      "reason": "User revoked platform consent access in Identity Vault",
+      "created_at": "2026-11-29T06:56:54.303Z"
+    },
+    {
+      "id": "7efe5c03-9fbf-4e0e-a336-a88c6e9b294f",
+      "owner_id": "f2096c48-e0f5-4bbf-a55c-cda19acdab7d",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "event_type": "recipient_deletion_confirmed",
+      "resource_type": "consent",
+      "resource_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "outcome": "success",
+      "reason": "Recipient confirmed deletion via webhook (attempts: 1)",
+      "created_at": "2026-11-29T06:56:54.329Z"
+    },
+    {
+      "id": "bae67a80-dabc-40d4-83af-f99c821c649f",
+      "owner_id": "f2096c48-e0f5-4bbf-a55c-cda19acdab7d",
+      "recipient_id": "state-merit-scholarship",
+      "consent_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "event_type": "retrieval_denied",
+      "resource_type": "profile",
+      "resource_id": null,
+      "outcome": "denied",
+      "reason": "Access denied: Consent was revoked by the user",
+      "created_at": "2026-11-29T06:56:54.331Z"
+    },
+    {
+      "id": "afd21eae-6d69-4ddc-a978-5bb64d3836a0",
+      "owner_id": "f2096c48-e0f5-4bbf-a55c-cda19acdab7d",
+      "recipient_id": "state-merit-scholarship",
+      "consent_id": "d633b772-9668-4680-b305-0e893b7cc980",
+      "event_type": "retrieval_denied",
+      "resource_type": "document",
+      "resource_id": "fed59ca0-4d66-425b-9e6d-92cb8c76d7dd",
+      "outcome": "denied",
+      "reason": "Access denied: Consent was revoked by the user",
+      "created_at": "2026-11-29T06:56:54.333Z"
+    },
+    {
+      "id": "0bc113d5-ead0-42f0-a9f5-5c0a844ff92f",
+      "owner_id": "ad97e127-9968-456e-bb03-04ce508efd34",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "event_type": "consent_requested",
+      "resource_type": "consent_request",
+      "resource_id": "e310e21b-b7fa-4d0a-9800-91d827f11f8b",
+      "outcome": "success",
+      "reason": "Recipient 'state-merit-scholarship' requested access for purpose: Verification for Scholarship Grant",
+      "created_at": "2026-11-29T06:57:22.391Z"
+    },
+    {
+      "id": "8d3547df-d950-4cc4-9923-047a5a5b73f7",
+      "owner_id": "ad97e127-9968-456e-bb03-04ce508efd34",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "event_type": "consent_granted",
+      "resource_type": "consent",
+      "resource_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "outcome": "success",
+      "reason": "User granted 7 fields and 1 documents",
+      "created_at": "2026-11-29T06:57:22.396Z"
+    },
+    {
+      "id": "aaec4a94-336b-4c18-bf24-2496df45ce25",
+      "owner_id": "0df6c4da-e53c-48ef-9d79-916c48a82940",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "event_type": "consent_requested",
+      "resource_type": "consent_request",
+      "resource_id": "b2924e4c-07fd-42b5-8990-5f29e2ec4c30",
+      "outcome": "success",
+      "reason": "Recipient 'state-merit-scholarship' requested access for purpose: Verification for Scholarship Grant",
+      "created_at": "2026-11-29T06:57:22.400Z"
+    },
+    {
+      "id": "2fdc1cda-faa9-4fd5-877f-ba1239129c4a",
+      "owner_id": "0df6c4da-e53c-48ef-9d79-916c48a82940",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "289dec31-af22-4cd5-a6cf-498be73566c6",
+      "event_type": "consent_granted",
+      "resource_type": "consent",
+      "resource_id": "289dec31-af22-4cd5-a6cf-498be73566c6",
+      "outcome": "success",
+      "reason": "User granted 3 fields and 1 documents",
+      "created_at": "2026-11-29T06:57:22.403Z"
+    },
+    {
+      "id": "230b84a4-6c2d-4f5f-8cd8-f44a4c94c556",
+      "owner_id": "ad97e127-9968-456e-bb03-04ce508efd34",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "event_type": "retrieval_allowed",
+      "resource_type": "profile",
+      "resource_id": "ad97e127-9968-456e-bb03-04ce508efd34",
+      "outcome": "allowed",
+      "reason": "Recipient retrieved 7 authorized profile fields",
+      "created_at": "2026-11-29T06:57:22.441Z"
+    },
+    {
+      "id": "8a24ea1c-f4e3-4131-b4f1-0794771ab94d",
+      "owner_id": "ad97e127-9968-456e-bb03-04ce508efd34",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "event_type": "retrieval_allowed",
+      "resource_type": "document",
+      "resource_id": "f0053732-801b-4433-9f49-b779eff6ea1c",
+      "outcome": "allowed",
+      "reason": "Recipient downloaded document 'Academic Semester Marks Card' (transcript)",
+      "created_at": "2026-11-29T06:57:22.456Z"
+    },
+    {
+      "id": "6346b384-027e-43d8-8396-a663704d5ee6",
+      "owner_id": "0df6c4da-e53c-48ef-9d79-916c48a82940",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "289dec31-af22-4cd5-a6cf-498be73566c6",
+      "event_type": "retrieval_allowed",
+      "resource_type": "profile",
+      "resource_id": "0df6c4da-e53c-48ef-9d79-916c48a82940",
+      "outcome": "allowed",
+      "reason": "Recipient retrieved 3 authorized profile fields",
+      "created_at": "2026-11-29T06:57:22.467Z"
+    },
+    {
+      "id": "36fd2d06-4d2e-4e9e-b1f4-aa1065263165",
+      "owner_id": "0df6c4da-e53c-48ef-9d79-916c48a82940",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "289dec31-af22-4cd5-a6cf-498be73566c6",
+      "event_type": "retrieval_allowed",
+      "resource_type": "document",
+      "resource_id": "20887048-1809-4da0-8c8f-d1cdc12e5339",
+      "outcome": "allowed",
+      "reason": "Recipient downloaded document 'Priya Marks Card' (transcript)",
+      "created_at": "2026-11-29T06:57:22.473Z"
+    },
+    {
+      "id": "ff8187eb-9972-4744-9695-5bad8cb64417",
+      "owner_id": "ad97e127-9968-456e-bb03-04ce508efd34",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "event_type": "consent_revoked",
+      "resource_type": "consent",
+      "resource_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "outcome": "success",
+      "reason": "User revoked platform consent access in Identity Vault",
+      "created_at": "2026-11-29T06:57:22.507Z"
+    },
+    {
+      "id": "d21d123b-3686-4181-8365-a249587756ca",
+      "owner_id": "ad97e127-9968-456e-bb03-04ce508efd34",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "event_type": "recipient_deletion_confirmed",
+      "resource_type": "consent",
+      "resource_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "outcome": "success",
+      "reason": "Recipient confirmed deletion via webhook (attempts: 1)",
+      "created_at": "2026-11-29T06:57:22.533Z"
+    },
+    {
+      "id": "ced6c3f5-742b-4c2e-b2ea-dcdd7996b96b",
+      "owner_id": "ad97e127-9968-456e-bb03-04ce508efd34",
+      "recipient_id": "state-merit-scholarship",
+      "consent_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "event_type": "retrieval_denied",
+      "resource_type": "profile",
+      "resource_id": null,
+      "outcome": "denied",
+      "reason": "Access denied: Consent was revoked by the user",
+      "created_at": "2026-11-29T06:57:22.534Z"
+    },
+    {
+      "id": "16cc7c78-66df-4c4e-99d7-9ff693da0309",
+      "owner_id": "ad97e127-9968-456e-bb03-04ce508efd34",
+      "recipient_id": "state-merit-scholarship",
+      "consent_id": "eb5a2492-eeb3-4c4a-86d4-bb9cd535127a",
+      "event_type": "retrieval_denied",
+      "resource_type": "document",
+      "resource_id": "f0053732-801b-4433-9f49-b779eff6ea1c",
+      "outcome": "denied",
+      "reason": "Access denied: Consent was revoked by the user",
+      "created_at": "2026-11-29T06:57:22.536Z"
+    },
+    {
+      "id": "411d87d7-1ae4-4325-97e3-9601cdd08984",
+      "owner_id": "6258e074-702e-4477-84ee-1b29cd58a9d3",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "event_type": "consent_requested",
+      "resource_type": "consent_request",
+      "resource_id": "3d30b850-51dd-4025-b986-83728915cb47",
+      "outcome": "success",
+      "reason": "Recipient 'state-merit-scholarship' requested access for purpose: Verification for Scholarship Grant",
+      "created_at": "2026-11-29T06:57:56.946Z"
+    },
+    {
+      "id": "26488456-1754-41ef-a4f0-aa39a4947a9d",
+      "owner_id": "6258e074-702e-4477-84ee-1b29cd58a9d3",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "event_type": "consent_granted",
+      "resource_type": "consent",
+      "resource_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "outcome": "success",
+      "reason": "User granted 7 fields and 1 documents",
+      "created_at": "2026-11-29T06:57:56.952Z"
+    },
+    {
+      "id": "1e4350d3-3eda-4a13-b36b-a41b0be462e0",
+      "owner_id": "db293256-2cbc-48d3-a2a0-69bd137c7ccc",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "event_type": "consent_requested",
+      "resource_type": "consent_request",
+      "resource_id": "b603002e-29da-492f-ad96-b3d87b5d56d8",
+      "outcome": "success",
+      "reason": "Recipient 'state-merit-scholarship' requested access for purpose: Verification for Scholarship Grant",
+      "created_at": "2026-11-29T06:57:56.956Z"
+    },
+    {
+      "id": "67608b81-c55b-4a86-9756-ea495bcd34d8",
+      "owner_id": "db293256-2cbc-48d3-a2a0-69bd137c7ccc",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "362b9216-1274-4ad8-9959-e3f3300bfd24",
+      "event_type": "consent_granted",
+      "resource_type": "consent",
+      "resource_id": "362b9216-1274-4ad8-9959-e3f3300bfd24",
+      "outcome": "success",
+      "reason": "User granted 3 fields and 1 documents",
+      "created_at": "2026-11-29T06:57:56.960Z"
+    },
+    {
+      "id": "2df7f6a4-7e89-4a24-982a-998f18006f04",
+      "owner_id": "6258e074-702e-4477-84ee-1b29cd58a9d3",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "event_type": "retrieval_allowed",
+      "resource_type": "profile",
+      "resource_id": "6258e074-702e-4477-84ee-1b29cd58a9d3",
+      "outcome": "allowed",
+      "reason": "Recipient retrieved 7 authorized profile fields",
+      "created_at": "2026-11-29T06:57:57.004Z"
+    },
+    {
+      "id": "a5e23aba-5a7e-454d-b445-fa35ea3c6728",
+      "owner_id": "6258e074-702e-4477-84ee-1b29cd58a9d3",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "event_type": "retrieval_allowed",
+      "resource_type": "document",
+      "resource_id": "8d31f814-fbd4-4225-843a-5cd321e7d1dd",
+      "outcome": "allowed",
+      "reason": "Recipient downloaded document 'Academic Semester Marks Card' (transcript)",
+      "created_at": "2026-11-29T06:57:57.021Z"
+    },
+    {
+      "id": "97fe347c-9f3d-4a10-89c8-3eff0bcdc8e2",
+      "owner_id": "db293256-2cbc-48d3-a2a0-69bd137c7ccc",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "362b9216-1274-4ad8-9959-e3f3300bfd24",
+      "event_type": "retrieval_allowed",
+      "resource_type": "profile",
+      "resource_id": "db293256-2cbc-48d3-a2a0-69bd137c7ccc",
+      "outcome": "allowed",
+      "reason": "Recipient retrieved 3 authorized profile fields",
+      "created_at": "2026-11-29T06:57:57.032Z"
+    },
+    {
+      "id": "f1011a27-91a5-4852-95bc-792686c7d6df",
+      "owner_id": "db293256-2cbc-48d3-a2a0-69bd137c7ccc",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "362b9216-1274-4ad8-9959-e3f3300bfd24",
+      "event_type": "retrieval_allowed",
+      "resource_type": "document",
+      "resource_id": "e88e624a-d3d5-4ad7-91a8-c145d95ff516",
+      "outcome": "allowed",
+      "reason": "Recipient downloaded document 'Priya Marks Card' (transcript)",
+      "created_at": "2026-11-29T06:57:57.042Z"
+    },
+    {
+      "id": "909e203b-3dbf-4039-bada-3f01ddc02af5",
+      "owner_id": "6258e074-702e-4477-84ee-1b29cd58a9d3",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "event_type": "consent_revoked",
+      "resource_type": "consent",
+      "resource_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "outcome": "success",
+      "reason": "User revoked platform consent access in Identity Vault",
+      "created_at": "2026-11-29T06:57:57.061Z"
+    },
+    {
+      "id": "58e21c1c-d342-4845-af5a-c528a828b132",
+      "owner_id": "6258e074-702e-4477-84ee-1b29cd58a9d3",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "event_type": "recipient_deletion_confirmed",
+      "resource_type": "consent",
+      "resource_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "outcome": "success",
+      "reason": "Recipient confirmed deletion via webhook (attempts: 1)",
+      "created_at": "2026-11-29T06:57:57.091Z"
+    },
+    {
+      "id": "913e28c1-cc3d-4c28-872f-c4e5f5aa0a13",
+      "owner_id": "6258e074-702e-4477-84ee-1b29cd58a9d3",
+      "recipient_id": "state-merit-scholarship",
+      "consent_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "event_type": "retrieval_denied",
+      "resource_type": "profile",
+      "resource_id": null,
+      "outcome": "denied",
+      "reason": "Access denied: Consent was revoked by the user",
+      "created_at": "2026-11-29T06:57:57.093Z"
+    },
+    {
+      "id": "0537c434-0f6c-4cbe-85da-a39e0c0afac0",
+      "owner_id": "6258e074-702e-4477-84ee-1b29cd58a9d3",
+      "recipient_id": "state-merit-scholarship",
+      "consent_id": "88d49773-b60e-45eb-9bc8-96102074c25a",
+      "event_type": "retrieval_denied",
+      "resource_type": "document",
+      "resource_id": "8d31f814-fbd4-4225-843a-5cd321e7d1dd",
+      "outcome": "denied",
+      "reason": "Access denied: Consent was revoked by the user",
+      "created_at": "2026-11-29T06:57:57.094Z"
+    },
+    {
+      "id": "cbc0a831-2673-4fab-885a-ad377d47a5ae",
+      "owner_id": "db293256-2cbc-48d3-a2a0-69bd137c7ccc",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "362b9216-1274-4ad8-9959-e3f3300bfd24",
+      "event_type": "retrieval_allowed",
+      "resource_type": "profile",
+      "resource_id": "db293256-2cbc-48d3-a2a0-69bd137c7ccc",
+      "outcome": "allowed",
+      "reason": "Recipient retrieved 3 authorized profile fields",
+      "created_at": "2026-11-29T06:57:57.097Z"
+    },
+    {
+      "id": "7aa78822-1e35-4cfd-98a3-4f7929bfaec0",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "recipient_id": "dept-higher-education",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "event_type": "consent_requested",
+      "resource_type": "consent_request",
+      "resource_id": "e8d12d20-0a8b-44e4-bd1c-f9c377a17506",
+      "outcome": "success",
+      "reason": "Recipient 'dept-higher-education' requested access for purpose: Scholarship merit and financial verification",
+      "created_at": "2026-11-29T06:58:04.640Z"
+    },
+    {
+      "id": "51fc9ee3-116d-4aa6-b38a-b6fc5301511d",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "recipient_id": "dept-higher-education",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "event_type": "consent_granted",
+      "resource_type": "consent",
+      "resource_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "outcome": "success",
+      "reason": "User granted 3 fields and 1 documents",
+      "created_at": "2026-11-29T06:58:04.645Z"
+    },
+    {
+      "id": "ebc910ff-c4bc-4811-9777-2a25a7709425",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "recipient_id": "dept-higher-education",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "event_type": "retrieval_allowed",
+      "resource_type": "profile",
+      "resource_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "outcome": "allowed",
+      "reason": "Recipient retrieved 3 authorized profile fields",
+      "created_at": "2026-11-29T06:58:04.651Z"
+    },
+    {
+      "id": "9c6b754d-956f-4d42-84f0-9198d2008d94",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "recipient_id": "dept-higher-education",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "event_type": "retrieval_allowed",
+      "resource_type": "document",
+      "resource_id": "33d98456-5fcb-4d89-a1ed-54e5c50d4223",
+      "outcome": "allowed",
+      "reason": "Recipient downloaded document 'Semester 5 Marks Card' (transcript)",
+      "created_at": "2026-11-29T06:58:04.653Z"
+    },
+    {
+      "id": "7383d959-5059-45d0-b7fe-48b885edfdbb",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "recipient_id": "dept-higher-education",
+      "consent_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "event_type": "retrieval_denied",
+      "resource_type": "document",
+      "resource_id": "8448dec6-9be9-44f4-9089-ad7cd73f7886",
+      "outcome": "denied",
+      "reason": "Requested document ID '8448dec6-9be9-44f4-9089-ad7cd73f7886' was not included in the granted consent scope",
+      "created_at": "2026-11-29T06:58:04.657Z"
+    },
+    {
+      "id": "011e3681-5461-48db-8b12-6909a152763a",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "recipient_id": "unauthorized-third-party",
+      "consent_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "event_type": "retrieval_denied",
+      "resource_type": "profile",
+      "resource_id": null,
+      "outcome": "denied",
+      "reason": "Recipient mismatch: expected dept-higher-education, received unauthorized-third-party",
+      "created_at": "2026-11-29T06:58:04.658Z"
+    },
+    {
+      "id": "f3c46484-7ec4-4fde-a1ec-ab771e521bf5",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "recipient_id": "denial-test-recipient",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "event_type": "consent_requested",
+      "resource_type": "consent_request",
+      "resource_id": "d3a703ea-1341-4524-b1bb-a1012f07c7db",
+      "outcome": "success",
+      "reason": "Recipient 'denial-test-recipient' requested access for purpose: Purpose for denial test",
+      "created_at": "2026-11-29T06:58:04.661Z"
+    },
+    {
+      "id": "2a5c8a05-9ccf-4773-bbce-6c7fcfa06c7f",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "recipient_id": "denial-test-recipient",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "event_type": "consent_denied",
+      "resource_type": "consent_request",
+      "resource_id": "d3a703ea-1341-4524-b1bb-a1012f07c7db",
+      "outcome": "denied",
+      "reason": "User denied the consent request",
+      "created_at": "2026-11-29T06:58:04.666Z"
+    },
+    {
+      "id": "aa92fb95-9973-4618-a4b7-a377cc03ca22",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "recipient_id": "expiry-recipient",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "event_type": "consent_requested",
+      "resource_type": "consent_request",
+      "resource_id": "2cc56a6e-3a2b-4e75-b2b8-54d115dddddd",
+      "outcome": "success",
+      "reason": "Recipient 'expiry-recipient' requested access for purpose: Purpose for expiry test",
+      "created_at": "2026-11-29T06:58:04.668Z"
+    },
+    {
+      "id": "9a223420-fe46-4e40-9b2f-9cd92577ac1b",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "recipient_id": "expiry-recipient",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "2c72790c-229a-4e3f-8d24-6f035124795f",
+      "event_type": "consent_granted",
+      "resource_type": "consent",
+      "resource_id": "2c72790c-229a-4e3f-8d24-6f035124795f",
+      "outcome": "success",
+      "reason": "User granted 1 fields and 0 documents",
+      "created_at": "2026-11-29T06:58:04.671Z"
+    },
+    {
+      "id": "ffdf1f09-bb8d-48ad-9332-932b1b7c9709",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "recipient_id": "expiry-recipient",
+      "consent_id": "2c72790c-229a-4e3f-8d24-6f035124795f",
+      "event_type": "retrieval_denied",
+      "resource_type": "profile",
+      "resource_id": null,
+      "outcome": "denied",
+      "reason": "Access denied: Consent has expired",
+      "created_at": "2026-11-29T06:58:04.675Z"
+    },
+    {
+      "id": "803b5a3d-f389-4c2e-a1f5-a35f17c38675",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "recipient_id": "dept-higher-education",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "event_type": "consent_revoked",
+      "resource_type": "consent",
+      "resource_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "outcome": "success",
+      "reason": "User revoked platform consent access in Identity Vault",
+      "created_at": "2026-11-29T06:58:04.680Z"
+    },
+    {
+      "id": "9a8e97de-1925-49ca-9dc5-b862e33b0b15",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "recipient_id": "dept-higher-education",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "event_type": "recipient_deletion_failed",
+      "resource_type": "consent",
+      "resource_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "outcome": "failure",
+      "reason": "Recipient deletion webhook delivery failed (attempts: 3): Network delivery error: fetch failed",
+      "created_at": "2026-11-29T06:58:05.638Z"
+    },
+    {
+      "id": "d236f87a-77b2-47a3-9a95-c79bb76fc999",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "recipient_id": "dept-higher-education",
+      "consent_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "event_type": "retrieval_denied",
+      "resource_type": "profile",
+      "resource_id": null,
+      "outcome": "denied",
+      "reason": "Access denied: Consent was revoked by the user",
+      "created_at": "2026-11-29T06:58:05.644Z"
+    },
+    {
+      "id": "caec96d4-efa5-41cc-933b-9454f65c7165",
+      "owner_id": "29d96fd6-9ab4-48b1-8351-d299ceb766a3",
+      "recipient_id": "dept-higher-education",
+      "consent_id": "7c8e00f4-ed54-4dd0-b527-51cb8a0389b6",
+      "event_type": "retrieval_denied",
+      "resource_type": "document",
+      "resource_id": "33d98456-5fcb-4d89-a1ed-54e5c50d4223",
+      "outcome": "denied",
+      "reason": "Access denied: Consent was revoked by the user",
+      "created_at": "2026-11-29T06:58:05.650Z"
+    },
+    {
+      "id": "141e2a79-58c3-484f-bfb6-4da0b724fbd2",
+      "owner_id": "9fe4621e-5ced-4a61-a563-0883bdaa298b",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "event_type": "consent_requested",
+      "resource_type": "consent_request",
+      "resource_id": "1097e345-6daa-4b40-b23b-9117dd41ae5a",
+      "outcome": "success",
+      "reason": "Recipient 'state-merit-scholarship' requested access for purpose: Verification for Scholarship Grant",
+      "created_at": "2026-11-29T07:21:32.168Z"
+    },
+    {
+      "id": "a490d04b-bf99-42af-8424-5e3e35f5dc9c",
+      "owner_id": "9fe4621e-5ced-4a61-a563-0883bdaa298b",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "event_type": "consent_granted",
+      "resource_type": "consent",
+      "resource_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "outcome": "success",
+      "reason": "User granted 7 fields and 1 documents",
+      "created_at": "2026-11-29T07:21:32.174Z"
+    },
+    {
+      "id": "08834501-cb99-497f-8ced-0e9f27471300",
+      "owner_id": "be906080-6758-4a33-9aca-29e60e9dba58",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "event_type": "consent_requested",
+      "resource_type": "consent_request",
+      "resource_id": "17b99a22-8e95-4dda-8725-70406de67fe6",
+      "outcome": "success",
+      "reason": "Recipient 'state-merit-scholarship' requested access for purpose: Verification for Scholarship Grant",
+      "created_at": "2026-11-29T07:21:32.178Z"
+    },
+    {
+      "id": "6fc4b00d-b95f-4a06-8d06-77c2a7df5a94",
+      "owner_id": "be906080-6758-4a33-9aca-29e60e9dba58",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "336b19cd-77a7-4cbf-93f1-112bcf58cc9c",
+      "event_type": "consent_granted",
+      "resource_type": "consent",
+      "resource_id": "336b19cd-77a7-4cbf-93f1-112bcf58cc9c",
+      "outcome": "success",
+      "reason": "User granted 3 fields and 1 documents",
+      "created_at": "2026-11-29T07:21:32.182Z"
+    },
+    {
+      "id": "52c8000c-4b08-4fb6-b572-091e370903ff",
+      "owner_id": "9fe4621e-5ced-4a61-a563-0883bdaa298b",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "event_type": "retrieval_allowed",
+      "resource_type": "profile",
+      "resource_id": "9fe4621e-5ced-4a61-a563-0883bdaa298b",
+      "outcome": "allowed",
+      "reason": "Recipient retrieved 7 authorized profile fields",
+      "created_at": "2026-11-29T07:21:32.222Z"
+    },
+    {
+      "id": "35057d44-3aab-4363-a426-49fa3961396b",
+      "owner_id": "9fe4621e-5ced-4a61-a563-0883bdaa298b",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "event_type": "retrieval_allowed",
+      "resource_type": "document",
+      "resource_id": "bc42b5e5-e578-4410-a6e0-964018f861a2",
+      "outcome": "allowed",
+      "reason": "Recipient downloaded document 'Academic Semester Marks Card' (transcript)",
+      "created_at": "2026-11-29T07:21:32.238Z"
+    },
+    {
+      "id": "6ba0cff3-927b-41af-bb0c-850d8f400b71",
+      "owner_id": "be906080-6758-4a33-9aca-29e60e9dba58",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "336b19cd-77a7-4cbf-93f1-112bcf58cc9c",
+      "event_type": "retrieval_allowed",
+      "resource_type": "profile",
+      "resource_id": "be906080-6758-4a33-9aca-29e60e9dba58",
+      "outcome": "allowed",
+      "reason": "Recipient retrieved 3 authorized profile fields",
+      "created_at": "2026-11-29T07:21:32.248Z"
+    },
+    {
+      "id": "409eeb50-96f6-4de3-b131-d0d9ba93ec71",
+      "owner_id": "be906080-6758-4a33-9aca-29e60e9dba58",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "336b19cd-77a7-4cbf-93f1-112bcf58cc9c",
+      "event_type": "retrieval_allowed",
+      "resource_type": "document",
+      "resource_id": "c4f5f6f9-1f6d-4ff0-a82e-fb6a403e54ba",
+      "outcome": "allowed",
+      "reason": "Recipient downloaded document 'Priya Marks Card' (transcript)",
+      "created_at": "2026-11-29T07:21:32.258Z"
+    },
+    {
+      "id": "7d8ee45c-71f3-4fe1-bc28-798813891f2a",
+      "owner_id": "9fe4621e-5ced-4a61-a563-0883bdaa298b",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "event_type": "consent_revoked",
+      "resource_type": "consent",
+      "resource_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "outcome": "success",
+      "reason": "User revoked platform consent access in Identity Vault",
+      "created_at": "2026-11-29T07:21:32.275Z"
+    },
+    {
+      "id": "7d709470-fe4c-4c27-b2c2-7718752512c2",
+      "owner_id": "9fe4621e-5ced-4a61-a563-0883bdaa298b",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "event_type": "recipient_deletion_confirmed",
+      "resource_type": "consent",
+      "resource_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "outcome": "success",
+      "reason": "Recipient confirmed deletion via webhook (attempts: 1)",
+      "created_at": "2026-11-29T07:21:32.306Z"
+    },
+    {
+      "id": "011e9196-2962-453e-93f5-628d672986a4",
+      "owner_id": "9fe4621e-5ced-4a61-a563-0883bdaa298b",
+      "recipient_id": "state-merit-scholarship",
+      "consent_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "event_type": "retrieval_denied",
+      "resource_type": "profile",
+      "resource_id": null,
+      "outcome": "denied",
+      "reason": "Access denied: Consent was revoked by the user",
+      "created_at": "2026-11-29T07:21:32.308Z"
+    },
+    {
+      "id": "3b061caa-fb90-49aa-a667-e4da1a68c9be",
+      "owner_id": "9fe4621e-5ced-4a61-a563-0883bdaa298b",
+      "recipient_id": "state-merit-scholarship",
+      "consent_id": "34cc8a7e-5dcd-49ec-8228-4a5478fad01d",
+      "event_type": "retrieval_denied",
+      "resource_type": "document",
+      "resource_id": "bc42b5e5-e578-4410-a6e0-964018f861a2",
+      "outcome": "denied",
+      "reason": "Access denied: Consent was revoked by the user",
+      "created_at": "2026-11-29T07:21:32.310Z"
+    },
+    {
+      "id": "8759a5a8-b3a5-4d29-875d-20dacc4f3db2",
+      "owner_id": "be906080-6758-4a33-9aca-29e60e9dba58",
+      "recipient_id": "state-merit-scholarship",
+      "application_id": "a1111111-1111-1111-1111-111111111111",
+      "consent_id": "336b19cd-77a7-4cbf-93f1-112bcf58cc9c",
+      "event_type": "retrieval_allowed",
+      "resource_type": "profile",
+      "resource_id": "be906080-6758-4a33-9aca-29e60e9dba58",
+      "outcome": "allowed",
+      "reason": "Recipient retrieved 3 authorized profile fields",
+      "created_at": "2026-11-29T07:21:32.312Z"
+    }
+  ]
 }

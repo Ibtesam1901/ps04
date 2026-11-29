@@ -13,12 +13,15 @@ import {
   Ban,
   ArrowRight,
   ExternalLink,
+  RefreshCw,
+  ShieldAlert,
 } from 'lucide-react';
 
 export const ConsentsPage: React.FC = () => {
   const [consents, setConsents] = useState<ConsentRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [revokingId, setRevokingId] = useState<string | null>(null);
+  const [retryingId, setRetryingId] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -51,13 +54,37 @@ export const ConsentsPage: React.FC = () => {
     setSuccessMsg(null);
 
     try {
-      await api.revokeConsent(consent.id);
-      setSuccessMsg(`Consent revoked. Subsequent platform-mediated data retrieval attempts will now be denied (403).`);
+      const res = await api.revokeConsent(consent.id);
+      if (res.consent?.recipient_deletion_status === 'confirmed') {
+        setSuccessMsg(`Consent revoked and recipient acknowledged complete deletion of stored identity data and documents.`);
+      } else {
+        setSuccessMsg(`Consent revoked. Subsequent platform-mediated data retrieval attempts are blocked immediately.`);
+      }
       await fetchConsents();
     } catch (err: any) {
       setErrorMsg(err.message || 'Failed to revoke consent');
     } finally {
       setRevokingId(null);
+    }
+  };
+
+  const handleRetryDeletion = async (consentId: string) => {
+    setRetryingId(consentId);
+    setErrorMsg(null);
+    setSuccessMsg(null);
+
+    try {
+      const res = await api.retryConsentDeletion(consentId);
+      if (res.consent?.recipient_deletion_status === 'confirmed') {
+        setSuccessMsg('Recipient acknowledged successful deletion of all identity data and documents.');
+      } else {
+        setErrorMsg('Recipient deletion notification could not be confirmed. You may retry again.');
+      }
+      await fetchConsents();
+    } catch (err: any) {
+      setErrorMsg(err.message || 'Failed to retry deletion notification');
+    } finally {
+      setRetryingId(null);
     }
   };
 
@@ -174,6 +201,69 @@ export const ConsentsPage: React.FC = () => {
                 <div className="mt-3 text-xs text-slate-600">
                   <span className="font-semibold text-slate-800">Purpose:</span> {c.purpose}
                 </div>
+
+                {/* Recipient Sovereign Deletion Status Banner (when revoked) */}
+                {isRevoked && (
+                  <div className="mt-3 p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs bg-slate-50/90 border-slate-200">
+                    <div className="flex items-start gap-2.5">
+                      {c.recipient_deletion_status === 'confirmed' ? (
+                        <>
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                          <div>
+                            <div className="font-bold text-emerald-800 flex items-center gap-1.5">
+                              <span>Recipient Confirmed Data Deletion</span>
+                              <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-semibold uppercase">
+                                Verified
+                              </span>
+                            </div>
+                            <span className="text-slate-500 text-[11px] block mt-0.5">
+                              All imported identity attributes and private storage document files purged by recipient backend
+                              {c.deletion_confirmed_at && ` on ${new Date(c.deletion_confirmed_at).toLocaleTimeString()}`}.
+                            </span>
+                          </div>
+                        </>
+                      ) : c.recipient_deletion_status === 'pending' ? (
+                        <>
+                          <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5 animate-spin" />
+                          <div>
+                            <div className="font-bold text-amber-800">
+                              Recipient Deletion Notification In Progress...
+                            </div>
+                            <span className="text-slate-500 text-[11px] block mt-0.5">
+                              Vault access blocked immediately. HMAC revocation webhook dispatch pending (Attempt {c.deletion_attempts || 1}).
+                            </span>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                          <div>
+                            <div className="font-bold text-rose-800 flex items-center gap-1.5">
+                              <span>Recipient Deletion Unconfirmed</span>
+                              <span className="text-[10px] bg-rose-100 text-rose-800 px-1.5 py-0.2 rounded font-semibold uppercase">
+                                Attention
+                              </span>
+                            </div>
+                            <span className="text-slate-500 text-[11px] block mt-0.5">
+                              {c.deletion_last_error || 'Recipient webhook did not acknowledge deletion.'} Vault access remains blocked.
+                            </span>
+                          </div>
+                        </>
+                      )}
+                    </div>
+
+                    {c.recipient_deletion_status !== 'confirmed' && (
+                      <button
+                        onClick={() => handleRetryDeletion(c.id)}
+                        disabled={retryingId === c.id}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold transition-colors disabled:opacity-50 shrink-0 cursor-pointer"
+                      >
+                        <RefreshCw className={`w-3.5 h-3.5 ${retryingId === c.id ? 'animate-spin' : ''}`} />
+                        <span>{retryingId === c.id ? 'Retrying Notification...' : 'Retry Deletion Notification'}</span>
+                      </button>
+                    )}
+                  </div>
+                )}
 
                 {/* Scopes */}
                 <div className="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">

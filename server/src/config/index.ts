@@ -12,4 +12,6 @@ export const config = {
   supabaseUrl: process.env.SUPABASE_URL || '',
   supabaseAnonKey: process.env.SUPABASE_ANON_KEY || '',
   supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY || '',
+  webhookSecret: process.env.REVOCATION_WEBHOOK_SECRET || 'demo-hmac-webhook-shared-secret-fs-ps04-2026',
+  recipientWebhookUrl: process.env.RECIPIENT_WEBHOOK_URL || 'http://localhost:5002/api/webhooks/revocation',
 };

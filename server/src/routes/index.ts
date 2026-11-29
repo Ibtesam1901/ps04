@@ -61,6 +61,7 @@ apiRouter.get('/third-party/consents/:consentId/documents/:documentId', (req, re
 // Consent Management routes
 apiRouter.get('/consents', authenticate, (req, res, next) => consentController.listConsents(req, res, next));
 apiRouter.post('/consents/:id/revoke', authenticate, (req, res, next) => consentController.revoke(req, res, next));
+apiRouter.post('/consents/:id/retry-deletion', authenticate, (req, res, next) => consentController.retryDeletion(req, res, next));
 
 // Audit routes
 apiRouter.get('/activity', authenticate, (req, res, next) => auditController.list(req, res, next));

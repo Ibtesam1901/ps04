@@ -20,7 +20,9 @@ export type AccessEventType =
   | 'retrieval_allowed'
   | 'retrieval_denied'
   | 'consent_revoked'
-  | 'consent_expired';
+  | 'consent_expired'
+  | 'recipient_deletion_confirmed'
+  | 'recipient_deletion_failed';
 
 export type AccessOutcome = 'success' | 'failure' | 'allowed' | 'denied';
 
@@ -90,6 +92,8 @@ export interface ConsentRequest {
   application?: DemoApplication;
 }
 
+export type RecipientDeletionStatus = 'none' | 'pending' | 'confirmed' | 'failed';
+
 export interface ConsentRecord {
   id: string;
   owner_id: string;
@@ -106,6 +110,11 @@ export interface ConsentRecord {
   granted_fields: string[];
   granted_document_ids: string[];
   application?: DemoApplication;
+  recipient_deletion_status?: RecipientDeletionStatus;
+  deletion_requested_at?: string | null;
+  deletion_confirmed_at?: string | null;
+  deletion_attempts?: number;
+  deletion_last_error?: string | null;
 }
 
 export interface AccessLogEntry {
@@ -130,4 +139,92 @@ export interface ApplicationReadiness {
   provided_profile_fields: string[];
   missing_document_categories: string[];
   provided_document_categories: string[];
+}
+
+// ==========================================
+// Recipient (Scholarship Portal) Types
+// ==========================================
+
+export type ScholarshipApplicationStatus = 
+  | 'draft' 
+  | 'submitted' 
+  | 'under_review' 
+  | 'approved' 
+  | 'rejected' 
+  | 'consent_revoked_invalidated';
+
+export interface ScholarshipApplication {
+  id: string;
+  applicant_reference: string;
+  scholarship_name: string;
+  consent_id?: string | null;
+  application_status: ScholarshipApplicationStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ReceivedIdentityData {
+  id: string;
+  application_id: string;
+  consent_id: string;
+  recipient_id: string;
+  field_name: string;
+  field_value: string;
+  received_at: string;
+}
+
+export interface ReceivedDocument {
+  id: string;
+  application_id: string;
+  consent_id: string;
+  vault_document_id: string;
+  document_reference: string;
+  document_name: string;
+  document_category: DocumentCategory;
+  storage_path: string;
+  mime_type: string;
+  file_size: number;
+  received_at: string;
+}
+
+export interface RevocationEventRecord {
+  id: string;
+  consent_id: string;
+  event_id: string;
+  event_type: string;
+  status: 'processed' | 'failed' | 'ignored';
+  processed_at: string;
+  details?: any;
+}
+
+export interface RecipientAccessLog {
+  id: string;
+  application_id?: string | null;
+  consent_id?: string | null;
+  action: string;
+  status: string;
+  timestamp: string;
+  ip_address?: string | null;
+  details?: any;
+}
+
+export interface RevocationWebhookPayload {
+  event_id: string;
+  event_type: 'consent_revoked';
+  consent_id: string;
+  owner_id: string;
+  recipient_id: string;
+  timestamp: string;
+}
+
+export interface RevocationWebhookResponse {
+  success: boolean;
+  event_id: string;
+  purged: {
+    identity_fields: number;
+    documents: number;
+    storage_files: number;
+    applications_invalidated: number;
+  };
+  processed_at: string;
 }

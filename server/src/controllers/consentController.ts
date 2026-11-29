@@ -122,9 +122,21 @@ export class ConsentController {
   public async revoke(req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> {
     try {
       const { id } = req.params;
-      await consentService.revokeConsent(id, req.user!.id);
+      const consent = await consentService.revokeConsent(id, req.user!.id);
       res.status(200).json({
-        data: { success: true, message: 'Consent successfully revoked' },
+        data: { consent, success: true, message: 'Consent successfully revoked' },
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  public async retryDeletion(req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { id } = req.params;
+      const consent = await consentService.retryConsentDeletion(id, req.user!.id);
+      res.status(200).json({
+        data: { consent, success: true, message: 'Recipient deletion notification retried' },
       });
     } catch (err) {
       next(err);

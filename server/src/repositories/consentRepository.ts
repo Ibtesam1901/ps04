@@ -5,6 +5,7 @@ import {
   ConsentRecord,
   ConsentStatus,
   ConsentRequestStatus,
+  RecipientDeletionStatus,
 } from '@unified-vault/shared';
 
 export class ConsentRepository {
@@ -264,22 +265,36 @@ export class ConsentRepository {
     grantedFields: string[],
     grantedDocIds: string[]
   ): Promise<ConsentRecord> {
+    const consentToSave: ConsentRecord = {
+      ...consent,
+      recipient_deletion_status: consent.recipient_deletion_status || 'none',
+      deletion_attempts: consent.deletion_attempts || 0,
+      deletion_requested_at: consent.deletion_requested_at || null,
+      deletion_confirmed_at: consent.deletion_confirmed_at || null,
+      deletion_last_error: consent.deletion_last_error || null,
+    };
+
     if (supabaseAdapter.isAvailable) {
       try {
         const client = supabaseAdapter.getClient();
         const { error: insConsentErr } = await client.from('consents').insert({
-          id: consent.id,
-          owner_id: consent.owner_id,
-          application_id: consent.application_id,
-          recipient_id: consent.recipient_id,
-          consent_request_id: consent.consent_request_id,
-          purpose: consent.purpose,
-          status: consent.status,
-          granted_at: consent.granted_at,
-          expires_at: consent.expires_at || null,
-          revoked_at: consent.revoked_at || null,
-          created_at: consent.created_at,
-          updated_at: consent.updated_at,
+          id: consentToSave.id,
+          owner_id: consentToSave.owner_id,
+          application_id: consentToSave.application_id,
+          recipient_id: consentToSave.recipient_id,
+          consent_request_id: consentToSave.consent_request_id,
+          purpose: consentToSave.purpose,
+          status: consentToSave.status,
+          granted_at: consentToSave.granted_at,
+          expires_at: consentToSave.expires_at || null,
+          revoked_at: consentToSave.revoked_at || null,
+          created_at: consentToSave.created_at,
+          updated_at: consentToSave.updated_at,
+          recipient_deletion_status: consentToSave.recipient_deletion_status,
+          deletion_requested_at: consentToSave.deletion_requested_at,
+          deletion_confirmed_at: consentToSave.deletion_confirmed_at,
+          deletion_attempts: consentToSave.deletion_attempts,
+          deletion_last_error: consentToSave.deletion_last_error,
         });
         if (insConsentErr) {
           console.error('[SUPABASE CONSENT_REPO] createConsent insert error:', insConsentErr.message);
@@ -287,7 +302,7 @@ export class ConsentRepository {
 
         if (grantedFields.length > 0) {
           const fieldRows = grantedFields.map((f) => ({
-            consent_id: consent.id,
+            consent_id: consentToSave.id,
             field_key: f,
           }));
           await client.from('consent_fields').insert(fieldRows);
@@ -295,7 +310,7 @@ export class ConsentRepository {
 
         if (grantedDocIds.length > 0) {
           const docRows = grantedDocIds.map((docId) => ({
-            consent_id: consent.id,
+            consent_id: consentToSave.id,
             document_id: docId,
           }));
           await client.from('consent_documents').insert(docRows);
@@ -307,26 +322,26 @@ export class ConsentRepository {
 
     // Keep local store synchronized
     const state = dbAdapter.getState();
-    state.consents.push(consent);
+    state.consents.push(consentToSave);
 
     grantedFields.forEach((f) => {
       state.consent_fields.push({
-        id: `${consent.id}-f-${f}`,
-        consent_id: consent.id,
+        id: `${consentToSave.id}-f-${f}`,
+        consent_id: consentToSave.id,
         field_key: f,
       });
     });
 
     grantedDocIds.forEach((docId) => {
       state.consent_documents.push({
-        id: `${consent.id}-d-${docId}`,
-        consent_id: consent.id,
+        id: `${consentToSave.id}-d-${docId}`,
+        consent_id: consentToSave.id,
         document_id: docId,
       });
     });
 
     dbAdapter.saveState();
-    return this.enrichConsent(consent);
+    return this.enrichConsent(consentToSave);
   }
 
   public async findConsentById(id: string): Promise<ConsentRecord | undefined> {
@@ -361,6 +376,11 @@ export class ConsentRepository {
             granted_fields: (c.fields || []).map((f: any) => f.field_key),
             granted_document_ids: (c.docs || []).map((d: any) => d.document_id),
             application: c.application || undefined,
+            recipient_deletion_status: c.recipient_deletion_status || 'none',
+            deletion_requested_at: c.deletion_requested_at || null,
+            deletion_confirmed_at: c.deletion_confirmed_at || null,
+            deletion_attempts: c.deletion_attempts || 0,
+            deletion_last_error: c.deletion_last_error || null,
           };
         }
       } catch (err: any) {
@@ -406,6 +426,11 @@ export class ConsentRepository {
             granted_fields: (c.fields || []).map((f: any) => f.field_key),
             granted_document_ids: (c.docs || []).map((d: any) => d.document_id),
             application: c.application || undefined,
+            recipient_deletion_status: c.recipient_deletion_status || 'none',
+            deletion_requested_at: c.deletion_requested_at || null,
+            deletion_confirmed_at: c.deletion_confirmed_at || null,
+            deletion_attempts: c.deletion_attempts || 0,
+            deletion_last_error: c.deletion_last_error || null,
           };
         }
       } catch (err: any) {
@@ -453,6 +478,11 @@ export class ConsentRepository {
             granted_fields: (c.fields || []).map((f: any) => f.field_key),
             granted_document_ids: (c.docs || []).map((d: any) => d.document_id),
             application: c.application || undefined,
+            recipient_deletion_status: c.recipient_deletion_status || 'none',
+            deletion_requested_at: c.deletion_requested_at || null,
+            deletion_confirmed_at: c.deletion_confirmed_at || null,
+            deletion_attempts: c.deletion_attempts || 0,
+            deletion_last_error: c.deletion_last_error || null,
           }));
         }
       } catch (err: any) {
@@ -480,6 +510,10 @@ export class ConsentRepository {
             status: 'revoked',
             revoked_at: now,
             updated_at: now,
+            recipient_deletion_status: 'pending',
+            deletion_requested_at: now,
+            deletion_attempts: 0,
+            deletion_last_error: null,
           }, { count: 'exact' })
           .eq('id', id)
           .eq('owner_id', ownerId);
@@ -498,10 +532,52 @@ export class ConsentRepository {
       consent.status = 'revoked';
       consent.revoked_at = now;
       consent.updated_at = now;
+      consent.recipient_deletion_status = 'pending';
+      consent.deletion_requested_at = now;
+      consent.deletion_attempts = 0;
+      consent.deletion_last_error = null;
       dbAdapter.saveState();
       return true;
     }
     return updatedInSupabase;
+  }
+
+  public async updateRecipientDeletionStatus(
+    id: string,
+    status: RecipientDeletionStatus,
+    confirmedAt: string | null = null,
+    attempts: number = 1,
+    error: string | null = null
+  ): Promise<void> {
+    const now = new Date().toISOString();
+    if (supabaseAdapter.isAvailable) {
+      try {
+        const client = supabaseAdapter.getClient();
+        await client
+          .from('consents')
+          .update({
+            recipient_deletion_status: status,
+            deletion_confirmed_at: confirmedAt,
+            deletion_attempts: attempts,
+            deletion_last_error: error,
+            updated_at: now,
+          })
+          .eq('id', id);
+      } catch (err: any) {
+        console.warn('[SUPABASE CONSENT_REPO] updateRecipientDeletionStatus error:', err.message);
+      }
+    }
+
+    const state = dbAdapter.getState();
+    const consent = state.consents.find((c) => c.id === id);
+    if (consent) {
+      consent.recipient_deletion_status = status;
+      consent.deletion_confirmed_at = confirmedAt;
+      consent.deletion_attempts = attempts;
+      consent.deletion_last_error = error;
+      consent.updated_at = now;
+      dbAdapter.saveState();
+    }
   }
 
   private enrichConsent(consent: ConsentRecord): ConsentRecord {
@@ -516,6 +592,11 @@ export class ConsentRepository {
 
     return {
       ...consent,
+      recipient_deletion_status: consent.recipient_deletion_status || 'none',
+      deletion_requested_at: consent.deletion_requested_at || null,
+      deletion_confirmed_at: consent.deletion_confirmed_at || null,
+      deletion_attempts: consent.deletion_attempts || 0,
+      deletion_last_error: consent.deletion_last_error || null,
       granted_fields: fields,
       granted_document_ids: docs,
       application: app,
